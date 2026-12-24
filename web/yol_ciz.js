@@ -7,7 +7,7 @@ const NX = 175, NY = 167, X0 = -700, X1 = 1040, Y0 = -1200, Y1 = 460;
 const DX = (X1 - X0) / (NX - 1), DY = (Y1 - Y0) / (NY - 1);
 
 const DUGUM = { main: "ENV_TARIK_I_AM_ROADS", alley: "ENV_ARA_SOKAKLAR", cul: "ENV_TARIK_I_HAS_CIKMAZLAR" };
-const PAY = { main: 0.26, alley: 0.22, cul: 0.2 };
+const PAY = { main: 0.10, alley: 0.08, cul: 0.07 };
 const ADIM = 4.5, DERINLIK = 2.0;
 
 export function araziTablosu(THREE, araziDugumleri) {
@@ -105,7 +105,7 @@ export function yolUcgenleri(roads, yukseklik) {
       const [x, y] = P[P.length - 1], r = hw + 1.4;
       let z = yukseklik(x, y);
       for (let k = 0; k < 12; k++) z = Math.max(z, yukseklik(x + r * Math.cos((k / 6) * Math.PI), y + r * Math.sin((k / 6) * Math.PI)));
-      daire(x, y, r, z + pay + 0.05);
+      daire(x, y, r, z + pay + 0.02);
     }
   }
   return sonuc;

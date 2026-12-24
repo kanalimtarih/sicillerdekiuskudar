@@ -50,39 +50,130 @@
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex-shrink: 0; }
     .brand h1 { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
-    #ayarlarDugmesi {
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-pill-btn {
       flex-shrink: 0;
       min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
     }
-    #ayarlarDugmesi:hover { background: rgba(255,255,255,0.14); }
-    .mode-tabs { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .mode-tab {
+    .nav-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .nav-pill-btn.active {
+      background: rgba(16, 185, 129, 0.20);
+      border-color: #34d399;
+      color: #ecfdf5;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+    .katman-menu-kapsayici {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-caret { font-size: 11px; opacity: 0.85; }
+    .katmanlar-menusu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 278px;
+      background: rgba(14, 19, 28, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 620;
+    }
+    .katmanlar-menusu[hidden] { display: none !important; }
+    .km-baslik {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 4px 8px 3px;
+    }
+    .km-oge {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
       background: transparent;
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 7px;
+      color: #e2e8f0;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
-      white-space: normal;
       text-align: left;
-      width: 100%;
-      min-height: 36px;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
-    .mode-tab.active { background: var(--accent); color: #0b0e12; font-weight: 700; }
+    .km-oge:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .km-oge.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .km-sol {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .km-renk {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .km-tik {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #6ee7b7;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .km-oge.active .km-tik { opacity: 1; }
+    .km-ayirici {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.10);
+      margin: 3px 6px;
+    }
+    /* Kaldırılan Ayarlar çekmecesi bileşenleri (4B zaman çubuğu, bölge/ipucu kutuları) sahneye taşmasın */
+    #pane-3d .sp-bar,
+    #pane-3d #fb-ayarlar,
+    #pane-3d #explore-tip {
+      display: none !important;
+    }
     .nav-stats { display: flex; gap: 6px; align-items: center; }
     .chip {
       font-size: 10.5px;
@@ -96,97 +187,10 @@
     }
     .chip.gold { background: var(--accent-soft); border-color: rgba(245,158,11,0.4); color: #fbbf24; }
 
-    /* AYARLAR PANELİ */
-    #ayarlarPaneli {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 600;
-      width: min(360px, calc(100% - 24px));
-      max-height: calc(100% - 24px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.55);
-      backdrop-filter: blur(14px);
-      color: var(--text);
-    }
-    #ayarlarPaneli[hidden] { display: none !important; }
-    #ayarlarPaneli .ay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    #ayarlarPaneli .ay-head strong { font-size: 13.5px; font-weight: 700; }
-    #ayarlarKapat {
-      width: 36px;
-      height: 36px;
-      min-height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      font-size: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    #ayarlarKapat:hover { background: rgba(255,255,255,0.14); }
-    #ayarlarPaneli .ay-bolum {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-    #ayarlarPaneli .ay-baslik {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    #ayarlarPaneli[data-mod="tour"] .ay-serbest,
-    #ayarlarPaneli[data-mod="curtain"] .ay-serbest,
-    #ayarlarPaneli[data-mod="curtain"] .ay-gorunum { display: none !important; }
-    #ayarlarPaneli .ay-model:has(#modelSecimi[hidden]) { display: none; }
-    #ayarlarPaneli #gorunumModu,
-    #ayarlarPaneli #modelSecimi,
-    #ayarlarPaneli .sp-bar,
-    #ayarlarPaneli #explore-tip {
-      position: static !important;
-      inset: auto !important;
-      top: auto !important;
-      right: auto !important;
-      bottom: auto !important;
-      left: auto !important;
-      transform: none !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      z-index: auto !important;
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      padding: 0 !important;
-      flex-wrap: wrap !important;
-    }
-    #ayarlarPaneli .sp-bar input[type=range] { max-width: 100%; }
-    #ayarlarPaneli #explore-tip > * { min-width: 0; max-width: 100%; }
-    #ayarlarPaneli button,
-    #ayarlarPaneli select { min-height: 36px; }
-    #ayarlarPaneli .mode-tab.active { background: var(--accent); color: #0b0e12; font-weight: 700; border-color: var(--accent); }
-    #ayarlarPaneli .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
-    #ayarlarPaneli .mode-tab.active:hover { color: #0b0e12; background: var(--accent); }
     button:focus-visible,
     select:focus-visible,
     input:focus-visible,
-    .btn:focus-visible,
-    .mode-tab:focus-visible,
-    #ayarlarDugmesi:focus-visible,
-    #ayarlarKapat:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+    .btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
 
     /* MAIN WORKSPACE */
     .workspace {
@@ -211,36 +215,6 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
       padding: 7px 10px; border-radius: 10px;
       background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
-    }
-    #gorunumModu {
-      position: absolute; top: 66px; right: 16px; z-index: 15;
-      display: flex; flex-wrap: nowrap; align-items: center; gap: 4px;
-      padding: 4px; border-radius: 999px;
-      background: rgba(11, 14, 18, 0.72); border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px); box-shadow: 0 5px 18px rgba(0,0,0,0.28);
-    }
-    #pane-3d:has(#tc-root.open) #gorunumModu { display: none; }
-    /* 3B model seçimi (gravür | eski): seçim sayfayı yeniden yükler */
-    #modelSecimi {
-      position: absolute; bottom: 64px; left: 16px; z-index: 15;
-      display: flex; flex-wrap: nowrap; align-items: center; gap: 4px;
-      padding: 4px 4px 4px 10px; border-radius: 999px; font-size: 11px; color: #c8d0da;
-      background: rgba(11, 14, 18, 0.72); border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px); box-shadow: 0 5px 18px rgba(0,0,0,0.28);
-    }
-    #modelSecimi[hidden], #gorunumModu [hidden] { display: none; }
-    #pane-3d:has(#tc-root.open) #modelSecimi { display: none; }
-    #modelSecimi .btn { border-radius: 999px; padding: 5px 10px; white-space: nowrap; background: transparent; border-color: transparent; color: #e8edf2; }
-    #modelSecimi .btn:hover { background: rgba(255,255,255,0.10); }
-    #modelSecimi .btn.active {
-      color: #fff4d6; background: rgba(217,130,43,0.18);
-      border-color: #f5c45e; box-shadow: inset 0 0 0 1px rgba(245,196,94,0.2);
-    }
-    #gorunumModu .btn { border-radius: 999px; padding: 5px 10px; white-space: nowrap; background: transparent; border-color: transparent; color: #e8edf2; }
-    #gorunumModu .btn:hover { background: rgba(255,255,255,0.10); }
-    #gorunumModu .btn.active {
-      color: #fff4d6; background: rgba(217,130,43,0.18);
-      border-color: #f5c45e; box-shadow: inset 0 0 0 1px rgba(245,196,94,0.2);
     }
     .hud-bottom {
       position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 10;
@@ -343,9 +317,10 @@
       .nav-stats { display: none; }
     }
     @media (max-width: 640px) {
-      .navbar { padding: 0 10px; gap: 8px; }
-      .brand h1 { font-size: 13px; }
-      #ayarlarDugmesi { padding: 6px 10px; }
+      .navbar { padding: 0 10px; gap: 6px; }
+      .brand h1 { font-size: 12.5px; }
+      .nav-actions { gap: 5px; }
+      .nav-pill-btn { padding: 5px 9px; font-size: 11.5px; }
     }
   </style>
   <script type="importmap">
@@ -365,7 +340,33 @@
         <h1>16. Yüzyıl Üsküdar (1519–1591) · 3B Tarihî Kent</h1>
       </div>
     </div>
-    <button id="ayarlarDugmesi" type="button" aria-expanded="false" aria-controls="ayarlarPaneli">⚙️ Ayarlar</button>
+    <div class="nav-actions">
+      <div class="katman-menu-kapsayici" id="katmanMenuKapsayici">
+        <button id="katmanlarDugmesi" class="nav-pill-btn" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="katmanlarMenusu">
+          <span id="katmanlarDugmeMetni">🎨 Katmanlar</span>
+          <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="katmanlarMenusu" class="katmanlar-menusu" role="menu" aria-label="16. Yüzyıl Veri Katmanları" hidden>
+          <div class="km-baslik">16. Yüzyıl Veri Katmanları</div>
+          <button type="button" class="km-oge" role="menuitemcheckbox" data-layer="women" aria-checked="false">
+            <span class="km-sol"><i class="km-renk" style="background:#f43f5e;"></i>👩 Kadın Mülkiyeti</span>
+            <span class="km-tik" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="km-oge" role="menuitemcheckbox" data-layer="well_green" aria-checked="false">
+            <span class="km-sol"><i class="km-renk" style="background:#06b6d4;"></i>💧 Su Kuyuları &amp; Bağ-Bostan</span>
+            <span class="km-tik" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="km-oge" role="menuitemcheckbox" data-layer="price" aria-checked="false">
+            <span class="km-sol"><i class="km-renk" style="background:#eab308;"></i>🪙 Ev Fiyatları (Altın)</span>
+            <span class="km-tik" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="km-oge" role="menuitemcheckbox" data-layer="social" aria-checked="false">
+            <span class="km-sol"><i class="km-renk" style="background:#38bdf8;"></i>🤝 Borç &amp; Kefalet Ağı</span>
+            <span class="km-tik" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="nav-stats" style="display:none;">
       <span class="chip gold" id="stat-streets">Sokaklar</span>
       <span class="chip" id="stat-blds">617 Yapı</span>
@@ -381,55 +382,6 @@
           <span style="font-size:12px;color:#9aa5b5;">617 Saf 16. Yüzyıl Belgeli Yapı · <span id="alt-baslik-sokak">Sokaklar</span> · 4B Zaman & Göz Hizası Modu</span>
         </div>
         <div id="viewport" style="width:100%;height:100%;"></div>
-
-        <!-- Ayarlar paneli: .hud-top'tan önce; tüm ayar düğmeleri burada toplanır -->
-        <aside id="ayarlarPaneli" hidden data-mod="3d">
-          <div class="ay-head">
-            <strong>Ayarlar</strong>
-            <button type="button" id="ayarlarKapat" aria-label="Ayarları kapat">✕</button>
-          </div>
-          <section class="ay-bolum">
-            <h2 class="ay-baslik">Mod</h2>
-            <nav class="mode-tabs" aria-label="Platform Görünüm Modları">
-              <button class="mode-tab active" data-tab="3d">🏘️ Şehri Keşfet (Ev &amp; Sokak)</button>
-              <button class="mode-tab" data-tab="tour" id="tab-btn-tour">🎯 Keşif Görevleri (0 / 120)</button>
-              <button class="mode-tab" data-tab="curtain" id="tab-btn-curtain">🌗 Zaman Perdesi (1550 ↔ 2026)</button>
-            </nav>
-          </section>
-          <section class="ay-bolum ay-serbest">
-            <h2 class="ay-baslik">Bölge ve katman</h2>
-            <div id="ay-slot-bolge"></div>
-          </section>
-          <section class="ay-bolum ay-serbest">
-            <h2 class="ay-baslik">Zaman, sokak ve ışık</h2>
-            <div id="ay-slot-zaman"></div>
-          </section>
-          <section class="ay-bolum ay-gorunum">
-            <h2 class="ay-baslik">Görünüm</h2>
-            <!-- Görünüm modu: .hud-top dışında (keşif turu .hud-top'u gizler) -->
-            <div id="gorunumModu" role="group" aria-label="Sahne görünüm modu">
-              <button class="btn" data-look="gercekci" aria-pressed="false">☀️ Gerçekçi</button>
-              <button class="btn" data-look="altin_saat" aria-pressed="false">🌇 Altın Saat</button>
-              <button class="btn" data-look="minyatur" aria-pressed="false">🎨 Minyatür</button>
-              <button class="btn" data-look="ogleden_sonra" aria-pressed="false" hidden>🌤️ Öğleden Sonra</button>
-            </div>
-          </section>
-          <section class="ay-bolum ay-gorunum ay-model">
-            <h2 class="ay-baslik">3B model</h2>
-            <a href="/web/harita_1550.html" style="display:block;margin:6px 0 10px;color:#fbbf24;font-size:13px">🗺️ Gerçek arazi ve 1500'lerin sınırları →</a>
-            <!-- 3B model seçimi: gravür (yeni, varsayılan) ya da eski kutu model; ?model=eski|gravur URL'si önceliklidir -->
-            <div id="modelSecimi" role="group" aria-label="3B model seçimi">
-              <span>Model:</span>
-              <button class="btn" data-model="yeni" aria-pressed="false">🏛️ Yeni</button>
-              <button class="btn" data-model="gravur" aria-pressed="false">🖋️ Gravür</button>
-              <button class="btn" data-model="eski" aria-pressed="false" style="display:none">📦 Eski</button>
-            </div>
-          </section>
-          <section class="ay-bolum ay-serbest">
-            <h2 class="ay-baslik">İpucu</h2>
-            <div id="ay-slot-ipucu"></div>
-          </section>
-        </aside>
 
         <div class="hud-top">
           <div class="hud-box">
@@ -548,63 +500,30 @@
     import { initDiscoveryExperience } from "./discovery_tour.js";
     import { araziTablosu } from "./yol_ciz.js";
     import { initSpatialExperiences } from "./spatial_experiences.js";
-    import { initTimeCurtain } from "./time_curtain.js";
     import { initSceneLook } from "./scene_look.js";
 
     let discoveryExp = null;
     let miniatureWorld = null;
     let spatialExp = null;
-    let timeCurtain = null;
 
     // ------------------------------------------------------------------
-    // 0. 3B model seçimi: "gravur" (varsayılan, exports/uskudar_1550_gravur.glb) | "eski" (uskudar_1550_opt.glb)
-    //    "yeni" (varsayılan): gravür GLB'si yüklenir, evler/anıtlar/ağaçlar web/yeni_gorunum.js ile değiştirilir.
-    //    Öncelik: URL ?model= → localStorage "uskudarModel" → yeni. USB paketi yalnız eski modeli gömer.
+    // 0. 3B model seçimi: "yeni" (varsayılan) | "gravur" (yalnız ?model=gravur ile)
+    //    localStorage üzerinden eski "gravur" kaydına düşülmez; açıkça ?model=gravur
+    //    verilmedikçe her zaman "yeni" modeli açılır.
     // ------------------------------------------------------------------
     const YENI_MODEL = "yeni";
     const MODEL_YOLLARI = { gravur: "/exports/uskudar_1550_gravur.glb", eski: "/exports/uskudar_1550_opt.glb" };
     const TASINABILIR_PAKET = typeof window.__USKUDAR_GLB_B64 === "string";
     function modelSecimiOku() {
       if (TASINABILIR_PAKET) return "eski";
-      // "Eski" GLB eski yerleşimde: kayıtlı ya da adresteki "eski" seçimi yeniye düşer.
       const urlSecimi = new URLSearchParams(window.location.search).get("model");
-      if (urlSecimi && (urlSecimi === YENI_MODEL || urlSecimi === "gravur")) return urlSecimi;
-      try {
-        const kayitli = window.localStorage.getItem("uskudarModel");
-        if (kayitli === YENI_MODEL || kayitli === "gravur") return kayitli;
-      } catch (_) {
-        // localStorage kapalıysa varsayılan kullanılır.
-      }
+      if (urlSecimi === "gravur") return "gravur";
       return YENI_MODEL;
     }
     // Yeni görünüm gravür iskeletini kullanır: aktifModel "gravur" kalır, yalnız yeniGorunum açılır.
     const secilenModel = modelSecimiOku();
     let yeniGorunum = secilenModel === YENI_MODEL;
     let aktifModel = yeniGorunum ? "gravur" : secilenModel;
-    const modelDugmeleri = document.querySelectorAll("#modelSecimi [data-model]");
-    function modelDugmeleriniEsitle() {
-      modelDugmeleri.forEach((button) => {
-        const aktif = button.dataset.model === (yeniGorunum ? YENI_MODEL : aktifModel);
-        button.classList.toggle("active", aktif);
-        button.setAttribute("aria-pressed", String(aktif));
-      });
-    }
-    document.getElementById("modelSecimi").hidden = TASINABILIR_PAKET;
-    modelDugmeleri.forEach((button) => {
-      button.addEventListener("click", () => {
-        const secim = button.dataset.model;
-        if (secim === (yeniGorunum ? YENI_MODEL : aktifModel)) return;
-        try {
-          window.localStorage.setItem("uskudarModel", secim);
-        } catch (_) {
-          // Kalıcı kayıt yoksa seçim yalnız URL ile taşınır.
-        }
-        const adres = new URL(window.location.href);
-        adres.searchParams.set("model", secim);
-        window.location.assign(adres.toString()); // en güvenli yol: sahneyi baştan kur
-      });
-    });
-    modelDugmeleriniEsitle();
     // Aşağıdaki GLB yükleme bloğu (USB derleyicisi metnini birebir arar) eski yolu ister. Gravür seçiliyse
     // yükleyici gravür dosyasına yönlenir; 404 ya da bozuk dosyada uyarı yazıp eski modele düşer.
     const asilGltfYukle = GLTFLoader.prototype.load;
@@ -656,9 +575,6 @@
           console.warn("[Model] Gravür modeli yüklenemedi; eski modele dönülüyor.", hata);
           aktifModel = "eski";
           yeniGorunum = false;
-          modelDugmeleriniEsitle();
-          // Eski modelin kendi görünüm kaydı ve düğmeleri geri gelir.
-          document.querySelector('#gorunumModu [data-look="ogleden_sonra"]').hidden = true;
           let eskiMod = "altin_saat";
           try {
             eskiMod = window.localStorage.getItem("uskudar_gorunum_modu") || "altin_saat";
@@ -666,7 +582,6 @@
             eskiMod = "altin_saat";
           }
           sceneLook.setMode(eskiMod);
-          syncLookButtons();
           asilGltfYukle.call(this, url, onLoad, onProgress, onError);
         }
       );
@@ -984,38 +899,74 @@
       modelTuru: () => aktifModel,
       yeniGorunum: () => yeniGorunum,
     });
-    const lookButtons = document.querySelectorAll("#gorunumModu [data-look]");
-    // "Öğleden Sonra" ışığı gravür modelinin varsayılanıdır; eski modelde düğme gizli kalır.
-    document.querySelector('#gorunumModu [data-look="ogleden_sonra"]').hidden = aktifModel !== "gravur";
-    function syncLookButtons() {
-      lookButtons.forEach((button) => {
-        const aktif = button.dataset.look === sceneLook.getMode();
-        button.classList.toggle("active", aktif);
-        button.setAttribute("aria-pressed", String(aktif));
-      });
-    }
-    lookButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        sceneLook.setMode(button.dataset.look);
-        syncLookButtons();
-      });
-    });
-    syncLookButtons();
     window.__sahneGorunumu = sceneLook; // konsoldan denetim için (ör. __sahneGorunumu.sivaSayimi())
 
-    // Ayarlar paneli açma/kapama
-    const ayarlarPaneli = document.getElementById("ayarlarPaneli");
-    const ayarlarDugmesi = document.getElementById("ayarlarDugmesi");
-    const ayarlarKapat = document.getElementById("ayarlarKapat");
-    function ayarlariAcKapa(acik) {
-      const yeni = typeof acik === "boolean" ? acik : ayarlarPaneli.hidden;
-      ayarlarPaneli.hidden = !yeni;
-      ayarlarDugmesi.setAttribute("aria-expanded", String(yeni));
+    // Üst bar kompakt "🎨 Katmanlar ▾" toggle menüsü (yalnız 4 katman; seçiliye tekrar basınca "realistic" olur)
+    let aktifKatmanModu = "realistic";
+    const katmanMenuKapsayici = document.getElementById("katmanMenuKapsayici");
+    const katmanlarDugmesi = document.getElementById("katmanlarDugmesi");
+    const katmanlarDugmeMetni = document.getElementById("katmanlarDugmeMetni");
+    const katmanlarMenusu = document.getElementById("katmanlarMenusu");
+    const KATMAN_KISA_AD = {
+      women: "🎨 Katmanlar · Kadın Mülkiyeti",
+      well_green: "🎨 Katmanlar · Su & Bağ-Bostan",
+      well: "🎨 Katmanlar · Su Kuyuları",
+      green: "🎨 Katmanlar · Bağ & Bostan",
+      price: "🎨 Katmanlar · Ev Fiyatları",
+      social: "🎨 Katmanlar · Borç & Kefalet",
+      realistic: "🎨 Katmanlar",
+    };
+
+    function katmanMenusunuAcKapa(acik) {
+      if (!katmanlarMenusu || !katmanlarDugmesi) return;
+      const yeniDurum = typeof acik === "boolean" ? acik : katmanlarMenusu.hidden;
+      katmanlarMenusu.hidden = !yeniDurum;
+      katmanlarDugmesi.setAttribute("aria-expanded", String(yeniDurum));
     }
-    ayarlarDugmesi.addEventListener("click", () => ayarlariAcKapa());
-    ayarlarKapat.addEventListener("click", () => ayarlariAcKapa(false));
+
+    function katmanMenusunuEsitle(mode) {
+      const norm = mode === "network" ? "social" : (mode || "realistic");
+      aktifKatmanModu = norm;
+      if (katmanlarDugmesi && katmanlarDugmeMetni) {
+        const dogalMi = norm === "realistic";
+        katmanlarDugmesi.classList.toggle("active", !dogalMi);
+        katmanlarDugmeMetni.textContent = KATMAN_KISA_AD[norm] || "🎨 Katmanlar";
+      }
+      katmanlarMenusu?.querySelectorAll(".km-oge").forEach((oge) => {
+        const secili = oge.dataset.layer === norm;
+        oge.classList.toggle("active", secili);
+        oge.setAttribute("aria-checked", String(secili));
+      });
+      const fbSelect = document.getElementById("fb-layer");
+      if (fbSelect && [...fbSelect.options].some((o) => o.value === norm)) {
+        fbSelect.value = norm;
+      }
+      document.querySelectorAll(".layer-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === norm);
+      });
+    }
+
+    katmanlarDugmesi?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      katmanMenusunuAcKapa();
+    });
+    katmanlarMenusu?.querySelectorAll(".km-oge").forEach((oge) => {
+      oge.addEventListener("click", () => {
+        const tiklanan = oge.dataset.layer || "realistic";
+        const zatenSecili = aktifKatmanModu === tiklanan || oge.classList.contains("active");
+        apply3DMode(zatenSecili ? "realistic" : tiklanan);
+        katmanMenusunuAcKapa(false);
+      });
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (katmanlarMenusu && !katmanlarMenusu.hidden && !katmanMenuKapsayici?.contains(e.target)) {
+        katmanMenusunuAcKapa(false);
+      }
+    });
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !ayarlarPaneli.hidden) ayarlariAcKapa(false);
+      if (e.key === "Escape") {
+        if (katmanlarMenusu && !katmanlarMenusu.hidden) katmanMenusunuAcKapa(false);
+      }
     });
 
     // Alt durak çubuğu: tıklanan durağın aktifliği
@@ -1027,7 +978,7 @@
       });
     }
     function initDurakBar() {
-      durakDugmeleri = [...document.querySelectorAll("#free-bar .durak-btn")];
+      durakDugmeleri = [...document.querySelectorAll("#free-bar .durak-btn[data-durak]")];
       durakDugmeleri.forEach((btn) => {
         btn.addEventListener("click", () => {
           const durak = btn.dataset.durak;
@@ -1354,6 +1305,15 @@
         ["#22c55e", "Sulu Bahçe / Bostan"],
         ["#475569", "Sadece Bina / Arsa"],
       ],
+      well_green: [
+        ["#06b6d4", "Su Kuyusu (Bîr) Sütunu"],
+        ["#a855f7", "Üzüm Bağı (Bâğ)"],
+        ["#22c55e", "Sulu Bahçe / Bostan"],
+      ],
+      women: [
+        ["#f43f5e", "Kadın Mâlik / Satıcı / Alıcı / Mirasçı Kaydı"],
+        ["#cbd5e1", "Diğer Sicil Yapıları"],
+      ],
       street: [
         ["#f97316", `Turuncu + Sütun: Tarîk-i Hâs / Çıkmaz Sokak (${cntTarikHas} Ev + ${sb.culdesac} Çıkmaz)`],
         ["#3b82f6", `Soluk Mavi: Tarîk-i Âm / Ana Cadde (${cntTarikAm} Ev)`],
@@ -1387,13 +1347,15 @@
     }
     renderLegend("realistic");
 
-    function apply3DMode(mode) {
+    function apply3DMode(rawMode) {
+      const mode = rawMode === "network" ? "social" : (rawMode || "realistic");
       ringGroup.visible = (mode === "evidence");
       priceBarGroup.visible = (mode === "price");
-      wellBarGroup.visible = (mode === "well");
+      wellBarGroup.visible = (mode === "well" || mode === "well_green");
       culdesacBarGroup.visible = (mode === "street");
       socialArcGroup.visible = (mode === "social");
       renderLegend(mode);
+      katmanMenusunuEsitle(mode);
 
       if (miniatureWorld) {
         if (mode === "street") {
@@ -1421,7 +1383,7 @@
         if (!p) continue;
         if (mode === "women") {
           mesh.material = womenParcelSet.has(p.id)
-            ? getGlowMat(0xfbbf24, 0xd97706, 0.52)
+            ? getGlowMat(0xfb7185)
             : (miniatureWorld.basePlasterMat.get(mesh) || originalMats.get(mesh));
         } else if (mode === "evidence") {
           mesh.material = getFlatMat(p.evidence_tier === "direct" ? 0xf6c453 : 0x7dd3fc);
@@ -1435,6 +1397,11 @@
         } else if (mode === "green") {
           if (p.has_vineyard) mesh.material = getFlatMat(0xc084fc);
           else if (p.has_garden_only) mesh.material = getFlatMat(0x4ade80);
+          else mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "well_green") {
+          if (p.has_vineyard) mesh.material = getFlatMat(0xc084fc);
+          else if (p.has_garden || p.has_garden_only) mesh.material = getFlatMat(0x4ade80);
+          else if (p.has_well) mesh.material = getGlowMat(0x38bdf8);
           else mesh.material = miniatureWorld.basePlasterMat.get(mesh);
         } else if (mode === "street") {
           if (p.street_access === "tarik_has") mesh.material = getGlowMat(0xfb923c, 0xea580c, 0.4);
@@ -1657,52 +1624,16 @@
           clearDurakActive();
         },
       });
-      // JS ile oluşturulan kontrolleri ayarlar paneline taşı (düğümler yeniden yaratılmaz).
-      const fbAyarlarEl = document.getElementById("fb-ayarlar");
-      if (fbAyarlarEl) document.getElementById("ay-slot-bolge")?.appendChild(fbAyarlarEl);
-      const spBarEl = document.querySelector("#pane-3d .sp-bar");
-      if (spBarEl) document.getElementById("ay-slot-zaman")?.appendChild(spBarEl);
+      // Ayarlar çekmecesi kaldırıldığı için dinamik çubuklar gizli tutulur; durak ve mod geçişleri bağlanır.
+      document.getElementById("fb-ayarlar")?.setAttribute("hidden", "");
+      document.querySelector("#pane-3d .sp-bar")?.setAttribute("hidden", "");
       const exploreTipEl = document.getElementById("explore-tip");
-      if (exploreTipEl) document.getElementById("ay-slot-ipucu")?.appendChild(exploreTipEl);
-      initDurakBar();
-      timeCurtain = initTimeCurtain({
-        THREE,
-        scene,
-        camera,
-        controls,
-        renderer,
-        b2t,
-        solvedData,
-        waqfData,
-        socialData,
-        communityData,
-        economyData,
-        womenParcelSet,
-        parcelById,
-        anchorById,
-        apply3DMode,
-        labelGroup,
-        ringGroup,
-        wellBarGroup,
-        priceBarGroup,
-        culdesacBarGroup,
-        socialArcGroup,
-        onInspectEntity(entityId, isAnchor) {
-          spatialExp?.onSelectEntity(entityId);
-          if (discoveryExp) {
-            discoveryExp.handleEntitySelection(entityId, isAnchor);
-          } else {
-            const item = isAnchor ? anchorById.get(entityId) : parcelById.get(entityId);
-            if (item) showInspector(item, isAnchor);
-          }
-        },
-      });
-      if (currentTab === "curtain") {
-        spatialExp?.setYearForTour(true);
-        spatialExp?.exitStreetView();
-        discoveryExp?.set3DSubMode("curtain");
-        timeCurtain.open();
+      if (exploreTipEl) {
+        exploreTipEl.hidden = true;
+        exploreTipEl.classList.add("hidden");
       }
+      initDurakBar();
+      bindModeTabs();
     });
 
     // Raycast click on 3D buildings & guided tour beacons
@@ -2037,41 +1968,38 @@
     // ------------------------------------------------------------------
     // Start in Free Exploration Mode ("3d") — ZERO questions on startup!
     let currentTab = "3d";
-    document.querySelectorAll(".mode-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        currentTab = tab.dataset.tab;
-        ayarlarPaneli.dataset.mod = currentTab;
-        ayarlariAcKapa(false);
-        document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const is3DPane = (currentTab === "tour" || currentTab === "3d" || currentTab === "curtain");
-        const paneId = is3DPane ? "pane-3d" : `pane-${currentTab}`;
-        document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
-        document.getElementById(paneId)?.classList.add("active");
-        document.getElementById("inspector").classList.toggle("hidden", currentTab !== "map");
-        if (currentTab === "curtain") {
-          flyCam = null;
-          flyTgt = null;
-          spatialExp?.setYearForTour(true);
-          spatialExp?.exitStreetView();
-          discoveryExp?.set3DSubMode("curtain");
-          timeCurtain?.open();
-        } else {
-          timeCurtain?.close();
-        }
-        if (currentTab === "tour") {
-          spatialExp?.setYearForTour(true);
-          spatialExp?.exitStreetView();
-          discoveryExp?.set3DSubMode("tour");
-        }
-        if (currentTab === "3d") {
-          spatialExp?.setYearForTour(false);
-          discoveryExp?.set3DSubMode("free");
-        }
-        if (currentTab === "map") setTimeout(initMap, 50);
-        if (is3DPane) handleResize();
+    function switchModeTab(nextTab) {
+      if (!nextTab) return;
+      currentTab = nextTab;
+      katmanMenusunuAcKapa(false);
+      document.querySelectorAll(".mode-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === currentTab);
       });
-    });
+      const is3DPane = (currentTab === "tour" || currentTab === "3d");
+      const paneId = is3DPane ? "pane-3d" : `pane-${currentTab}`;
+      document.querySelectorAll(".view-pane").forEach((p) => p.classList.remove("active"));
+      document.getElementById(paneId)?.classList.add("active");
+      document.getElementById("inspector")?.classList.toggle("hidden", currentTab !== "map");
+      if (currentTab === "tour") {
+        spatialExp?.setYearForTour(true);
+        spatialExp?.exitStreetView();
+        discoveryExp?.set3DSubMode("tour");
+      }
+      if (currentTab === "3d") {
+        spatialExp?.setYearForTour(false);
+        discoveryExp?.set3DSubMode("free");
+      }
+      if (currentTab === "map") setTimeout(initMap, 50);
+      if (is3DPane) handleResize();
+    }
+    function bindModeTabs() {
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        if (tab.dataset.boundModeTab) return;
+        tab.dataset.boundModeTab = "1";
+        tab.addEventListener("click", () => switchModeTab(tab.dataset.tab));
+      });
+    }
+    bindModeTabs();
 
     function handleResize() {
       if (!viewport.clientWidth || !viewport.clientHeight) return;
@@ -2080,21 +2008,19 @@
       renderer.setSize(viewport.clientWidth, viewport.clientHeight);
       composer.setSize(viewport.clientWidth, viewport.clientHeight);
       sceneLook.onResize(viewport.clientWidth, viewport.clientHeight);
-      timeCurtain?.handleResize();
     }
     window.addEventListener("resize", handleResize);
 
     let lastFrameMs = 0;
     function animate(nowMs = 0) {
       requestAnimationFrame(animate);
-      if (currentTab === "tour" || currentTab === "3d" || currentTab === "curtain") {
+      if (currentTab === "tour" || currentTab === "3d") {
         const t = nowMs * 0.001;
         const dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) * 0.001) : 0.016;
         const ucusOrani = 1 - Math.exp(-4.7 * (lastFrameMs ? Math.min(0.3, (nowMs - lastFrameMs) * 0.001) : 0.016)); // uçuş süresi kare hızına bağlı olmasın
         lastFrameMs = nowMs;
         if (discoveryExp) discoveryExp.updatePulse(t);
         if (spatialExp) spatialExp.update(t, dt);
-        if (timeCurtain) timeCurtain.updatePulse(t);
 
         // Animate miniature Bosphorus wave curls & rocking Ottoman kayıks
         if (miniatureWorld?.seaMiniatureTex) {

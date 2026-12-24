@@ -134,9 +134,11 @@ export function initDiscoveryExperience(ctx) {
     return { tag, street: `${rd.fullName} (~${rd.dist} m) · ${stConcept}`, story, rd };
   }
 
-  // -------------------------------------------------------------------------
-  // 2. Dynamic Ottoman Miniature SVG Illustrations for Wide Pop-ups!
-  // -------------------------------------------------------------------------
+  const ISTIGLAL_REHIN_RE = /isti[ğg]l[aâ]l|reh[i]?n|bi['’]?l-?vef[aâ]|bey[‘'’]?-?i\s+vef[aâ]|vef[aâ]en/i;
+  function hasIstiglalRehin(item) {
+    if (!item) return false;
+    return ISTIGLAL_REHIN_RE.test(`${item.baslik || ""} ${item.metin_ozet || ""}`);
+  }
   function renderMiniatureBuildingSVG(item, isAnchor = false) {
     if (isAnchor) {
       const isLost = item.evidence_tier === "lost_waqf_anchor";
@@ -180,9 +182,9 @@ export function initDiscoveryExperience(ctx) {
         </linearGradient>
       </defs>
       <rect width="440" height="136" rx="10" fill="url(#pBg)" stroke="#8c6229" stroke-width="2"/>
-      <!-- Miniature Cobblestone Ground -->
-      <rect x="0" y="110" width="440" height="26" fill="${item.street_access === "tarik_has" ? "#d99b72" : "#cbb389"}" stroke="#432e1c" stroke-width="1.5"/>
-      <path d="M12 122 H428 M40 110 V136 M95 110 V136 M155 110 V136 M215 110 V136 M275 110 V136 M335 110 V136 M390 110 V136" stroke="#5c4028" stroke-width="1" opacity="0.45"/>
+      <!-- Miniature Compacted Earth Ground -->
+      <rect x="0" y="110" width="440" height="26" fill="${item.street_access === "tarik_has" ? "#d6a074" : "#c8ad80"}" stroke="#432e1c" stroke-width="1.5"/>
+      <path d="M16 119 Q110 116 220 120 T424 118 M28 128 Q145 125 265 129 T416 127" fill="none" stroke="#6e4e30" stroke-width="1.1" opacity="0.42"/>
 
       <!-- Garden / Vineyard / Cypress on Left -->
       ${item.has_vineyard ? `
@@ -355,7 +357,7 @@ export function initDiscoveryExperience(ctx) {
   const TASKS = [
     {
       id: "t1", num: 1, outcome: "Tarîk-i âm (herkese açık genel yol) kavramını haritada ayırt etme",
-      title: "Belgedeki Yolu Bul: Tarîk-i Âm Hangisi?",
+      title: "Belgedeki Yolu Bul: Tarîk-i Âm",
       layerMode: "realistic",
       roadCandidates: [
         { roadIndex: 5,  num: 1, label: "1. Yol", ok: true, kay: -1 },  // Gülfem – Selman Ağa Caddesi
@@ -363,23 +365,26 @@ export function initDiscoveryExperience(ctx) {
         { roadIndex: 49, num: 3, label: "3. Yol", ok: false, alt: true }, // Gerede Mescidi Çıkmazı
         { roadIndex: 8,  num: 4, label: "4. Yol", ok: true },  // Selman Ağa – Kepçe Caddesi
       ],
-      question: "Bir ev satışında evin bir sınırı 'tarîk-i âm' diye yazılmış. Bu söz, mahalleli olsun olmasın herkesin gelip geçtiği yol demektir. İşaretli yolların iki ucunu da takip et. Hangisi böyle bir yol olabilir? (Birden fazla doğru var; birini seç.)",
+      context: "16. yüzyıl Üsküdar kadı sicillerinde camilere, çeşmelere ve komşu mahallelere kesintisiz bağlanan umumi yollar sınır kayıtlarında şöyle anılır:",
+      quoteRef: "USK084 · GENEL SINIR KAYDI",
+      quote: "…tarafeyni tarîk-i âm ile mahdûd ve mümtâz mülk menzil…",
+      prompt: "Toprak sokak ağının mahalleler içindeki uzanışını incelediğinde, işaretli güzergâhlardan hangisi tarîk-i âm niteliği taşır? (Doğru yollardan birini seçmen yeterli.)",
       choices: [
         { id: "r5",  label: "1. Yol", ok: true,  roadIndex: 5 },
         { id: "r41", label: "2. Yol", ok: false, roadIndex: 41 },
         { id: "r49", label: "3. Yol", ok: false, roadIndex: 49 },
         { id: "r8",  label: "4. Yol", ok: true,  roadIndex: 8 },
       ],
-      wrongMsg: "Bu yoldan yürüdüğünü düşün: Öbür ucundan başka bir mahalleye çıkabilir misin?",
+      wrongMsg: "Seçtiğin toprak sokağın iki ucundaki bağlantıya dikkat et: Başka bir sokağa veya mahalleye açılıyor mu?",
       wrongById: {
-        r41: "2. Yol'un bir ucu evlerin arasında kapanıyor; buradan geçip gidilemez.",
-        r49: "3. Yol'un bir ucu evlerin arasında kapanıyor; buradan geçip gidilemez.",
+        r41: "2. Yol birkaç hanenin önünde son buluyor; mahalleler arası genel geçişe açık değil.",
+        r49: "3. Yol evlerin arasında kapanıyor; kesintisiz bir geçiş yolu değil.",
       },
-      explain: "Doğru! 1. Yol ve 4. Yol'un iki ucu da açıktır, mahalleleri birbirine bağlar. Sicillerde böyle yollara 'tarîk-i âm' denir.",
+      explain: "Doğru! 1. Yol ve 4. Yol iki ucu da açık biçimde mahalleleri birbirine bağlayan umumi geçiş güzergâhlarıdır; sicillerde bu tür yollara 'tarîk-i âm' adı verilir.",
     },
     {
       id: "t2", num: 2, outcome: "Tarîk-i hâs (çıkmaz sokak) kavramını ve yapısını tanıma",
-      title: "Belgedeki Yolu Bul: Tarîk-i Hâs Hangisi?",
+      title: "Belgedeki Sokağı Bul: Tarîk-i Hâs",
       layerMode: "realistic",
       roadCandidates: [
         { roadIndex: 1,  num: 1, label: "1. Yol", ok: false }, // Sahil Ana Caddesi
@@ -387,70 +392,77 @@ export function initDiscoveryExperience(ctx) {
         { roadIndex: 45, num: 3, label: "3. Yol", ok: true },  // Mehmed Paşa İmâreti Çıkmazı
         { roadIndex: 2,  num: 4, label: "4. Yol", ok: false }, // Çarşı – Gülfem – Doğancılar Caddesi
       ],
-      question: "Başka bir evin sınırında bu kez 'tarîk-i hâs' yazıyor. 'Hâs' özel demektir: Yolu yalnız orada oturanlar kullanır. İşaretli yollardan hangisi böyle bir yol olabilir? (Birden fazla doğru var; birini seç.)",
+      context: "Bazı mülk satış hükümlerinde ise sınır komşusu olarak umumi yol yerine özel iç sokak kaydı düşülür:",
+      quoteRef: "KADI SİCİLİ · SINIR TARİFİ",
+      quote: "…bir cânibi tarîk-i hâs ile mahdûd mülk menzil…",
+      prompt: "Transit yolcuların geçemediği, yalnızca o sokaktaki birkaç komşu hanenin kapısına uzanan bu özel sokak düzeni işaretli yollardan hangisinde görülüyor? (Doğru yollardan birini seçmen yeterli.)",
       choices: [
         { id: "r1",  label: "1. Yol", ok: false, roadIndex: 1 },
         { id: "r42", label: "2. Yol", ok: true,  roadIndex: 42 },
         { id: "r45", label: "3. Yol", ok: true,  roadIndex: 45 },
         { id: "r2",  label: "4. Yol", ok: false, roadIndex: 2 },
       ],
-      wrongMsg: "Bu yolu kimler kullanır? Yalnız orada oturanlar mı, başka yere giden herkes mi? Yolun uçlarına bak.",
+      wrongMsg: "Seçtiğin yolun kent içindeki işlevini düşün: Mahalleleri boydan boya bağlayan bir ana damar mı, yoksa birkaç evin önünde biten iç sokak mı?",
       wrongById: {
-        r1: "1. Yol kıyı boyunca uzanıyor ve iki ucu da açık; herkes geçer.",
-        r2: "4. Yol birçok mahalleden geçiyor ve iki ucu da açık; herkes geçer.",
+        r1: "1. Yol sahil boyunca kesintisiz uzanan, herkesin kullandığı ana kıyı yoludur.",
+        r2: "4. Yol çarşıdan yamaç mahallelerine kesintisiz çıkan işlek bir ana güzergâhtır.",
       },
-      explain: "Doğru! 2. Yol ve 3. Yol birkaç evin önünde sona erer. Geçip gidilemediği için yalnız orada oturanlar kullanır. Bugün buna çıkmaz sokak diyoruz.",
+      explain: "Doğru! 2. Yol ve 3. Yol birkaç hanenin avlu kapısında son bulan çıkmaz sokaklardır. Yalnız orada oturan komşuların kullanımına mahsus olduğu için sicillerde 'tarîk-i hâs' diye kaydedilir.",
     },
     {
       id: "t3", num: 3, outcome: "Çıkmaz sokak (tarîk-i hâs) ile mahremiyet ve mahalle güvenliği ilişkisi",
-      title: "Belgedeki Evi Bul: Bir Yanı Tarîk-i Hâs",
+      title: "Belgedeki Evi Bul: Âlemşah Hatun'un Mirası",
       layerMode: "realistic",
-      neutralRoads: [0, 3, 12, 49],
+      neutralRoads: [0, 3, 5, 6, 12, 49, 62],
       focusIds: ["USK084_557", "USK002_704", "USK084_736", "USK002_117"],
       pins: [
-        { id: "USK084_557",  label: "1. Mülk" },
+        { id: "USK084_557", label: "1. Mülk" },
         { id: "USK002_704", label: "2. Mülk" },
-        { id: "USK084_736",  label: "3. Mülk" },
-        { id: "USK002_117",  label: "4. Mülk" },
+        { id: "USK084_736", label: "3. Mülk" },
+        { id: "USK002_117", label: "4. Mülk" },
       ],
       checklist: [], // işaret kutusu yok; yalnız "yaklaş" ve "seç" adımları
       pickLabel: "Bunu seç",
       entityChoiceMap: { "USK084_557": "m1", "USK002_704": "m2", "USK084_736": "m3", "USK002_117": "m4" },
-      question: "1591 tarihli belge (USK084 #557) Gerede Mahallesi'ndeki bir evi anlatıyor: '…bir cânibi [yanı] tarîk-i hâs…' Açık taş rengi sokakları uçlarına kadar takip et. 🔍 düğmesine ya da numaraya tıkla, ev yakına gelsin. Bulduğunda 'Bunu seç'e bas.",
+      context: "1591 tarihli miras satış hükmü, Gerede Mahallesi'ndeki bir mülkü komşuları ve cephe aldığı sokakla şöyle tarif ediyor:",
+      quoteRef: "USK084 · HÜKÜM #557 (1591)",
+      quote: "…bir cânibi Baba Kemal mülkü, bir cânibi Ali b. Abdullah mülkü ve bir cânibi tarîk-i hâs ile mahdûd menzil…",
+      prompt: "Toprak sokakların uzanışını ve dört aday mülkün konumunu yakından inceleyerek belgede anlatılan evi belirle.",
       choices: [
         { id: "m1", label: "1. Mülk", ok: true, entityId: "USK084_557" },
         { id: "m2", label: "2. Mülk", ok: false, entityId: "USK002_704" },
         { id: "m3", label: "3. Mülk", ok: false, entityId: "USK084_736" },
         { id: "m4", label: "4. Mülk", ok: false, entityId: "USK002_117" },
       ],
-      wrongMsg: "Tarîk-i hâsı hatırla: yalnız orada oturanların kullandığı yol. Seçtiğin mülkün önündeki yol nereye gidiyor?",
+      wrongMsg: "Belgedeki 'tarîk-i hâs' sınırını hatırla; seçtiğin mülkün cephe aldığı toprak sokağın nereye uzandığını kontrol et.",
       wrongById: {
-        m2: "2. Mülk'ün yanındaki yol iki yöne de devam ediyor.",
-        m3: "3. Mülk'ün yanındaki yol iki yöne de devam ediyor.",
-        m4: "4. Mülk'ün yanındaki yol iki yöne de devam ediyor.",
+        m2: "2. Mülk'ün yanındaki toprak sokak her iki yönde de kesintisiz devam ediyor.",
+        m3: "3. Mülk iki ucu açık, genel geçişe elverişli bir yol üzerindedir.",
+        m4: "4. Mülk'ün önündeki sokak kapanmıyor, komşu sokağa bağlanıyor.",
       },
       follow: {
         orbit: "USK084_557",
-        intro: "Doğru, 1. Mülk çıkmaz sokağın kenarında. Şimdi ikinci soru:",
-        question: "Bu evin önünden yalnız komşular geçiyor. Böyle bir sokakta oturmak aileye ne sağlamış olabilir?",
+        intro: "Doğru, 1. Mülk belgedeki sınır tarifine uyuyor.",
+        context: "16. yüzyıl Üsküdar mahallelerinde konutların önemli bir bölümü bu tür bir sokak düzeninde (tarîk-i hâs) konumlanmıştır.",
+        prompt: "Bu sokak düzeni, hane yaşamı açısından öncelikle ne sağlamıştır?",
         choices: [
-          { id: "f1", label: "Evin önünde dükkân açıp çok müşteri bulma", ok: false },
-          { id: "f2", label: "İskeleye ve çarşıya daha çabuk ulaşma", ok: false },
-          { id: "f3", label: "Yabancı gözlerden uzak, daha korunaklı bir yaşam", ok: true },
-          { id: "f4", label: "Yük arabalarıyla kapıya kadar kolay taşıma", ok: false },
+          { id: "f1", label: "Kapı önünde dükkân işletip yoğun müşteri çekme olanağı", ok: false },
+          { id: "f2", label: "İskeleye ve ana çarşıya daha kestirme ulaşım", ok: false },
+          { id: "f3", label: "Yabancı geçişinden uzak, mahremiyeti ve komşu güvenliği güçlü bir yaşam alanı", ok: true },
+          { id: "f4", label: "Yük beygirleriyle kapı önüne kadar yoğun sevkiyat kolaylığı", ok: false },
         ],
-        wrongMsg: "Sokaktan kimlerin geçtiğini, kimlerin geçmediğini düşün.",
+        wrongMsg: "Bu sokağın kent içi ulaşım akışıyla ilişkisini düşün: Sokağa kimler girer, yabancı yolcular buradan geçer mi?",
         wrongById: {
-          f1: "Müşteri için gelip geçeni çok olan yol gerekir; buradan yabancı geçmiyor.",
-          f2: "Sokağın bir ucu kapalı; bu, yolu kısaltmaz.",
-          f4: "Dar ve bir ucu kapalı sokak araba için kolaylık sağlamaz.",
+          f1: "Ticaret ve müşteri akışı için herkesin gelip geçtiği işlek bir ana yol gerekir.",
+          f2: "Bir ucu kapalı sokak yolu kısaltmaz; aksine transit geçişi keser.",
+          f4: "Dar ve kapalı uçlu toprak sokak, yük beygirleriyle yoğun taşımacılık için elverişli değildir.",
         },
       },
-      explain: "Doğru! Tarihçiler çıkmaz sokağın aileye mahremiyet, mahalleye güvenlik sağladığını düşünür.",
+      explain: "Doğru! Çıkmaz sokak (tarîk-i hâs) yabancıların transit geçişini kestiği için ailelere mahremiyet, komşu hanelere ise doğal bir güvenlik ve ortak avlu hissi sağlıyordu.",
     },
     {
       id: "t4", num: 4, outcome: "Fevkânî (iki katlı / üst katlı) yapı mimarisini 3B sahnede tanıma",
-      title: "Belgedeki Evi Bul: Fevkânî ve Tahtânî",
+      title: "Belgedeki Evi Bul: İlyas b. Hızır'ın Terekesi",
       layerMode: "realistic",
       // Avlu öğesi yok; yalnız yakından, alçaktan bakış
       yards: {
@@ -470,24 +482,27 @@ export function initDiscoveryExperience(ctx) {
         { id: "USK001_721", label: "4. Yapı" },
       ],
       entityChoiceMap: { "KOMSU_0001": "b1", "USK026_494": "b2", "USK084_184": "b3", "USK001_721": "b4" },
-      question: "1519'da mahkeme kâtibi İlyas'ın evini çizmemiş, iki kelimeyle anlatmış: 'fevkānî ve tahtânî evler' (USK001 #721). Fevkānî: üst katta olan. Tahtânî: alt katta olan. Buna göre İlyas'ın evi nasıl bir evdi? Numaralara tıkla, her yapının çevresinde dolaş; gördüğün katları işaretle, sonra belgedeki tarife uyan yapıyı seç.",
+      context: "Mehmed Paşa İmâreti Mahallesi'ndeki mütevazı konut satışlarında yapılar yalnızca tek katlı ('tahtânî bir beyt') kaydedilirken, 1519 tarihli miras taksiminde İlyas b. Hızır'ın mülkü şöyle tescil edilmiştir:",
+      quoteRef: "USK001 · HÜKÜM #721 (1519)",
+      quote: "…merhûm İlyas b. Hızır'ın muhallefâtından fevkânî ve tahtânî evler…",
+      prompt: "Sahnedeki dört yapının mimarisini yakından karşılaştırarak İlyas'ın evini belirle.",
       choices: [
         { id: "b1", label: "1. Yapı", ok: false, entityId: "KOMSU_0001" },
         { id: "b2", label: "2. Yapı", ok: false, entityId: "USK026_494" },
         { id: "b3", label: "3. Yapı", ok: false, entityId: "USK084_184" },
         { id: "b4", label: "4. Yapı", ok: true, entityId: "USK001_721" },
       ],
-      wrongMsg: "Belgede hem 'üst' hem 'alt' geçiyor. Seçtiğin yapıda ikisi de var mı?",
+      wrongMsg: "Mahalledeki tek katlı evler sicilde yalnızca 'tahtânî' diye anılıyor. İlyas'ın kaydında buna ek olarak 'fevkânî' birimler de geçtiğine göre yapının kat düzeni nasıl olmalıdır?",
       wrongById: {
-        b1: "1. Yapı yalnız zemin kattan oluşuyor.",
-        b2: "2. Yapı yalnız zemin kattan oluşuyor.",
-        b3: "3. Yapı yalnız zemin kattan oluşuyor.",
+        b1: "1. Yapı yalnızca zemin kattan (tahtânî) oluşan tek katlı bir hanedir.",
+        b2: "2. Yapı tek katlıdır; belgede ayrıca belirtilen fevkânî kat bu yapıda yer almıyor.",
+        b3: "3. Yapı sicilde yalnızca 'tahtânî bir beyt' olarak kaydedilen tek katlı konut tipindedir.",
       },
-      explain: "Doğru! Belgede hem alt kat (tahtânî) hem üst kat (fevkânî) sayılıyor; dört yapıdan yalnız 4. Yapı iki katlı. 500 yıl önceki evlerin kaç katlı olduğunu işte böyle, belgedeki kelimelerden öğreniyoruz. Üsküdar kayıtlarında üst katlı evler daha pahalıya satılmış: 22 evin ortanca fiyatı 174 altın, üst katı yazılmayan 100 evinki 50 altın.",
+      explain: "Doğru! Osmanlı konut mimarisinde zemin kata 'tahtânî', onun üzerine yükselen cumbalı üst kata ise 'fevkânî' denirdi. Dört yapı içinde hem alt hem üst katı bulunan tek konut 4. Yapı'dır. Üsküdar sicillerinde fevkânî katlı evlerin ortanca satış değeri 174 altın iken, tek katlı evlerde bu değer 50 altındır.",
     },
     {
       id: "t5", num: 5, outcome: "Bîr (su kuyusu) ve furun (fırın) donatılarını belgeden okuyup evle eşleştirme",
-      title: "Belgedeki Evi Bul: Avlulara Yakından Bak",
+      title: "Belgedeki Mülkü Bul: Nasûh b. Halîfe'nin Menzili",
       layerMode: "realistic",
       focusIds: ["USK084_1175", "USK084_100", "USK084_483", "USK084_610"],
       pins: [
@@ -506,48 +521,55 @@ export function initDiscoveryExperience(ctx) {
       },
       checklist: ["Kuyu", "Fırın", "Meyve ağacı"],
       entityChoiceMap: { "USK084_1175": "e1", "USK084_100": "e2", "USK084_483": "e3", "USK084_610": "e4" },
-      question: "1591 tarihli belge (USK084 #483): '…bir evini ve bir kulübe evi ve iki odayı ve fırını ve kuyuyu ve bahçeyi ve eşcâr-ı müsmire [meyve ağaçları]… müştemil [içeren] olan mülk menzil…' Bu belge hangi evi anlatıyor? Numaralara tıkla, evlerin çevresinde dolaş; avluda gördüklerini işaretle, sonra seç.",
+      context: "1591 tarihli müzayede hükmünde, vefat eden Nasûh b. Halîfe'nin yetim oğlu Mustafa'ya kalan mülk şöyle kaydedilmiştir:",
+      quoteRef: "USK084 · HÜKÜM #483 (1591)",
+      quote: "…Ümmü Hâtun ve Kayıkçı İbrahim mülkleriyle ve iki tarafı tarîk-i âm ile mahdûd; furun, bi’r-i mâ’ ve eşcâr-ı müsmireyi müştemil mülk menzil…",
+      prompt: "Dört hanenin avlu müştemilatını yakından inceleyerek bu kayda uyan evi bul.",
       choices: [
         { id: "e1", label: "1. Ev", ok: false, entityId: "USK084_1175" },
         { id: "e2", label: "2. Ev", ok: false, entityId: "USK084_100" },
         { id: "e3", label: "3. Ev", ok: true,  entityId: "USK084_483" },
         { id: "e4", label: "4. Ev", ok: false, entityId: "USK084_610" },
       ],
-      wrongMsg: "Belgede sayılanları tek tek oku ve seçtiğin evin avlusuna yeniden bak. Hepsi orada mı?",
+      wrongMsg: "Belgede evin avlusunda üç ayrı donatı ve dikili unsur bir arada sayılıyor. Seçtiğin hanenin avlusunda bunların tamamı bulunuyor mu?",
       wrongById: {
-        e1: "1. Ev'in avlusunda belgede sayılan fırın yok.",
-        e2: "2. Ev'in avlusunda belgede sayılan kuyu yok.",
-        e4: "4. Ev'de yalnız ekili bir bahçe var; belgede sayılan yapılar yok.",
+        e1: "1. Ev'in avlusunda su kuyusu (bi’r-i mâ’) var; ancak furun ve meyveli ağaçlar bulunmuyor.",
+        e2: "2. Ev'de fırın ve ağaçlar görülüyor; fakat belgede sayılan su kuyusu (bi’r-i mâ’) eksik.",
+        e4: "4. Ev'in avlusunda yalnızca ekili sebze tarhları var; kuyu ve fırın yer almıyor.",
       },
-      explain: "Doğru! Belgede geçen fırın (furun), kuyu (bîr) ve meyve ağaçları yalnız 3. Ev'in avlusunda bir arada. Kayıtlarda kuyusu ya da fırını olan evler genellikle daha pahalıya satılmıştır.",
+      explain: "Doğru! Sicillerde 'furun' ekmek fırınını, 'bi’r-i mâ’' su kuyusunu, 'eşcâr-ı müsmire' ise meyve veren ağaçları ifade eder. Bu üç müştemilat yalnızca 3. Ev'in avlusunda bir aradadır; kuyu ve fırın gibi donatılar evin değerini belirgin biçimde yükseltirdi.",
     },
     {
       id: "t6", num: 6, outcome: "Kıbleten, şarken, garben, şimâlen yön terimlerini haritada kullanma",
-      title: "Belgedeki Yönleri Haritada Bul",
+      title: "Belgedeki Sınırları Yönleriyle Eşleştir",
       layerMode: "realistic",
       viewFrom: 270, // güneyden bakış: kuzey ekranda yukarıda
       focusIds: ["USK002_173"],
-      pins: [], // evi pusula halkası gösterir; yazı KUZEY etiketini örtüyordu
+      pins: [], // evi pusula halkası gösterir
       showCompassOn: "USK002_173",
-      question: "1520 tarihli belge (USK002 #173) bu evin dört yanını sayıyor: 'Kıbleten Kemal Bey bahçesi, şarken Yakub bahçesi, garben tarîk-i âm, şimâlen Balıkçı Yunus evi.' Evin çevresindeki yönlere bak. Evden çıkıp GARBA yürüyen kişi nereye varır, ŞİMÂLDE kim oturur?",
+      context: "1520 tarihli satış hükmünde, Kepçe Mahallesi'ndeki ahşap bir evin dört sınırı şöyle tescil edilmiştir:",
+      quoteRef: "USK002 · HÜKÜM #173 (1520)",
+      quote: "…kıbleten Kemal Bey bahçesi, şarken Kazzâz Yakub bahçesi, garben tarîk-i âm ve şimâlen Balıkçı Yunus evi…",
+      prompt: "Haritadaki konuma göre bu evin batı ve kuzey sınırlarında sırasıyla hangileri yer alır?",
       choices: [
-        { id: "a", label: "Garben Kemal Bey'in bahçesi, şimâlen Yakub", ok: false },
-        { id: "b", label: "Garben Yakub'un bahçesi, şimâlen Balıkçı Yunus", ok: false },
-        { id: "c", label: "Garben tarîk-i âm, şimâlen Balıkçı Yunus", ok: true },
-        { id: "d", label: "Garben tarîk-i âm, şimâlen Kemal Bey", ok: false },
+        { id: "a", label: "Batısında Kemal Bey bahçesi, kuzeyinde Kazzâz Yakub bahçesi", ok: false },
+        { id: "b", label: "Batısında Kazzâz Yakub bahçesi, kuzeyinde Balıkçı Yunus evi", ok: false },
+        { id: "c", label: "Batısında umumi yol (tarîk-i âm), kuzeyinde Balıkçı Yunus evi", ok: true },
+        { id: "d", label: "Batısında umumi yol (tarîk-i âm), kuzeyinde Kemal Bey bahçesi", ok: false },
       ],
-      wrongMsg: "Güneşi düşün: 'şark' doğduğu, 'garp' battığı yöndür. Kıble Üsküdar'dan bakınca güneye düşer. Geriye hangi yön kaldı?",
+      wrongMsg: "Güneşin doğuş ve batış yönleriyle Üsküdar'dan Kâbe'ye yönelişi (kıble) düşünerek dört yön terimini haritadaki konumla eşleştir.",
       wrongById: {
-        a: "Kemal Bey'in bahçesi 'kıbleten' yazıyor; kıble garp değil, güneydir.",
-        b: "Yakub'un bahçesi 'şarken' yazıyor; şark garp değil, doğudur.",
-        d: "Garbı doğru buldun. Ama Kemal Bey 'kıbleten' yazıyor; o güneydir.",
+        a: "Kemal Bey bahçesi 'kıbleten' sınırındadır; Üsküdar'da kıble güney yönüne karşılık gelir.",
+        b: "Kazzâz Yakub bahçesi 'şarken' sınırındadır; şark güneşin doğduğu doğu yönüdür.",
+        d: "Batı sınırını doğru buldun; ancak Kemal Bey bahçesi kuzeyde değil, güneyde (kıbleten) yer alır.",
       },
-      explain: "Doğru! Garben batı, şimâlen kuzey, şarken doğu, kıbleten güney demektir. Kadı sicillerinde evin yeri numarayla değil, dört yanındaki komşularla anlatılır.",
+      explain: "Doğru! Osmanlı belgelerinde garben batıyı, şimâlen kuzeyi, şarken doğuyu, kıbleten ise güneyi ifade eder. Sokak ve kapı numarası bulunmayan 16. yüzyıl kentinde her mülk, dört yöndeki komşularıyla konumlandırılırdı.",
     },
     {
       id: "t7", num: 7, outcome: "Kıyı İskele çevresi ile yamaç mahalleleri arasındaki mekânsal fark",
-      title: "Belgedeki Yeri Bul: Aşçı Dükkânı",
-      layerMode: "green",
+      title: "Kıyıdan Yamaca: Aşçı Halil'in Dükkânı",
+      layerMode: "realistic",
+      followLayerMode: "green",
       focusIds: ["USK005_300", "USK056_295", "USK056_427", "USK084_790"],
       pins: [
         { id: "USK005_300", label: "1. Yapı" },
@@ -559,61 +581,68 @@ export function initDiscoveryExperience(ctx) {
       pickLabel: "Bunu seç",
       pickHint: "Önce bu yapıya yaklaş",
       entityChoiceMap: { "USK005_300": "k1", "USK056_295": "k2", "USK056_427": "k3", "USK084_790": "k4" },
-      question: "Aşçı Halil'in kira belgesi (USK005 #300) dükkânın yerini şöyle anlatıyor: '…iskele kurbunda [yakınında] binâ eylediği kârbânsaray civârında olan tabbâh [aşçı] dükkânı…' Bu dükkân işaretli yapılardan hangisi? 🔍 ile yaklaş, 🎯 Odakla ile yerlerini karşılaştır, sonra seç. (Yapıya tıkla)",
+      context: "1526 tarihli kira kaydında, Halil b. Resul'ün yıllık 1.440 akçeye tuttuğu işyeri şöyle tarif ediliyor:",
+      quoteRef: "USK005 · HÜKÜM #300 (1526)",
+      quote: "…nefs-i Üsküdar’da iskele kurbunda İbrahim Ağa'nın binâ eylediği kârbânsaray civârında olan tabbâh dükkânı…",
+      prompt: "Coğrafi konumu ve yapı dokusunu yakından inceleyerek bu işyerini belirle.",
       choices: [
         { id: "k1", label: "1. Yapı", ok: true, entityId: "USK005_300" },
         { id: "k2", label: "2. Yapı", ok: false, entityId: "USK056_295" },
         { id: "k3", label: "3. Yapı", ok: false, entityId: "USK056_427" },
         { id: "k4", label: "4. Yapı", ok: false, entityId: "USK084_790" },
       ],
-      wrongMsg: "Belgede yeri tarif eden bir kelime var: 'iskele'. İskele nerede olur?",
+      wrongMsg: "Belgede geçen 'iskele kurbu' ve 'kârbânsaray civârı' ifadelerinin kentin hangi kesimine işaret ettiğini düşün.",
       wrongById: {
-        k2: "2. Yapı iskeleden çok uzakta, yukarı mahallede.",
-        k3: "3. Yapı iskeleden çok uzakta, yukarı mahallede.",
-        k4: "4. Yapı iskeleden uzakta, yamaçta.",
+        k2: "2. Yapı kıyıdan ve iskeleden oldukça içeride, yüksek yamaç mahallesindedir.",
+        k3: "3. Yapı deniz kıyısında değil, iç kesimdeki Ma‘mûre Mahallesi yamacındadır.",
+        k4: "4. Yapı iskele meydanından uzakta, Selman Ağa Mahallesi sırtlarındadır.",
       },
       follow: {
-        intro: "Doğru, 1. Yapı iskelenin yanında. Şimdi ikinci soru:",
-        question: "Öbür üç yapının belgelerinde şunlar geçiyor: 2. Yapı 'bağı ve bağçesi', 3. Yapı 'bahçe', 4. Yapı 'bahçe'. Yapıların haritadaki yerlerine bak. Bu dört kayıt birlikte neyi düşündürür?",
+        intro: "Doğru, 1. Yapı belgede tarif edilen tabbâh (aşçı) dükkânıdır.",
+        context: "Şimdi sahnede açılan bağ–bostan katmanıyla dört aday mülkün bulunduğu yükseltiyi ve çevre dokusunu karşılaştır.",
+        prompt: "Bu dört mülkün topoğrafyadaki konumları, 16. yüzyıl Üsküdar arazi kullanımı hakkında hangi genel örüntüyü ortaya koyar?",
         choices: [
-          { id: "f1", label: "Bahçeli evler en çok iskelenin çevresindeydi", ok: false },
-          { id: "f2", label: "İşyerleri kıyıya, bahçeli evler yukarı mahallelere yakındı", ok: true },
-          { id: "f3", label: "Dükkânlar kıyıdan uzak durur, bağların arasına kurulurdu", ok: false },
-          { id: "f4", label: "Kıyıda da yukarıda da aynı tür yapılar vardı", ok: false },
+          { id: "f1", label: "Geniş bağ ve bahçeli konutlar özellikle iskele meydanında yoğunlaşmıştır", ok: false },
+          { id: "f2", label: "Ticaret ve konaklama yapıları kıyı–iskele odağında, bağ ve bahçeli geniş haneler ise iç yamaçlarda gelişmiştir", ok: true },
+          { id: "f3", label: "Esnaf dükkânları kıyıdan uzakta, bağların arasındaki yüksek sırtlara kurulmuştur", ok: false },
+          { id: "f4", label: "Kıyı şeridi ile yüksek yamaçlar arasında yapı ve arazi kullanımı bakımından fark yoktur", ok: false },
         ],
-        wrongMsg: "Önce dükkânın, sonra bahçeli üç evin yerine bak. Hangisi denize yakın, hangisi yukarıda?",
+        wrongMsg: "Kıyıdaki yolcu ve mal akışıyla yamaçlardaki geniş toprak varlığını birlikte değerlendir.",
         wrongById: {
-          f1: "Bahçesi yazılan üç ev de iskeleden uzakta.",
-          f3: "Belgedeki dükkân kıyıda, bağların arasında değil.",
-          f4: "Kıyıdaki kayıt dükkân, yukarıdakiler bahçeli ev.",
+          f1: "Bağ ve bahçe kaydı bulunan üç mülk de kıyıdan uzakta, yükseltisi fazla iç mahallelerdedir.",
+          f3: "İncelenen tabbâh (aşçı) dükkânı sırtlarda değil, doğrudan iskele ve kervansaray yakınındadır.",
+          f4: "Kıyıda sıkışık ticari doku, yükseldikçe ise bağ ve bahçeli konut dokusu belirgin biçimde ayrışır.",
         },
       },
-      explain: "Doğru! Aşçı dükkânı kıyıda, yaklaşık 3 metre yükseklikte; bahçeli üç ev ise 21–51 metrede. Dört kayıt tek başına kanıt sayılmaz, ama Üsküdar'daki genel düzene örnektir.",
+      explain: "Doğru! Tabbâh (aşçı) dükkânı yaklaşık 3 metre rakımdaki yoğun iskele–çarşı odağında yer alırken, bağ ve bahçeli konutlar 21–51 metre yükseltideki ferah yamaç mahallelerine yayılmıştır.",
     },
     {
       id: "t8", num: 8, outcome: "Vakıf kurumlarının yönetimi ve mütevelli kavramı",
-      title: "Belgeyi Oku: Bu Dükkânı Kim, Hangi Yetkiyle Kiraya Verdi?",
+      title: "Belgeyi Yorumla: Yanan Vakıf Dükkânının İhyası",
       layerMode: "realistic",
       focusIds: ["USK084_713"],
       pins: [{ id: "USK084_713", label: "Vakıf Dükkânı (USK084 #713)" }],
-      question: "1591 tarihli belge (USK084 #713) özetle şöyle: 'Gerede Mescidi vakıflarına mütevellî olan Hasan b. Habîb dedi ki: Vakfın dükkânı yandı, yeniden yapmaya vakfın gücü yetmedi. Dükkânı Behrâm yaptı; ona ayda kırk akçeye kiraya verdim.' Hasan dükkânı hangi sıfatla kiraya veriyor?",
+      context: "1591 tarihli sicil kaydında Gülfem Köprüsü yakınındaki yanmış vakıf dükkânı için kadı huzurunda şu sözleşme tescil edilir:",
+      quoteRef: "USK084 · HÜKÜM #713 (1591)",
+      quote: "…Gerede Mescidi evkâfına mütevellî olan Hasan b. Habîb ikrâr edip: Vakıf dükkân muhterik olup vakfın müsâadesi olmamağın Behrâm b. Abdullah binâ edip beher şehriye kırkar akçe icâre ile…",
+      prompt: "Bu işlemde Hasan b. Habîb hangi hukuki yetkiyle hareket etmektedir?",
       choices: [
-        { id: "v1", label: "Dükkânın sahibi olarak; kira kendisine kalır", ok: false },
-        { id: "v2", label: "Dükkânı yapan usta olarak; masrafını geri alır", ok: false },
-        { id: "v3", label: "Mahkemenin kadısı olarak; kirayı o belirler", ok: false },
-        { id: "v4", label: "Vakfın işlerini yürüten görevli olarak; kira vakfa gider", ok: true },
+        { id: "v1", label: "Dükkânın şahsi mâliki olarak kira gelirini kendi hesabına toplama yetkisiyle", ok: false },
+        { id: "v2", label: "İnşaatı üstlenen usta sıfatıyla yaptığı masrafı tahsil etme yetkisiyle", ok: false },
+        { id: "v3", label: "Üsküdar kadısı sıfatıyla mahkeme hükmünü resmen verme yetkisiyle", ok: false },
+        { id: "v4", label: "Vakfın mal varlığını koruyup işletmekle görevli yöneticisi sıfatıyla", ok: true },
       ],
-      wrongMsg: "Belgede Hasan'ın adından hemen önceki kelimelere bak. Dükkân kimin malı?",
+      wrongMsg: "Belgede dükkânın mülkiyetinin kime ait olduğuna ve Hasan b. Habîb'in unvanına dikkat et.",
       wrongById: {
-        v1: "Belgede 'vakfın dükkânı' deniyor; Hasan sahibi değil.",
-        v2: "Dükkânı yapan Hasan değil, Behrâm.",
-        v3: "Hasan kadı değil; kadının huzurunda konuşan kişi.",
+        v1: "Dükkân şahıs mülkü değil, Gerede Mescidi Vakfı'nın gelir getiren akar malıdır.",
+        v2: "Yanan dükkânı yeniden inşa eden kişi Hasan değil, kiracı Behrâm b. Abdullah'tır.",
+        v3: "Hasan hükmü veren kadı değil, kadı huzurunda vakıf adına sözleşmeyi tescil ettiren görevlidir.",
       },
-      explain: "Doğru! Vakfın malını yöneten, kirasını toplayan kişiye mütevellî denir. Burada dükkânı kiracı Behrâm yaptırmış, mütevellî Hasan da kira sözleşmesini mahkemede kaydettirmiştir.",
+      explain: "Doğru! Osmanlı vakıf hukukunda vakfın akarlarını yöneten, onarımını gözeten ve gelirlerini vakıf şartına göre tahsil eden görevliye 'mütevellî' denir. Vakıf nakdi yetmediğinde kiracının yapıyı onarıp uzun süreli kiralaması, kent dokusunu ayakta tutan önemli bir uygulamaydı.",
     },
     {
       id: "t9", num: 9, outcome: "Kadınların mülkiyet edinme ve mahkemede hak arama ehliyeti",
-      title: "Belgedeki Yeri Bul: Marziye Hâtun'un Bağı",
+      title: "Belgedeki Mülkü Bul: Marziye Hâtun'un Bağı",
       layerMode: "realistic",
       focusIds: ["USK026_394", "USK026_355", "USK084_899", "USK026_629"],
       pins: [
@@ -633,61 +662,70 @@ export function initDiscoveryExperience(ctx) {
       pickLabel: "Burası",
       pickHint: "Önce buraya yaklaş",
       entityChoiceMap: { "USK026_394": "w1", "USK026_355": "w2", "USK084_899": "w3", "USK026_629": "w4" },
-      question: "1563 tarihli belge (USK026 #355) Marziye Hâtun'un sattığı yeri anlatıyor: '…bağı… içinde kuyusuyla ve eşcâr-ı müsmiresiyle [meyve ağaçlarıyla]… sekiz bin akçeye…' Bu yer hangisi? Numaralara tıkla, çevresinde dolaş; gördüklerini işaretle, sonra seç.",
+      context: "1563 tarihli satış hükmünde, Marziye Hâtun bt. Ayas Bey'e eski eşi merhum Mustafa Bey'den intikal eden Ahmed Çelebi Mahallesi'ndeki mülk şöyle kaydedilmiştir:",
+      quoteRef: "USK026 · HÜKÜM #355 (1563)",
+      quote: "…kıbleten Hüseyin b. Hızır, şimâlen Şencan Bey mülkleri ve garben tarîk-i âm ile mahdûd, içinde kuyusu ve eşcâr-ı müsmiresi bulunan bağ…",
+      prompt: "Dört mülkü yakından inceleyerek bu kayda uyan yeri belirle.",
       choices: [
         { id: "w1", label: "1. Yer", ok: false, entityId: "USK026_394" },
         { id: "w2", label: "2. Yer", ok: true,  entityId: "USK026_355" },
         { id: "w3", label: "3. Yer", ok: false, entityId: "USK084_899" },
         { id: "w4", label: "4. Yer", ok: false, entityId: "USK026_629" },
       ],
-      wrongMsg: "Belgede üç şey sayılıyor. Hepsi seçtiğin yerde var mı? Yeniden yaklaşıp bak.",
+      wrongMsg: "Belgede mülkün ana niteliği ('bağ') ile içindeki iki unsur bir arada belirtiliyor. Seçtiğin yerde bunların üçü de mevcut mu?",
       wrongById: {
-        w1: "1. Yer'de kuyu var ama asma ve meyve ağacı yok.",
-        w3: "3. Yer'de meyve ağaçları var ama asma ve kuyu yok.",
-        w4: "4. Yer'de asma var ama kuyu ve meyve ağacı yok.",
+        w1: "1. Yer'de su kuyusu ve bostan tarhı var; ancak asma bağı ve meyve ağaçları bulunmuyor.",
+        w3: "3. Yer'de yalnızca meyve ağaçları var; bağ asmaları ve su kuyusu yer almıyor.",
+        w4: "4. Yer'de bağ ve bostan var; fakat belgede belirtilen su kuyusu ve meyve ağaçları eksik.",
       },
       follow: {
-        intro: "Doğru, belgedeki bağ 2. Yer. Şimdi ikinci soru:",
-        question: "Belge devam ediyor: Mahkemede Marziye Hâtun'un yerine vekili Ahmed Çelebi, Hanî Hâtun'un yerine vekili Ali Çelebi konuşuyor. Bağ 'Hanî Hâtun'a… bey‘ ettik [sattık]' deniyor. Satıştan sonra bağ kimin malı olur?",
+        intro: "Doğru, 2. Yer Marziye Hâtun'un sattığı bağdır.",
+        context: "Aynı hükme göre mahkemede Marziye Hâtun adına vekili Ahmed Çelebi b. Hasan satış ikrarında bulunmuş, karşı taraf adına ise vekil Ali Çelebi akdi kabul etmiştir:",
+        quoteRef: "USK026 · HÜKÜM #355 (VEKÂLET)",
+        quote: "…Hanî Hâtun tarafından şer‘le vekîli olan Ali Çelebi iştirâ ve kabûl edip semen-i mezbûr sekiz bin akçeyi teslîm…",
+        prompt: "Osmanlı vekâlet hukukuna göre bu tescilden sonra bağın yeni mâliki (mülk sahibi) kimdir?",
         choices: [
-          { id: "f1", label: "Ali Çelebi'nin; satışı mahkemede o kabul etti", ok: false },
-          { id: "f2", label: "Ahmed Çelebi'nin; mahkemede o konuştu", ok: false },
-          { id: "f3", label: "Hanî Hâtun'un; vekili onun adına konuştu", ok: true },
-          { id: "f4", label: "İki vekilin ortak malı olur", ok: false },
+          { id: "f1", label: "Mahkemede satın alma beyanını yürüten vekil Ali Çelebi", ok: false },
+          { id: "f2", label: "Mahkemede satış ikrarında bulunan vekil Ahmed Çelebi", ok: false },
+          { id: "f3", label: "Vekil aracılığıyla işlemi adına yaptıran müvekkile Hanî Hâtun", ok: true },
+          { id: "f4", label: "Sözleşmeyi mahkeme huzurunda kuran iki vekil ortaklaşa", ok: false },
         ],
-        wrongMsg: "Vekil, başkasının adına konuşan kişidir. Bağ kime satılmış?",
+        wrongMsg: "Osmanlı hukukunda vekâlet kurumunun işlevini düşün: Vekil kendi hesabına mı, müvekkili adına mı işlem yapar?",
         wrongById: {
-          f1: "Ali Çelebi kendi adına değil, Hanî Hâtun adına konuşuyor.",
-          f2: "Ahmed Çelebi satanın vekili; bağı alan o değil.",
-          f4: "Vekiller yalnız temsil ediyor; mal onlara geçmiyor.",
+          f1: "Ali Çelebi mülkü kendi adına değil, müvekkilesi Hanî Hâtun adına satın almıştır.",
+          f2: "Ahmed Çelebi satıcı tarafın vekilidir; mülkiyet temsilciye geçmez.",
+          f4: "Vekiller yalnızca hukuki temsil görevini yürütür; mülkiyet hak sahibi taraflara aittir.",
         },
       },
-      explain: "Doğru! Bu kayıtta satan da alan da kadındır. Vekilleri konuşsa da mal kadınlarındır. Belge, kadınların kendi adlarına mülk alıp satabildiğini gösterir.",
+      explain: "Doğru! Bu kayıtta satıcı da alıcı da kadındır; mahkemede vekil aracılığıyla temsil edilmeleri mülkiyet hakkını değiştirmez. 16. yüzyıl Üsküdar sicillerindeki mülk işlemlerinin önemli bir bölümünde kadınlar doğrudan mâlik, alıcı, satıcı veya mirasçı olarak yer alır.",
     },
     {
       id: "t10", num: 10, outcome: "Birincil sicil metninden yorum katmadan kesin mekânsal çıkarım yapma",
-      title: "Belge Ne Diyor, Ne Demiyor?",
+      title: "Tarihçinin Kanıt Ölçütü: Belge Neyi Kanıtlar?",
       layerMode: "realistic",
       focusIds: ["USK084_557"],
       pins: [{ id: "USK084_557", label: "USK084 #557 (Âlemşah Mirası)" }],
-      question: "1591 tarihli belge (USK084 #557) kısaltılmış hâliyle: 'Vefât eden Âlemşah bt. Mahmud’dan irs-i şer‘le [mirasla] kalan, bir cânibi tarîk-i hâs, bir cânibi tarîk-i âm ile mahdûd [sınırlı] iki bâb tahtânî ve bir bâb fevkānî evleri sattık.' Yalnız bu satırlara bakarak hangisini KESİN söyleyebiliriz?",
+      context: "1591 tarihli satış hükmünün miras intikalini anlatan bölümü şöyledir:",
+      quoteRef: "USK084 · HÜKÜM #557 (1591)",
+      quote: "Vefât eden Âlemşah bt. Mahmud’un zevci Mehmed ve öz kız karındaşı Şahzaman mahfil-i kazâda ikrâr edip: Mezbûreden bize irs-i şer‘le intikāl eden Gerede Mahallesi'ndeki iki bâb tahtânî ve bir bâb fevkânî evleri Mehmed Efendi b. Ebûbekir’e sattık…",
+      prompt: "Bir tarihçi yalnızca bu satırlara dayanarak aşağıdakilerden hangisini kesin olarak söyleyebilir?",
       choices: [
-        { id: "a", label: "Âlemşah bu evi kocasından miras almıştı", ok: false },
-        { id: "b", label: "Ev hem çıkmaz sokağa hem ana yola komşuydu", ok: true },
-        { id: "c", label: "Mirasçılar evi borçlarını ödemek için sattı", ok: false },
-        { id: "d", label: "Ev, mahallenin en büyük eviydi", ok: false },
+        { id: "a", label: "Âlemşah Hatun söz konusu mülkü daha önce eşinden satın almıştır", ok: false },
+        { id: "b", label: "Âlemşah Hatun'un terekesindeki bu konut, miras yoluyla eşine ve kız kardeşine geçmiştir", ok: true },
+        { id: "c", label: "Mirasçılar, Âlemşah Hatun'dan kalan ağır bir borcu kapatmak amacıyla evi elden çıkarmıştır", ok: false },
+        { id: "d", label: "Satılan yapı, Gerede Mahallesi'ndeki en yüksek bedelli konuttur", ok: false },
       ],
-      wrongMsg: "Bunu belgenin hangi kelimesinden anladın? Kelimeyi gösteremiyorsan o bilgi belgede yoktur.",
+      wrongMsg: "Seçtiğin yargının metindeki hangi ifadeye dayandığını kontrol et; belgede açıkça yazmayan bir varsayımı kesin olgu sayamayız.",
       wrongById: {
-        a: "Belge evin Âlemşah'tan kaldığını yazıyor; ona kimden geçtiğini yazmıyor.",
-        c: "Satış var ama nedeni yazmıyor.",
-        d: "Belgede başka evlerle karşılaştırma yok.",
+        a: "Metinde mülkün Âlemşah Hatun'dan miras kaldığı yazılıdır; kendisine daha önce kimden geçtiği belirtilmez.",
+        c: "Belgede satış işlemi kayıtlıdır; ancak mirasçıların evi hangi gerekçeyle sattığına dair bilgi yoktur.",
+        d: "Hüküm yalnızca bu mülkü tarif eder; mahalledeki diğer evlerle büyüklük ya da değer karşılaştırması yapmaz.",
       },
-      explain: "Doğru! Kanıtı belgede: 'bir cânibi tarîk-i hâs, bir cânibi tarîk-i âm'. Öbür üçü akla yatkın gelebilir ama bu satırlarda yazmaz. Tarihçi yazmayanı kesin bilgi saymaz.",
+      explain: "Doğru! Metindeki 'vefât eden Âlemşah… zevci Mehmed ve öz kız karındaşı Şahzaman… mezbûreden bize irs-i şer‘le intikāl eden' ifadesi, mülkün miras yoluyla eşine ve kız kardeşine geçtiğini doğrudan kanıtlar. Tarih araştırmasında metnin söylemediği gerekçeler kesin bilgi olarak sunulamaz.",
     },
     {
       id: "t11", num: 11, outcome: "Borç, kefalet ve şahitlik ağının mahalle sınırını aştığını veriden okuma",
-      title: "Belgeyi Oku: Kim Kime Kefil?",
+      title: "Belgeyi ve Ağı Oku: Kefalet ve Mahalle Sınırları",
       layerMode: "social",
       focusIds: ["USK084_846", "USK084_100"],
       pins: [
@@ -695,57 +733,64 @@ export function initDiscoveryExperience(ctx) {
         { id: "USK084_100", label: "Bağlantılı Ev" },
       ],
       highlightArc: ["USK084_846", "USK084_100"],
-      question: "1591 tarihli belgede (USK084 #846) Kirişçi Mehmed b. Ömer bir vakıftan 4.500 akçe alıyor, evini de vakfa gösteriyor. Belge şöyle bitiyor: 'medyûn-ı mezbûrun [borçlunun] oğlu Mehmed ve Kirişçi Haydar b. Abdullah… meblağ-ı mezbûra biz kefîl olduk.' Borç ödenmezse vakıf parayı kimden isteyebilir?",
+      context: "1591 tarihli kayda göre Kepçe Mahallesi'nden Kirişçi Mehmed b. Ömer, Yusuf Ağa Vakfı'ndan 4.500 akçe alır; hükmün sonunda ise şu beyan yer alır:",
+      quoteRef: "USK084 · HÜKÜM #846 (1591)",
+      quote: "…oğlu Mehmed ve Kirişçi Haydar b. Abdullah meblağ-ı mezbûra kefîl bi’l-mâl olduk.",
+      prompt: "Borçlunun borcunu ödeyememesi hâlinde bu 'kefîl bi’l-mâl' kaydının doğurduğu hukuki sonuç nedir?",
       choices: [
-        { id: "a", label: "Belgenin altında adı yazan şahitlerden", ok: false },
-        { id: "b", label: "Kaydı tutan mahkeme kâtibinden", ok: false },
-        { id: "c", label: "Vakfın mütevellîsinden", ok: false },
-        { id: "d", label: "Borçlunun oğlundan ve Kirişçi Haydar'dan", ok: true },
+        { id: "a", label: "Hükmün altındaki şuhûdü’l-hâl (mahkeme şahitleri) borcu aralarında paylaşarak öder", ok: false },
+        { id: "b", label: "Kefiller yalnızca borçluyu mahkemeye getirmekle yükümlüdür; parayı ödeme sorumlulukları yoktur", ok: false },
+        { id: "c", label: "Sözleşmeyi yürüten vakıf mütevellîsi alacağı kendi şahsi mal varlığından karşılar", ok: false },
+        { id: "d", label: "Alacaklı vakıf yönetimi, ödenmeyen meblağı doğrudan mâlî kefillerin mal varlığından talep edebilir", ok: true },
       ],
-      wrongMsg: "Belgede 'kefîl olduk' diyenler kim? Kefil, borçlu ödemezse borcu üstlenen kişidir.",
+      wrongMsg: "Mahkeme kaydında duruşmaya tanıklık edenler veya şahsa kefil olanlar ile mala kefil olan ('kefîl bi’l-mâl') kişiler arasındaki hukuki farka dikkat et.",
       wrongById: {
-        a: "Şahit yalnız gördüğünü doğrular; borcu üstlenmez.",
-        b: "Kâtip kaydı yazar; borçla ilgisi yoktur.",
-        c: "Mütevellî parayı veren vakfı temsil ediyor.",
+        a: "Şuhûdü’l-hâl yalnızca işlemin usulüne uygun yapıldığına tanıklık eder; borcu ödeme yükümlülüğü taşımaz.",
+        b: "Sadece kişiyi hazır bulundurma taahhüdü 'kefîl bi’n-nefs'tir; 'kefîl bi’l-mâl' doğrudan borcun ödenmesini üstlenir.",
+        c: "Mütevellî alacaklı vakfı temsil etmektedir; borçlu taraf değildir.",
       },
       follow: {
-        intro: "Doğru; biri oğlu, öbürü kendisi gibi kirişçi. Şimdi ikinci soru:",
-        question: `Haritadaki çizgiler borç, kefalet ve şahitlikle bağlı evleri gösterir. Bağlı ev çiftlerinin %${AG.ayni}'u aynı mahalleden; rastgele seçilen ev çiftlerinde bu oran %${AG.rastAyni}. Ortalama uzaklık da yakın: ${AG.uzak} metre ve ${AG.rastUzak} metre. Buna göre hangisi doğru olur?`,
+        intro: "Doğru; biri aile içinden (oğlu), diğeri aynı esnaf kolundan (kirişçi) iki kişi borca mâlî kefil olmuştur.",
+        context: `Sahnedeki yaylar borç, kefalet ve şahitlik kayıtlarıyla birbirine bağlanan haneleri gösteriyor. Bağlantılı hane çiftlerinin %${AG.ayni}'u aynı mahalledeyken rastgele çiftlerde bu oran %${AG.rastAyni}; ortalama mesafe ise sırasıyla ${AG.uzak} m ve ${AG.rastUzak} m'dir.`,
+        prompt: "Bu dağılım 16. yüzyıl Üsküdar'ındaki toplumsal ilişkiler hakkında neyi ortaya koyar?",
         choices: [
-          { id: "f1", label: "Kefil ve şahit başka mahallelerden de oluyordu; bağlar mahalleyle sınırlı değildi", ok: true },
-          { id: "f2", label: "Herkes yalnız kendi mahallesinden birine kefil oluyordu", ok: false },
-          { id: "f3", label: "Herkes yalnız bitişik komşusuna kefil oluyordu", ok: false },
-          { id: "f4", label: "Aynı mahallede oturanlar birbirine hiç kefil olmuyordu", ok: false },
+          { id: "f1", label: "Kredi, kefalet ve şahitlik ilişkileri tek bir mahalle içine hapsolmamış, çarşı ve meslek bağlarıyla tüm kente yayılmıştır", ok: true },
+          { id: "f2", label: "Mahalle sakinleri yalnızca kendi mahalle sınırları içindeki komşularına kefil olabilmiştir", ok: false },
+          { id: "f3", label: "Sosyal ve iktisadi güven ağı yalnızca kapı komşusu olan bitişik haneler arasında kurulmuştur", ok: false },
+          { id: "f4", label: "Aynı mahallede yaşayan kişiler birbirlerinin mahkeme işlemlerine hiçbir zaman katılmamıştır", ok: false },
         ],
-        wrongMsg: "İki yüzdeyi karşılaştır. Bağlı çiftlerin kaçı aynı mahalleden, kaçı ayrı mahalleden?",
+        wrongMsg: `Gerçek bağlantıların aynı mahallede kalma oranını (%${AG.ayni}) ve ortalama mesafesini (${AG.uzak} m) rastgele dağılımla karşılaştır.`,
         wrongById: {
-          f2: `Bağlı çiftlerin yalnız %${AG.ayni}'u aynı mahalleden; çoğu ayrı mahallelerden.`,
-          f3: `Bağlı evlerin arası ortalama ${AG.uzak} metre; bu, bitişik komşu uzaklığı değil.`,
-          f4: `Bağlı çiftlerin %${AG.ayni}'u aynı mahalleden; yani aynı mahalleden kefil ve şahit de vardı.`,
+          f2: `Bağlantılı çiftlerin yalnızca %${AG.ayni}'u aynı mahallededir; büyük çoğunluk farklı mahalleler arasındadır.`,
+          f3: `Bağlantılı haneler arasındaki ortalama ${AG.uzak} metrelik mesafe, ilişkilerin bitişik komşuluğun çok ötesine uzandığını gösterir.`,
+          f4: `Bağlantıların %${AG.ayni}'u aynı mahalle içindedir; yani mahalle içi dayanışma da kent geneli ağla birlikte sürmektedir.`,
         },
       },
-      explain: `Doğru! Bağlı çiftlerin %${AG.ayni}'u aynı mahalleden; rastgele seçilen çiftlerde de oran buna yakın (%${AG.rastAyni}). Demek ki borç, kefalet ve şahitlik bağları mahalle sınırında kalmıyordu.`,
+      explain: `Doğru! Gerçek sosyal ağdaki mahalle içi oran (%${AG.ayni}) ile rastgele dağılımın (%${AG.rastAyni}) birbirine çok yakın çıkması, güven ve kredi ilişkilerinin mahalle sınırlarını aşarak meslek, çarşı ve akrabalık bağlarıyla bütün Üsküdar'a yayıldığını kanıtlar.`,
     },
     {
       id: "t12", num: 12, outcome: "Kadı sicilleri ve vakıf belgeleriyle bugün olmayan bir yapının yerini belirleme",
-      title: "Bugün Olmayan Mescit Nerede?",
+      title: "Kayıp Eserin İzinde: Hamza Fakih Mescidi",
       layerMode: "realistic",
       focusIds: [HAMZA.id],
       pins: [{ id: HAMZA.id, label: "Hamza Fakih Mescidi'nin yeri" }],
-      question: "Hamza Fakih Mescidi II. Bayezid döneminde ya da daha önce yapılmış. Siciller mahallesini anıyor (ilk kayıt 1523). Mescit bugün yok: Harap olunca yerine Kaptan Paşa Camii yapıldı. Haritadaki halka onun yerini gösteriyor. Yerini nasıl bulabildik?",
+      context: "1523'ten itibaren kadı sicillerinde kendi adıyla anılan bir mahalleye merkezlik eden Hamza Fakih Mescidi özgün yapısıyla günümüze ulaşmamıştır:",
+      quoteRef: "USK001–003 · VAKFİYE & SİCİL KAYDI",
+      quote: "…Mahalle-i Mescid-i Hamza Fakih der-nefs-i Üsküdar…",
+      prompt: "16. yüzyıldan ölçekli harita veya koordinat kaydı kalmadığına göre, günümüze ulaşmayan bu tür bir vakıf yapısının yeri tarihsel araştırmada nasıl saptanır?",
       choices: [
-        { id: "a", label: "1510 tarihli vakıf belgesinden ve yerine yapılan caminin bilinmesinden", ok: true },
-        { id: "b", label: "Mahkeme kâtibi mescidin haritasını çizmiş", ok: false },
-        { id: "c", label: "Siciller mescidin koordinatını yazmış", ok: false },
-        { id: "d", label: "Çevredeki evlerin fiyatından hesaplandı", ok: false },
+        { id: "a", label: "Kuruluş vakfiyesindeki tarifler, sicillerdeki komşuluk kayıtları ve aynı vakıf arsası üzerinde sonradan ihya edilen ardıl yapının konumu çaprazlanarak", ok: true },
+        { id: "b", label: "Kadı sicil defterlerinin son varaklarına mahkeme kâtibince eklenen mahalle kroki ve parsel cetvelleri günümüz haritasına çakıştırılarak", ok: false },
+        { id: "c", label: "Aynı mahalledeki konut satış hükümlerinde geçen bedellerin ağırlıklı ortalamasından mahalle merkez noktası hesaplanarak", ok: false },
+        { id: "d", label: "Dönemin tahrir defterlerinde her mescit için kaydedilen pusula kerterizi ve kıyıya mesafe ölçüleri sahada uygulanarak", ok: false },
       ],
-      wrongMsg: "500 yıl önce harita ölçümü ve koordinat yoktu. Yeri anlatan yazılı bir belge ve bugün bildiğimiz bir yapı ara.",
+      wrongMsg: "16. yüzyıl Osmanlı arşiv belgelerinin hangi bilgileri içerdiğini ve kentsel süreklilikte vakıf alanlarının nasıl iz bıraktığını düşün.",
       wrongById: {
-        b: "Kâtipler harita çizmedi; yerleri sözle anlattı.",
-        c: "Sicillerde koordinat yoktur; komşular ve mahalle yazılır.",
-        d: "Fiyat bir evin değerini gösterir, yapının yerini göstermez.",
+        b: "Kadı sicilleri metin defterleridir; kâtipler defter sonuna ölçekli mahalle krokisi veya parsel haritası çizmemiştir.",
+        c: "Satış fiyatları mülkün iktisadi değerini yansıtır; kayıp bir mescidin tam noktasını vermez.",
+        d: "Tahrir ve sicil defterlerinde pusula açısı veya metre cinsinden kıyı mesafesi kaydı tutulmaz.",
       },
-      explain: "Doğru! Camilerin ve mescitlerin yeri vakıf belgeleriyle ve sonradan yapılan yapılarla bilinebilir. Evlerin yeri ise yalnız mahalle düzeyinde tahmin edilir.",
+      explain: "Doğru! 1510 tarihli vakfiye kayıtları, sicillerdeki mahalle komşulukları ve harap olan mescidin vakıf arsası üzerine daha sonra inşa edilen ardıl caminin (Kaptan Paşa Camii) bilinen konumu birleştirilerek kayıp yapının yeri saptanabilmiştir.",
     },
   ];
 
@@ -787,6 +832,15 @@ export function initDiscoveryExperience(ctx) {
     }
     .durak-btn:hover { background: rgba(255,255,255,0.16); }
     .durak-btn.active { background: #d9822b; color: #1a1005; border-color: #fde68a; }
+    .durak-btn.tour-launch-btn {
+      background: rgba(16, 185, 129, 0.20);
+      border-color: rgba(52, 211, 153, 0.50);
+      color: #ecfdf5;
+    }
+    .durak-btn.tour-launch-btn:hover { background: rgba(16, 185, 129, 0.32); }
+    .free-bar-sep {
+      width: 1px; height: 22px; background: rgba(251, 191, 36, 0.26); margin: 0 2px;
+    }
     .durak-btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
     .fb-ayarlar { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .fb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #fde68a; width: 100%; }
@@ -935,6 +989,17 @@ export function initDiscoveryExperience(ctx) {
       margin-top: 1.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
+    .hp-istiglal-badge {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      padding: 3.5px 9px; border-radius: 999px;
+      background: rgba(154, 52, 18, 0.11);
+      border: 1px solid rgba(154, 52, 18, 0.30);
+      color: #7C2D12; font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em;
+    }
+    .hp-istiglal-badge[hidden] { display: none; }
+    .hp-istiglal-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #B45309; flex-shrink: 0;
+    }
     .hp-footer {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding-top: 8px; border-top: 1px solid rgba(164, 134, 88, 0.24);
@@ -963,59 +1028,116 @@ export function initDiscoveryExperience(ctx) {
       display: flex; flex-direction: column; gap: 6px;
     }
     .hp-drawer[hidden] { display: none; }
+    .hp-drawer-istiglal {
+      padding: 6px 8px; border-radius: 7px;
+      background: rgba(180, 83, 9, 0.11);
+      border-left: 2.5px solid #9A3412;
+      color: #5C220E; font-size: 10.4px; line-height: 1.42;
+    }
+    .hp-drawer-istiglal[hidden] { display: none; }
+    .hp-drawer-istiglal b { color: #7C2D12; font-weight: 700; }
     .hp-drawer-bounds {
       font-size: 10px; line-height: 1.45; color: #6E5B45;
       padding-top: 5px; border-top: 1px dashed rgba(164, 134, 88, 0.28);
     }
     .hp-drawer-bounds b { color: #4A3926; }
 
-    /* 12-TASK SCORED CHALLENGE CARD (ONLY in Tab 2: Keşif Görevleri) */
+    /* 12-TASK SCORED CHALLENGE CARD (ONLY in Tab 2: Keşif Görevleri — Zero Orange, 3-Part Question + Sicil Quote Card) */
     .task-card {
-      position: absolute; top: 14px; left: 16px; width: 372px; max-height: calc(100% - 28px);
+      position: absolute; top: 14px; left: 16px; width: 392px; max-height: calc(100% - 28px);
       overflow-y: auto; z-index: 19;
-      background: rgba(16, 19, 26, 0.95);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.6);
-      backdrop-filter: blur(16px);
-      padding: 15px 16px;
+      background: rgba(14, 19, 28, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 18px;
+      box-shadow: 0 22px 52px rgba(0,0,0,0.62);
+      backdrop-filter: blur(18px);
+      padding: 16px 17px;
       display: flex; flex-direction: column; gap: 11px;
     }
     .task-card.hidden { display: none; }
-    .tk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tk-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tk-exit-btn {
+      font-size: 11px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      padding: 3.5px 9px; border-radius: 999px; cursor: pointer; transition: 0.14s;
+    }
+    .tk-exit-btn:hover { background: rgba(255,255,255,0.16); color: #ffffff; }
     .tk-score-pill {
       font-size: 12px; font-weight: 800; font-family: ui-monospace, monospace;
       background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45);
       color: #6ee7b7; padding: 4px 10px; border-radius: 99px;
     }
-    .tk-step-pill { font-size: 11.5px; font-weight: 800; color: #fbbf24; }
-    .tk-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
-    .tk-dot { height: 6px; border-radius: 99px; border: none; background: rgba(255,255,255,0.14); cursor: pointer; }
-    .tk-dot.active { background: #f59e0b; }
-    .tk-dot.done { background: #10b981; }
-    .tk-dot.half { background: #fbbf24; }
-    .tk-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.28; }
-    .tk-q {
-      font-size: 12.5px; line-height: 1.52; color: #f8fafc;
-      background: rgba(245,158,11,0.10); border-left: 3px solid #f59e0b;
-      padding: 10px 12px; border-radius: 0 10px 10px 0;
+    .tk-step-pill {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: #e2e8f0;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      padding: 3.5px 10px; border-radius: 999px;
     }
+    .tk-dots-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .tk-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4.5px; }
+    .tk-dot {
+      height: 22px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.09);
+      color: #94a3b8; font-size: 10.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; transition: 0.12s;
+    }
+    .tk-dot:hover { background: rgba(255,255,255,0.16); color: #f8fafc; }
+    .tk-dot.done { background: rgba(16, 185, 129, 0.30); border-color: #10b981; color: #ecfdf5; }
+    .tk-dot.missed { background: rgba(239, 68, 68, 0.30); border-color: #ef4444; color: #fef2f2; }
+    .tk-dot.current {
+      border: 1.75px solid #ffffff; color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+    }
+    .tk-dots-legend {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 11px;
+      font-size: 10.5px; color: #94a3b8;
+    }
+    .tk-dots-legend span { display: inline-flex; align-items: center; gap: 4.5px; }
+    .tk-lg-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .tk-lg-cur {
+      width: 8px; height: 8px; border-radius: 2px;
+      border: 1.5px solid #ffffff; background: rgba(255,255,255,0.12);
+      display: inline-block;
+    }
+    .tk-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.28; }
+    .tk-q { display: flex; flex-direction: column; gap: 9px; }
+    .tk-context { font-size: 12.4px; line-height: 1.5; color: #cbd5e1; margin: 0; }
+    .tk-quote-card {
+      background: linear-gradient(180deg, rgba(252, 247, 235, 0.98) 0%, rgba(243, 233, 212, 0.97) 100%);
+      border: 1px solid rgba(182, 146, 84, 0.58);
+      border-left: 4px solid #9e7329;
+      border-radius: 11px;
+      padding: 9.5px 12px 10.5px;
+      color: #231a10;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      display: flex; flex-direction: column; gap: 4.5px;
+    }
+    .tk-quote-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #6b4c1b;
+    }
+    .tk-quote-text {
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 13.5px; font-weight: 700; font-style: italic; line-height: 1.46; color: #1c140c;
+    }
+    .tk-prompt { font-size: 12.8px; font-weight: 700; line-height: 1.46; color: #f8fafc; margin: 0; }
     .tk-opts { display: flex; flex-direction: column; gap: 6px; }
     .tk-opts.inline-row { flex-direction: row; flex-wrap: wrap; }
     .tk-opts.score-list { max-height: 270px; overflow-y: auto; padding-right: 4px; }
     .tk-opt {
-      text-align: left; padding: 8px 11px; border-radius: 9px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+      text-align: left; padding: 8.5px 11px; border-radius: 9px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
       color: #f8fafc; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.14s;
       flex: 1 1 auto;
     }
-    .tk-opt:hover:not(:disabled) { background: rgba(245,158,11,0.22); border-color: #fbbf24; }
-    .tk-opt.correct { background: rgba(16,185,129,0.26); border-color: #34d399; color: #ecfdf5; font-weight: 800; }
-    .tk-opt.wrong { background: rgba(239,68,68,0.20); border-color: #f87171; color: #fecaca; opacity: 0.75; }
+    .tk-opt:hover:not(:disabled) { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.38); }
+    .tk-opt.correct { background: rgba(16,185,129,0.28); border-color: #10b981; color: #ecfdf5; font-weight: 800; }
+    .tk-opt.wrong { background: rgba(239,68,68,0.26); border-color: #ef4444; color: #fef2f2; opacity: 0.88; }
     .tk-insp { display: grid; grid-template-columns: auto repeat(var(--n, 3), 1fr) auto; gap: 5px 6px; align-items: center; }
     .tk-insp .hd { font-size: 10.5px; font-weight: 700; color: #cbd5e1; text-align: center; line-height: 1.15; }
     .tk-insp .tk-opt { padding: 7px 9px; white-space: nowrap; }
-    .tk-insp .tk-opt.viewing { border-color: #fbbf24; background: rgba(245,158,11,0.22); }
+    .tk-insp .tk-opt.viewing { border-color: #ffffff; background: rgba(255,255,255,0.14); }
     .tk-insp .tk-opt:disabled:not(.correct):not(.wrong) { opacity: 0.4; cursor: not-allowed; }
     .tk-chk {
       height: 30px; border-radius: 8px; border: 1px dashed rgba(255,255,255,0.32); background: rgba(255,255,255,0.04);
@@ -1025,8 +1147,8 @@ export function initDiscoveryExperience(ctx) {
     .tk-feedback {
       display: none; font-size: 12px; line-height: 1.5; padding: 10px 12px; border-radius: 10px;
     }
-    .tk-feedback.warn { display: block; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.4); color: #fef3c7; }
-    .tk-feedback.ok { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.45); color: #ecfdf5; }
+    .tk-feedback.warn { display: block; background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.48); color: #fee2e2; }
+    .tk-feedback.ok { display: block; background: rgba(16,185,129,0.16); border: 1px solid rgba(52,211,153,0.48); color: #ecfdf5; }
     .tk-nav { display: flex; gap: 7px; }
     .tk-btn {
       padding: 8px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.16);
@@ -1069,14 +1191,15 @@ export function initDiscoveryExperience(ctx) {
     </label>
     <label class="fb-group">🎨 Katman:
       <select class="fb-select" id="fb-layer">
-        <option value="realistic">Minyatür Şehir Görünümü</option>
-        <option value="street">Tarîk-i Hâs vs. Tarîk-i Âm</option>
-        <option value="price">Ev Değerleri (Altın)</option>
-        <option value="well">Su Kuyuları (Bîr)</option>
-        <option value="green">Üzüm Bağı vs. Bostan</option>
+        <option value="realistic">Doğal 1550 Görünümü</option>
         <option value="women">Kadın Mülkiyeti (%${Number(solvedData.analytics_16c?.women_cleaned?.women_pct || 0).toLocaleString("tr-TR")})</option>
-        <option value="social">Borç & Kefalet Ağı</option>
-        <option value="community">Topluluk & Komşuluk</option>
+        <option value="well_green">Su Kuyuları &amp; Bağ-Bostan</option>
+        <option value="price">Ev Değerleri (Altın)</option>
+        <option value="social">Borç &amp; Kefalet Ağı</option>
+        <option value="street">Tarîk-i Hâs vs. Tarîk-i Âm</option>
+        <option value="well">Yalnız Su Kuyuları (Bîr)</option>
+        <option value="green">Yalnız Üzüm Bağı vs. Bostan</option>
+        <option value="community">Topluluk &amp; Komşuluk</option>
         <option value="evidence">Tahmin Çemberleri</option>
       </select>
     </label>
@@ -1084,7 +1207,7 @@ export function initDiscoveryExperience(ctx) {
   `;
   pane3d.appendChild(fbAyarlar);
 
-  // 3) Free Exploration Bottom Bar (yalnız 5 durak)
+  // 3) Free Exploration Bottom Bar (5 durak + Keşif Görevleri geçişi)
   const freeBar = document.createElement("div");
   freeBar.className = "free-bar visible";
   freeBar.id = "free-bar";
@@ -1094,6 +1217,8 @@ export function initDiscoveryExperience(ctx) {
     <button type="button" class="durak-btn" data-durak="carsi" aria-pressed="false">🧺 Çarşı</button>
     <button type="button" class="durak-btn" data-durak="cikmaz" aria-pressed="false">🚪 Çıkmaz sokak</button>
     <button type="button" class="durak-btn" data-durak="avlu" aria-pressed="false">🏡 Ev ve avlu</button>
+    <span class="free-bar-sep" aria-hidden="true"></span>
+    <button type="button" class="durak-btn tour-launch-btn mode-tab" data-tab="tour" id="tab-btn-tour">🎯 Keşif Görevleri (0 / 120)</button>
   `;
   pane3d.appendChild(freeBar);
 
@@ -1150,6 +1275,11 @@ export function initDiscoveryExperience(ctx) {
 
     <div class="hp-ledger" id="hp-ledger"></div>
 
+    <div class="hp-istiglal-badge" id="hp-istiglal-badge" hidden>
+      <span class="hp-istiglal-dot" aria-hidden="true"></span>
+      <span>İstiğlâl / Rehin Kaydı</span>
+    </div>
+
     <div class="hp-footer" id="hp-footer">
       <div class="hp-ref">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8C6635" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
@@ -1159,6 +1289,7 @@ export function initDiscoveryExperience(ctx) {
     </div>
 
     <div class="hp-drawer" id="hp-drawer" hidden>
+      <div class="hp-drawer-istiglal" id="hp-drawer-istiglal" hidden>⚖️ <b>İstiğlâl / Rehin Kaydı (1519–1591):</b> Mülkün borç veya vakıf finansmanı karşılığında teminat / geri alım şartıyla (bey‘ bi’l-istiğlâl, bey‘ bi’l-vefâ veya rehin) tescil edildiği kayıt.</div>
       <p id="hp-drawer-text"></p>
       <div class="hp-drawer-bounds" id="hp-drawer-bounds"></div>
     </div>
@@ -1201,8 +1332,17 @@ export function initDiscoveryExperience(ctx) {
     <div class="tk-head">
       <span class="tk-step-pill" id="tk-step">GÖREV 1 / 12</span>
       <span class="tk-score-pill" id="tk-score">Skor: 0 / 120</span>
+      <button type="button" class="tk-exit-btn mode-tab" data-tab="3d" title="Serbest şehir keşfine dön">🏘️ Şehri Keşfet</button>
     </div>
-    <div class="tk-dots" id="tk-dots"></div>
+    <div class="tk-dots-wrap">
+      <div class="tk-dots" id="tk-dots"></div>
+      <div class="tk-dots-legend" aria-hidden="true">
+        <span><i class="tk-lg-dot" style="background:#10b981;"></i>Doğru</span>
+        <span><i class="tk-lg-dot" style="background:#ef4444;"></i>Yanlış</span>
+        <span><i class="tk-lg-cur"></i>Şu Anki</span>
+        <span><i class="tk-lg-dot" style="background:rgba(255,255,255,0.22);"></i>Çözülmedi</span>
+      </div>
+    </div>
     <h2 class="tk-title" id="tk-title"></h2>
     <div class="tk-q" id="tk-q"></div>
     <div class="tk-opts" id="tk-opts"></div>
@@ -1508,7 +1648,7 @@ export function initDiscoveryExperience(ctx) {
     return null;
   }
 
-  function show3DCompassAround(item, onlyDirections = false) {
+  function show3DCompassAround(item, showLabels = false) {
     clearGroup(selectionGroup);
     const r = Math.max(9, Math.min(24, item.error_m || 15));
     const ring = new THREE.Mesh(
@@ -1519,18 +1659,20 @@ export function initDiscoveryExperience(ctx) {
     ring.position.copy(b2t(item.x, item.y, item.z + 0.75));
     selectionGroup.add(ring);
 
+    // Soru çözülmeden 3B sahneye ŞİMÂLEN / GARBEN tabelaları basılmaz (yön terimini ele vermesin)
+    if (!showLabels) return;
+
     const ys = item.yonlu_sinirlar;
     if (ys) {
       const dirs = [
-        ["kuzey", "Şimâlen (K)", 0, 16, "ŞİMÂLEN"],
-        ["guney", "Kıbleten (G)", 0, -16, "KIBLETEN"],
-        ["dogu", "Şarken (D)", 16, 0, "ŞARKEN"],
-        ["bati", "Garben (B)", -16, 0, "GARBEN"],
+        ["kuzey", "Şimâlen (K)", 0, 16],
+        ["guney", "Kıbleten (G)", 0, -16],
+        ["dogu", "Şarken (D)", 16, 0],
+        ["bati", "Garben (B)", -16, 0],
       ];
-      for (const [k, lbl, dx, dy, plain] of dirs) {
+      for (const [k, lbl, dx, dy] of dirs) {
         if (!ys[k]) continue;
-        const sp = makePinSprite(onlyDirections ? plain : `${lbl}: ${cleanNames(ys[k]).slice(0, 15)}`, "rgba(24,18,12,0.94)", "#fbbf24", onlyDirections ? 0.2 : 16.5);
-        if (onlyDirections) sp.material.sizeAttenuation = false;
+        const sp = makePinSprite(`${lbl}: ${cleanNames(ys[k]).slice(0, 15)}`, "rgba(24,18,12,0.94)", "#34d399", 16.5);
         sp.position.copy(b2t(item.x + dx, item.y + dy, item.z + 9));
         selectionGroup.add(sp);
       }
@@ -1553,8 +1695,8 @@ export function initDiscoveryExperience(ctx) {
     garden: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 22.2C8.1 17.6 8.4 9.6 10.5 4.2C12.6 9.6 12.9 17.6 10.5 22.2Z" fill="#3B7052" fill-opacity="0.38" stroke="#2D5A40" stroke-width="1.5" stroke-linejoin="round"/><line x1="10.5" y1="11.5" x2="10.5" y2="23" stroke="#2D5A40" stroke-width="1.3"/><circle cx="20.8" cy="13.8" r="5" fill="#5A8F69" fill-opacity="0.34" stroke="#2D5A40" stroke-width="1.5"/><line x1="20.8" y1="18.8" x2="20.8" y2="23" stroke="#6B4F35" stroke-width="1.6" stroke-linecap="round"/><rect x="4.8" y="22.8" width="22.4" height="5.2" rx="0.9" fill="#DFD3BE" stroke="#6E5A42" stroke-width="1.5"/><path d="M4.8 25.4H27.2M12 22.8V25.4M19.8 25.4V28" stroke="#857056" stroke-width="1.1"/></svg>`,
     vineyard: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 23V9.5M25.5 23V9.5M5 11.5h22" stroke="#6B4F35" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="2.2" fill="#7A4462" fill-opacity="0.55" stroke="#5E2D48" stroke-width="1.2"/><circle cx="15.5" cy="15" r="2.2" fill="#7A4462" fill-opacity="0.55" stroke="#5E2D48" stroke-width="1.2"/><circle cx="13.8" cy="18.2" r="2.2" fill="#7A4462" fill-opacity="0.55" stroke="#5E2D48" stroke-width="1.2"/><path d="M19.5 14c1.5-2 4.5-1.5 4.5 1-1.8 1.5-3.8 1-4.5-1Z" fill="#3B7052" fill-opacity="0.45" stroke="#2D5A40" stroke-width="1.3"/><rect x="4.8" y="23" width="22.4" height="4.8" rx="0.9" fill="#DFD3BE" stroke="#6E5A42" stroke-width="1.4"/></svg>`,
     courtyard: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 21.5C8.9 17.5 9.2 10.5 11 5.8C12.8 10.5 13.1 17.5 11 21.5Z" fill="#3B7052" fill-opacity="0.28" stroke="#3D664D" stroke-width="1.4" stroke-linejoin="round"/><rect x="4.8" y="19.5" width="22.4" height="8.2" rx="1" fill="#E5DAC7" stroke="#6E5A42" stroke-width="1.5"/><path d="M17.5 27.7v-4.6a2.3 2.3 0 0 1 4.6 0v4.6" fill="#9E7649" fill-opacity="0.35" stroke="#6E5A42" stroke-width="1.3"/><path d="M4.8 23.5H16.5" stroke="#857056" stroke-width="1.1"/></svg>`,
-    tarikAm: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 25.8L11.2 6.5V10.2L6 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.5 25.8L20.8 6.5V10.2L26 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.2,10.2 20.8,10.2 26,28 6,28" fill="#E6D8C0" fill-opacity="0.65" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><rect x="12.3" y="12.2" width="3.2" height="2.2" rx="0.8" fill="#B69368" fill-opacity="0.65" stroke="#7A5835" stroke-width="0.9"/><rect x="16.6" y="12.2" width="3.1" height="2.2" rx="0.8" fill="#B69368" fill-opacity="0.65" stroke="#7A5835" stroke-width="0.9"/><rect x="10.6" y="16.2" width="3.5" height="2.5" rx="0.9" fill="#B69368" fill-opacity="0.7" stroke="#7A5835" stroke-width="0.9"/><rect x="15.0" y="16.2" width="3.3" height="2.5" rx="0.9" fill="#B69368" fill-opacity="0.7" stroke="#7A5835" stroke-width="0.9"/><rect x="19.2" y="16.2" width="2.4" height="2.5" rx="0.9" fill="#B69368" fill-opacity="0.7" stroke="#7A5835" stroke-width="0.9"/><rect x="8.8" y="20.8" width="4.1" height="2.9" rx="1" fill="#B69368" fill-opacity="0.75" stroke="#7A5835" stroke-width="1"/><rect x="14.0" y="20.8" width="4.1" height="2.9" rx="1" fill="#B69368" fill-opacity="0.75" stroke="#7A5835" stroke-width="1"/><rect x="19.2" y="20.8" width="3.9" height="2.9" rx="1" fill="#B69368" fill-opacity="0.75" stroke="#7A5835" stroke-width="1"/></svg>`,
-    tarikHas: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9.5" y="6.2" width="13" height="6.2" rx="0.6" fill="#D5C2A5" stroke="#7A5835" stroke-width="1.4"/><path d="M14.3 12.4V9.5a1.7 1.7 0 0 1 3.4 0v2.9" fill="#8C583A" fill-opacity="0.5" stroke="#6B4C35" stroke-width="1.2"/><path d="M4.8 26.2L9.5 8.5v3.9L6.2 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.2 26.2L22.5 8.5v3.9L25.8 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><polygon points="9.5,12.4 22.5,12.4 25.8,28 6.2,28" fill="#E6D8C0" fill-opacity="0.65" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><rect x="11" y="15.2" width="4.2" height="2.6" rx="0.8" fill="#B69368" fill-opacity="0.7" stroke="#7A5835" stroke-width="0.9"/><rect x="16.6" y="15.2" width="4.2" height="2.6" rx="0.8" fill="#B69368" fill-opacity="0.7" stroke="#7A5835" stroke-width="0.9"/><rect x="9.2" y="20.4" width="5.6" height="3.2" rx="1" fill="#B69368" fill-opacity="0.75" stroke="#7A5835" stroke-width="1"/><rect x="16.8" y="20.4" width="5.8" height="3.2" rx="1" fill="#B69368" fill-opacity="0.75" stroke="#7A5835" stroke-width="1"/></svg>`,
+    tarikAm: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 25.8L11.2 6.5V10.2L6 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.5 25.8L20.8 6.5V10.2L26 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><polygon points="11.2,10.2 20.8,10.2 26,28 6,28" fill="#DEC7A4" fill-opacity="0.72" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.8 11.4C13.0 16.5 11.8 21.8 10.6 27.2" stroke="#8C633B" stroke-width="1.15" stroke-linecap="round" opacity="0.62"/><path d="M18.2 11.4C19.0 16.5 20.2 21.8 21.4 27.2" stroke="#8C633B" stroke-width="1.15" stroke-linecap="round" opacity="0.62"/><circle cx="15.8" cy="15.4" r="0.7" fill="#7A5835" opacity="0.5"/><circle cx="14.2" cy="21.0" r="0.8" fill="#7A5835" opacity="0.5"/><circle cx="17.6" cy="24.2" r="0.85" fill="#7A5835" opacity="0.5"/></svg>`,
+    tarikHas: `<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9.5" y="6.2" width="13" height="6.2" rx="0.6" fill="#D5C2A5" stroke="#7A5835" stroke-width="1.4"/><path d="M14.3 12.4V9.5a1.7 1.7 0 0 1 3.4 0v2.9" fill="#8C583A" fill-opacity="0.5" stroke="#6B4C35" stroke-width="1.2"/><path d="M4.8 26.2L9.5 8.5v3.9L6.2 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.2 26.2L22.5 8.5v3.9L25.8 28Z" fill="#C9B393" fill-opacity="0.55" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><polygon points="9.5,12.4 22.5,12.4 25.8,28 6.2,28" fill="#DEC7A4" fill-opacity="0.72" stroke="#7A5835" stroke-width="1.4" stroke-linejoin="round"/><path d="M15.8 13.6C15.4 18.0 15.9 22.5 15.6 27.0" stroke="#8C633B" stroke-width="1.2" stroke-linecap="round" opacity="0.58"/><circle cx="12.6" cy="17.4" r="0.75" fill="#7A5835" opacity="0.5"/><circle cx="19.2" cy="19.8" r="0.8" fill="#7A5835" opacity="0.5"/><circle cx="13.0" cy="24.2" r="0.85" fill="#7A5835" opacity="0.5"/></svg>`,
   };
 
   function escapeHTML(str) {
@@ -1661,12 +1803,13 @@ export function initDiscoveryExperience(ctx) {
       const sellerShort = trimPersonLabel(sellerFull, 23);
       const buyerShort = trimPersonLabel(buyerFull, 21);
       const titleOwner = trimPersonLabel(cinfo?.kisi || sellerFull, 22);
+      const txLabel = hasIstiglalRehin(item) ? "İstiğlâl / Rehin:" : "Satış:";
       return {
         mahalle: shortMahalleName(item.mahalle_belge || item.mahalle),
         commLabel: comm.label,
         commColor: comm.color,
         title: `${titleOwner} ${propWord}`,
-        ownerHTML: `<span>Satış:</span> <b>${escapeHTML(sellerShort)}</b> <span class="hp-arrow">→</span> <b>${escapeHTML(buyerShort)}</b>`,
+        ownerHTML: `<span>${txLabel}</span> <b>${escapeHTML(sellerShort)}</b> <span class="hp-arrow">→</span> <b>${escapeHTML(buyerShort)}</b>`,
       };
     }
 
@@ -1751,7 +1894,7 @@ export function initDiscoveryExperience(ctx) {
       const cell3 = item.has_vineyard
         ? { icon: V3_ICONS.vineyard, title: "Bâğ", sub: "Üzüm Bağı" }
         : (item.has_garden || item.has_garden_only)
-          ? { icon: V3_ICONS.garden, title: "Bahçeli", sub: "Taş Avlulu" }
+          ? { icon: V3_ICONS.garden, title: "Bahçeli", sub: "Ağaçlı Avlu" }
           : { icon: V3_ICONS.courtyard, title: "Avlulu Hane", sub: "Mahalle İçi" };
 
       const cell4 = item.street_access === "tarik_has"
@@ -1908,7 +2051,7 @@ export function initDiscoveryExperience(ctx) {
       cardLeft = Math.max(padX, Math.min(bLeft - cardW - gap, pinX - cardW - 54));
     }
 
-    const tipVisible = !exploreTip.classList.contains("hidden");
+    const tipVisible = !exploreTip.hidden && !exploreTip.classList.contains("hidden") && exploreTip.offsetParent !== null;
     const minTop = (!placeRight && cardLeft < 470 && tipVisible) ? 58 : 16;
     const maxTop = Math.max(minTop, H - cardH - padBottom);
     const cardTop = Math.min(maxTop, Math.max(minTop, pinY - cardH * 0.42));
@@ -1976,6 +2119,11 @@ export function initDiscoveryExperience(ctx) {
     const drawer = document.getElementById("hp-drawer");
     const drawerTxt = document.getElementById("hp-drawer-text");
     const drawerBounds = document.getElementById("hp-drawer-bounds");
+    const istiglalBadge = document.getElementById("hp-istiglal-badge");
+    const drawerIstiglal = document.getElementById("hp-drawer-istiglal");
+    const isIstiglal = !isAnchor && hasIstiglalRehin(item);
+    if (istiglalBadge) istiglalBadge.hidden = !isIstiglal;
+    if (drawerIstiglal) drawerIstiglal.hidden = !isIstiglal;
 
     drawer.hidden = true;
     moreBtn.setAttribute("aria-expanded", "false");
@@ -2090,6 +2238,10 @@ export function initDiscoveryExperience(ctx) {
       ? "Osmanlı kadı sicillerinde özel sokak adı yazılmaz; çıkmaz sokaklar 'tarîk-i hâs' diye anılır ve yabancı geçişini keserek komşu hanelere sakin bir iç alan sağlardı."
       : "Kadı sicillerinde 'tarîk-i âm' olarak geçen umumi yollar, herkesin serbestçe gelip geçtiği, çeşme, mescit ve çarşılarla bütünleşen ana ulaşım eksenleridir.";
     document.getElementById("hp-drawer-bounds").hidden = true;
+    const roadIstBadge = document.getElementById("hp-istiglal-badge");
+    const roadIstDrawer = document.getElementById("hp-drawer-istiglal");
+    if (roadIstBadge) roadIstBadge.hidden = true;
+    if (roadIstDrawer) roadIstDrawer.hidden = true;
 
     popup.classList.add("open");
     updatePopupPosition();
@@ -2141,7 +2293,10 @@ export function initDiscoveryExperience(ctx) {
       miniatureWorld?.highlightRoads(null);
       clearGroup(selectionGroup);
       setOutlinedEntities?.([]);
-      if (isFree) apply3DMode(document.getElementById("fb-layer").value);
+      if (isFree) {
+        const fbSel = document.getElementById("fb-layer");
+        apply3DMode(fbSel ? fbSel.value : "realistic");
+      }
     }
   }
 
@@ -2223,7 +2378,8 @@ export function initDiscoveryExperience(ctx) {
     animatedRings.length = 0;
     lockedRoads.clear();
 
-    apply3DMode(task.layerMode || "realistic");
+    const activeLayer = ((st.found || st.solved) && task.followLayerMode) ? task.followLayerMode : (task.layerMode || "realistic");
+    apply3DMode(activeLayer);
     setOutlinedEntities?.(task.focusIds || []);
 
     // Neutral same-color street trace (zero color spoiler, makes street dead-end vs through-road visually unmistakable)
@@ -2351,7 +2507,7 @@ export function initDiscoveryExperience(ctx) {
 
     if (task.showCompassOn) {
       const rec = getRec(task.showCompassOn);
-      if (rec) show3DCompassAround(rec.item, !st.solved);
+      if (rec) show3DCompassAround(rec.item, Boolean(st.solved));
     }
 
     if (task.yards) spawnYards(task);
@@ -2438,6 +2594,23 @@ export function initDiscoveryExperience(ctx) {
     document.getElementById("tk-next").textContent = "Baştan Başla ↺";
   }
 
+  function renderQuestionBlockHTML(step) {
+    if (!step.context && !step.quote && !step.prompt) {
+      return `<p class="tk-prompt">${escapeHTML(step.question || "")}</p>`;
+    }
+    const ctxHTML = step.context ? `<p class="tk-context">${escapeHTML(step.context)}</p>` : "";
+    const quoteHTML = step.quote ? `
+      <div class="tk-quote-card">
+        <div class="tk-quote-meta">
+          <span>📜 SİCİL ALINTISI</span>
+          <span>${escapeHTML(step.quoteRef || "KADI SİCİLİ")}</span>
+        </div>
+        <div class="tk-quote-text">“${escapeHTML(step.quote)}”</div>
+      </div>` : "";
+    const promptHTML = step.prompt ? `<p class="tk-prompt">${escapeHTML(step.prompt)}</p>` : "";
+    return `${ctxHTML}${quoteHTML}${promptHTML}`;
+  }
+
   function renderTask(fly = true) {
     if (showingScorecard) {
       renderScorecard();
@@ -2450,16 +2623,21 @@ export function initDiscoveryExperience(ctx) {
 
     document.getElementById("tk-step").textContent = `GÖREV ${task.num} / 12` + (task.follow ? ` · ${step === task ? 1 : 2}. SORU` : "");
     document.getElementById("tk-title").textContent = task.title;
-    document.getElementById("tk-q").textContent = step.question;
+    document.getElementById("tk-q").innerHTML = renderQuestionBlockHTML(step);
 
-    // 12 progress dots
+    // 12 progress boxes: 1st-try solved = Green (.done), any wrong attempt = Red (.missed), current = White outline (.current), untouched = Grey
     const dotsEl = document.getElementById("tk-dots");
     dotsEl.innerHTML = "";
     TASKS.forEach((t, idx) => {
       const p = progressByTask.get(t.id);
+      const hasWrong = Boolean(p && ((p.wrongSet && p.wrongSet.size > 0) || p.missed || (p.solved && p.points < 10)));
+      const isCleanDone = Boolean(p?.solved && !hasWrong);
       const d = document.createElement("button");
       d.type = "button";
-      d.className = "tk-dot" + (idx === taskIdx ? " active" : "") + (p?.solved ? (p.points === 10 ? " done" : " half") : "");
+      d.className = "tk-dot"
+        + (isCleanDone ? " done" : (hasWrong ? " missed" : ""))
+        + (idx === taskIdx ? " current" : "");
+      d.textContent = String(t.num);
       d.title = `Görev ${t.num}: ${t.title}`;
       d.addEventListener("click", () => { showingScorecard = false; taskIdx = idx; renderTask(true); });
       dotsEl.appendChild(d);
