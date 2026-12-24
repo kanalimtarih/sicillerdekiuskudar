@@ -299,13 +299,9 @@ export async function yeniGorunumeCevir(ctx) {
   const bul = (ad) => liste.findIndex((m) => m.ad === ad);
   ekle("Çıplak toprak", 0, [0.27, 0.185, 0.105], 0.97); // meydan ve at pazarı zemini
 
-  const uyduUrl = new URL("./uskudar_uydu.jpg", import.meta.url).href;
-  const uyduDoku = new THREE.TextureLoader().load(uyduUrl, (t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  });
-  uyduDoku.colorSpace = THREE.SRGBColorSpace;
-  uyduDoku.wrapS = uyduDoku.wrapT = THREE.ClampToEdgeWrapping;
+  // Gerçek uydu zemin özelliği kaldırıldığı için ağ isteği atmayan 1x1 yer tutucu doku kullanılır
+  const uyduDoku = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+  uyduDoku.needsUpdate = true;
   let haritaAcik = false;
   let haritaHedef = 0;
 
