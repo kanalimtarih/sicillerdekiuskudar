@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Üsküdar 1550 · Taban Arazi ve Tahmini Sınırlar</title>
+  <style>
+    :root {
+      --bg: #080c11;
+      --panel: rgba(11, 17, 24, 0.9);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #e8eef5;
+      --muted: #b8c4d0;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    #sahne { position: fixed; inset: 0; overflow: hidden; }
+    #sahne canvas { display: block; }
+    #etiketKatmani {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .etiket {
+      visibility: hidden;
+      width: max-content;
+      max-width: 170px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 3px solid var(--etiket-renk, #38bdf8);
+      background: rgba(7, 11, 16, 0.88);
+      color: #f3f7fb;
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: normal;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      text-align: left;
+    }
+    .etiket-ad { font-size: 13px; font-weight: 600; }
+    .etiket-alt { font-size: 13px; color: #cbd5e1; }
+    .etiket-eski {
+      border-left-color: var(--purple);
+      background: rgba(35, 17, 53, 0.92);
+      max-width: 230px;
+    }
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      pointer-events: none;
+    }
+    .ustSatir {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .marka {
+      min-width: 0;
+      max-width: min(600px, calc(100% - 128px));
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      pointer-events: auto;
+    }
+    .marka h1 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .altBaslik {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .geri {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+    .geri:hover { background: rgba(255, 255, 255, 0.12); }
+    .ortaSatir {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .lejant {
+      width: min(410px, 100%);
+      max-height: 100%;
+      overflow: auto;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.38;
+      pointer-events: auto;
+    }
+    .lejant p { margin: 6px 0; }
+    .lejant summary { cursor: pointer; margin-top: 4px; }
+    .lejant p:last-child { margin-bottom: 0; }
+    .kaynak { color: var(--muted); }
+    .renkler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 12px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .renk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nokta {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: inline-block;
+    }
+    .altKutu {
+      align-self: center;
+      width: min(820px, 100%);
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      font-size: 13px;
+      pointer-events: auto;
+    }
+    .stageSatir {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    .dugmeGrubu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stageDugme {
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--renk, #38bdf8);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .stageDugme:hover { background: rgba(255, 255, 255, 0.14); }
+    .stageDugme.secili {
+      background: var(--renk, #38bdf8);
+      color: #071016;
+      font-weight: 700;
+    }
+    #alanYazisi {
+      margin-left: auto;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f4f8fc;
+    }
+    .eskiSatir {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .eskiSatir label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .eskiSatir input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+    #durum { font-size: 13px; color: var(--muted); }
+    @media (max-width: 560px) {
+      #hud { padding: 8px; gap: 6px; }
+      .marka { padding: 7px 9px; max-width: calc(100% - 112px); }
+      .marka h1 { font-size: 15px; }
+      .geri { padding: 7px 9px; }
+      .lejant { padding: 8px 9px; }
+      .altKutu { padding: 8px 9px; }
+      #alanYazisi { margin-left: 0; }
+      .stageDugme { padding: 7px 10px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="sahne"></div>
+  <div id="hud">
+    <div class="ustSatir">
+      <div class="marka">
+        <h1>Üsküdar 1550 · Taban Arazi ve Tahmini Sınırlar</h1>
+        <div class="altBaslik">Gerçek arazi (bugünkü yüzey) · Düşey abartı 1,6×</div>
+      </div>
+      <a class="geri" href="/web/index.html">3B şehre dön</a>
+    </div>
+    <div class="ortaSatir">
+      <section class="lejant" aria-label="Lejant ve kaynaklar">
+        <div class="renkler">
+          <span class="renk"><span class="nokta" style="background: var(--green)"></span>1550'de var</span>
+          <span class="renk"><span class="nokta" style="background: var(--amber)"></span>belirsiz</span>
+          <span class="renk"><span class="nokta" style="background: var(--red)"></span>1550'de yok</span>
+        </div>
+        <details><summary>Bu harita nasıl yapıldı?</summary>
+        <p id="lejantMetni">Arazi bugünkü yüzeydir. Sınırlar kaynakta çizili değildir; tarihli cami ve mescitlerin yerinden hesaplanan tahmindir. Eski kıyı Mihrimah'a daha yakındı (A s.75), tam çizgisi bilinmiyor.</p>
+        <p class="kaynak">Veri: Terrain Tiles (AWS açık veri), bugünkü yüzey; konumlar: OpenStreetMap katkıcıları, ODbL. A = Mine Arslan (2022), Ö = Emine Öztaner (2024).</p>
+        </details>
+      </section>
+    </div>
+    <div class="altKutu">
+      <div class="stageSatir">
+        <div class="dugmeGrubu" id="stageDugmeleri" role="group" aria-label="Sınır aşaması"></div>
+        <div id="alanYazisi" aria-live="polite"></div>
+      </div>
+      <div class="eskiSatir">
+        <label for="eskiKutu" style="display:none"><input id="eskiKutu" type="checkbox" /> 3B şehirdeki yanlış yerleri göster</label>
+        <span id="durum" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+    import { Line2 } from "three/addons/lines/Line2.js";
+    import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+    import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+
+    const EXAG = 1.6;
+    const LON0 = 29.0147;
+    const LAT0 = 41.0269;
+    const M_LON = 111320 * Math.cos(41.0269 * Math.PI / 180);
+    const M_LAT = 111055;
+    const BOUNDARY_RENKLERI = ["#f59e0b", "#38bdf8", "#a78bfa"];
+    const DURUM_RENKLERI = {
+      var: "#34d399",
+      belirsiz: "#fbbf24",
+      yok1550: "#f87171"
+    };
+    const ESKI_ESLER = [
+      { anahtar: "MIHRIMAH", yapi: "Mihrimah Sultan Camii", kisa: "Mihrimah" },
+      { anahtar: "RUM_MEHMED", yapi: "Rum Mehmed Paşa Camii", kisa: "Rum Mehmed" },
+      { anahtar: "SELMAN_AGA", yapi: "Selman Ağa Camii", kisa: "Selman Ağa" },
+      { anahtar: "GULFEM", yapi: "Gülfem Hatun Camii", kisa: "Gülfem" }
+    ];
+
+    const sahneKabi = document.getElementById("sahne");
+    const durumEl = document.getElementById("durum");
+    const alanEl = document.getElementById("alanYazisi");
+    const stageDugmeleri = document.getElementById("stageDugmeleri");
+    const eskiKutu = document.getElementById("eskiKutu");
+
+    function yazDurum(metin) {
+      durumEl.textContent = metin;
+    }
+
+    function formatHa(deger) {
+      return Number(deger).toFixed(1).replace(".", ",") + " ha";
+    }
+
+    function formatMetre(deger) {
+      return Number(deger).toFixed(1).replace(".", ",") + " m";
+    }
+
+    function lonlatToXY(lat, lon) {
+      return [(lon - LON0) * M_LON, (lat - LAT0) * M_LAT];
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    sahneKabi.appendChild(renderer.domElement);
+
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.domElement.id = "etiketKatmani";
+    sahneKabi.appendChild(labelRenderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9db7c6);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 1, 14000);
+    camera.position.set(1500, 1700, 3100);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.7;
+    controls.zoomSpeed = 0.9;
+    controls.minDistance = 260;
+    controls.maxDistance = 8500;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.target.set(150, 80, 710);
+    controls.update();
+
+    window.__harita = { camera, controls };
+
+    scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x2a2418, 1.15));
+    const gunes = new THREE.DirectionalLight(0xffe8c4, 2.0);
+    gunes.position.set(-1400, 2500, 1800);
+    scene.add(gunes);
+    const dolgu = new THREE.DirectionalLight(0x9fc2e8, 0.55);
+    dolgu.position.set(1600, 900, -1200);
+    scene.add(dolgu);
+
+    const lineMaterials = [];
+    const labelEntries = [];
+    const stageObjects = [];
+    let grid = null;
+    let anaYapilar = [];
+    let eskiGrup = null;
+    let eskiYukleniyor = false;
+    let eskiYuklendi = false;
+    let eskiAcik = false;
+    let seciliAsama = 0;
+
+    function makeLineMaterial(renk, kalinlik, opaklik) {
+      const mat = new LineMaterial({
+        color: renk,
+        linewidth: kalinlik,
+        transparent: true,
+        opacity: opaklik
+      });
+      mat.resolution.set(window.innerWidth, window.innerHeight);
+      lineMaterials.push(mat);
+      return mat;
+    }
+
+    function gridOku(izgara) {
+      let yukseklik = izgara.yukseklik;
+      if (Array.isArray(yukseklik) && Array.isArray(yukseklik[0])) {
+        yukseklik = yukseklik.flat();
+      }
+      return {
+        x0: Number(izgara.x0),
+        y0: Number(izgara.y0),
+        dx: Number(izgara.dx),
+        dy: Number(izgara.dy),
+        nx: Number(izgara.nx),
+        ny: Number(izgara.ny),
+        h: yukseklik.map(Number)
+      };
+    }
+
+    function hNode(g, i, j) {
+      const ii = Math.max(0, Math.min(g.nx - 1, i));
+      const jj = Math.max(0, Math.min(g.ny - 1, j));
+      return g.h[jj * g.nx + ii];
+    }
+
+    function heightAt(x, y) {
+      if (!grid) return 0;
+      const g = grid;
+      const fi = (x - g.x0) / g.dx;
+      const fj = (y - g.y0) / g.dy;
+      const i0 = Math.max(0, Math.min(g.nx - 2, Math.floor(fi)));
+      const j0 = Math.max(0, Math.min(g.ny - 2, Math.floor(fj)));
+      const tx = Math.max(0, Math.min(1, fi - i0));
+      const ty = Math.max(0, Math.min(1, fj - j0));
+      const h00 = g.h[j0 * g.nx + i0];
+      const h10 = g.h[j0 * g.nx + i0 + 1];
+      const h01 = g.h[(j0 + 1) * g.nx + i0];
+      const h11 = g.h[(j0 + 1) * g.nx + i0 + 1];
+      return (h00 * (1 - tx) + h10 * tx) * (1 - ty) + (h01 * (1 - tx) + h11 * tx) * ty;
+    }
+
+    function dunyaY(x, y, ek) {
+      return heightAt(x, y) * EXAG + (ek || 0);
+    }
+
+    function araziRengi(h) {
+      const durak = [
+        [0, new THREE.Color(0x4d6652)],
+        [16, new THREE.Color(0x6a7b5c)],
+        [42, new THREE.Color(0x858463)],
+        [72, new THREE.Color(0x999073)],
+        [100, new THREE.Color(0xa89e84)]
+      ];
+      if (h <= durak[0][0]) return durak[0][1];
+      for (let k = 0; k < durak.length - 1; k++) {
+        if (h <= durak[k + 1][0]) {
+          const t = (h - durak[k][0]) / (durak[k + 1][0] - durak[k][0]);
+          return new THREE.Color().copy(durak[k][1]).lerp(durak[k + 1][1], t);
+        }
+      }
+      return durak[durak.length - 1][1];
+    }
+
+    function araziOlustur() {
+      const g = grid;
+      const n = g.nx * g.ny;
+      const positions = new Float32Array(n * 3);
+      const colors = new Float32Array(n * 3);
+      const indices = new Uint32Array((g.nx - 1) * (g.ny - 1) * 6);
+      let ip = 0;
+      for (let j = 0; j < g.ny; j++) {
+        const y = g.y0 + j * g.dy;
+        for (let i = 0; i < g.nx; i++) {
+          const x = g.x0 + i * g.dx;
+          const h = g.h[j * g.nx + i];
+          const idx = j * g.nx + i;
+          positions[idx * 3] = x;
+          positions[idx * 3 + 1] = h < 0.5 ? -14 : h * EXAG; // deniz tabanı: su düzlemiyle titreşmesin
+          positions[idx * 3 + 2] = -y;
+          const c = araziRengi(h);
+          colors[idx * 3] = c.r;
+          colors[idx * 3 + 1] = c.g;
+          colors[idx * 3 + 2] = c.b;
+        }
+      }
+      for (let j = 0; j < g.ny - 1; j++) {
+        for (let i = 0; i < g.nx - 1; i++) {
+          const a = j * g.nx + i;
+          const b = a + 1;
+          const c = a + g.nx;
+          const d = c + 1;
+          indices[ip++] = a;
+          indices[ip++] = b;
+          indices[ip++] = c;
+          indices[ip++] = b;
+          indices[ip++] = d;
+          indices[ip++] = c;
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      geo.setIndex(new THREE.BufferAttribute(indices, 1));
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 1.0,
+        metalness: 0.0
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+
+      const cx = g.x0 + (g.nx - 1) * g.dx / 2;
+      const cy = g.y0 + (g.ny - 1) * g.dy / 2;
+      const denizGeo = new THREE.PlaneGeometry(8000, 8000);
+      const denizMat = new THREE.MeshStandardMaterial({
+        color: 0x2f6f8f,
+        roughness: 0.55,
+        metalness: 0.15,
+        transparent: true,
+        opacity: 0.95
+      });
+      const deniz = new THREE.Mesh(denizGeo, denizMat);
+      deniz.rotation.x = -Math.PI / 2;
+      deniz.position.set(cx, 0.6, -cy);
+      scene.add(deniz);
+
+      const konturGeo = esYukseltiGeo();
+      const konturMat = new THREE.LineBasicMaterial({
+        color: 0xd7e2cf,
+        transparent: true,
+        opacity: 0.2,
+        depthWrite: false
+      });
+      const kontur = new THREE.LineSegments(konturGeo, konturMat);
+      kontur.renderOrder = 2;
+      scene.add(kontur);
+
+      // Boğaz tarafından, kuzeybatıdan bakış; dar ekranda biraz uzaktan
+      const uzak = window.innerWidth < 900 ? 1.35 : 1;
+      camera.position.set(100 - 1150 * uzak, 1050 * uzak, 420 - 1250 * uzak);
+      controls.target.set(150, 20, 420);
+      controls.update();
+    }
+
+    function esYukseltiGeo() {
+      const g = grid;
+      const nx = g.nx;
+      const ny = g.ny;
+      const xs = (i) => g.x0 + i * g.dx;
+      const ys = (j) => g.y0 + j * g.dy;
+      let maxH = 0;
+      for (let k = 0; k < g.h.length; k++) {
+        if (g.h[k] > maxH) maxH = g.h[k];
+      }
+      const ciftler = {
+        1: [[3, 0]],
+        2: [[0, 1]],
+        3: [[3, 1]],
+        4: [[1, 2]],
+        6: [[0, 2]],
+        7: [[3, 2]],
+        8: [[2, 3]],
+        9: [[0, 2]],
+        11: [[1, 2]],
+        12: [[1, 3]],
+        13: [[0, 1]],
+        14: [[0, 3]]
+      };
+      const out = [];
+      for (let seviye = 10; seviye <= maxH; seviye += 10) {
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            const v0 = g.h[j * nx + i];
+            const v1 = g.h[j * nx + i + 1];
+            const v2 = g.h[(j + 1) * nx + i + 1];
+            const v3 = g.h[(j + 1) * nx + i];
+            const idx = (v0 >= seviye ? 1 : 0) | (v1 >= seviye ? 2 : 0) | (v2 >= seviye ? 4 : 0) | (v3 >= seviye ? 8 : 0);
+            if (idx === 0 || idx === 15) continue;
+            const kenar = {};
+            if ((v0 >= seviye) !== (v1 >= seviye)) {
+              const t = (seviye - v0) / (v1 - v0);
+              kenar[0] = [xs(i) + t * g.dx, ys(j)];
+            }
+            if ((v1 >= seviye) !== (v2 >= seviye)) {
+              const t = (seviye - v1) / (v2 - v1);
+              kenar[1] = [xs(i + 1), ys(j) + t * g.dy];
+            }
+            if ((v2 >= seviye) !== (v3 >= seviye)) {
+              const t = (seviye - v2) / (v3 - v2);
+              kenar[2] = [xs(i + 1) - t * g.dx, ys(j + 1)];
+            }
+            if ((v3 >= seviye) !== (v0 >= seviye)) {
+              const t = (seviye - v3) / (v0 - v3);
+              kenar[3] = [xs(i), ys(j + 1) - t * g.dy];
+            }
+            let eslesmeler = ciftler[idx];
+            if (idx === 5) {
+              const merkez = (v0 + v1 + v2 + v3) / 4;
+              eslesmeler = merkez >= seviye ? [[3, 0], [1, 2]] : [[0, 1], [2, 3]];
+            }
+            if (idx === 10) {
+              const merkez = (v0 + v1 + v2 + v3) / 4;
+              eslesmeler = merkez >= seviye ? [[0, 1], [2, 3]] : [[3, 0], [1, 2]];
+            }
+            if (!eslesmeler) continue;
+            for (const [a, b] of eslesmeler) {
+              const pa = kenar[a];
+              const pb = kenar[b];
+              if (!pa || !pb) continue;
+              const ky = seviye * EXAG + 0.35;
+              out.push(pa[0], ky, -pa[1], pb[0], ky, -pb[1]);
+            }
+          }
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
+      return geo;
+    }
+
+    function etiketElemani(ad, alt, renk, ekSinif) {
+      const el = document.createElement("div");
+      el.className = "etiket" + (ekSinif ? " " + ekSinif : "");
+      el.style.setProperty("--etiket-renk", renk);
+      const adEl = document.createElement("div");
+      adEl.className = "etiket-ad";
+      adEl.textContent = ad;
+      const altEl = document.createElement("div");
+      altEl.className = "etiket-alt";
+      altEl.textContent = alt;
+      el.appendChild(adEl);
+      el.appendChild(altEl);
+      return el;
+    }
+
+    function etiketEkle(obj, el, tur, konum, tahminiAd) {
+      const entry = {
+        obj,
+        el,
+        tur,
+        // yer kalmazsa önce büyük yapılar yazılır
+        oncelik: tur === "eski" ? 3 : /Mihrimah|Rum Mehmed|Atik Valide|Kız Kulesi/.test(tahminiAd) ? 2 : /Camii/.test(tahminiAd) ? 1 : 0,
+        pos: konum.clone(),
+        w: Math.min(200, Math.max(110, (tahminiAd || "").length * 7 + 18)),
+        h: 42
+      };
+      labelEntries.push(entry);
+      return entry;
+    }
+
+    function yapilariOlustur(yapilar) {
+      const poleGeo = new THREE.CylinderGeometry(2.1, 2.1, 70, 6);
+      const topGeo = new THREE.SphereGeometry(6, 12, 8);
+      const matlar = {
+        var: new THREE.MeshBasicMaterial({ color: DURUM_RENKLERI.var }),
+        belirsiz: new THREE.MeshBasicMaterial({ color: DURUM_RENKLERI.belirsiz }),
+        yok1550: new THREE.MeshBasicMaterial({ color: DURUM_RENKLERI.yok1550 })
+      };
+      for (const row of yapilar) {
+        const ad = String(row[0]);
+        const lat = Number(row[1]);
+        const lon = Number(row[2]);
+        const tarih = String(row[3]);
+        const durum = String(row[4]);
+        const [x, y] = lonlatToXY(lat, lon);
+        const zemin = heightAt(x, y) * EXAG;
+        const renk = DURUM_RENKLERI[durum] || DURUM_RENKLERI.belirsiz;
+        const mat = matlar[durum] || matlar.belirsiz;
+        const govde = new THREE.Mesh(poleGeo, mat);
+        govde.position.set(x, zemin + 35, -y);
+        scene.add(govde);
+        const tepe = new THREE.Mesh(topGeo, mat);
+        tepe.position.set(x, zemin + 70, -y);
+        scene.add(tepe);
+        const etiket = etiketElemani(ad, tarih, renk, "");
+        const etiketObj = new CSS2DObject(etiket);
+        etiketObj.center.set(0.5, 1.0);
+        const etiketKonum = new THREE.Vector3(x, zemin + 86, -y);
+        etiketObj.position.copy(etiketKonum);
+        scene.add(etiketObj);
+        etiketEkle(etiketObj, etiket, "yapi", etiketKonum, ad);
+      }
+    }
+
+    function sinirAlaniOlustur(stage, renkHex) {
+      const g = grid;
+      const mask = stage.maske;
+      const pos = [];
+      for (let j = 0; j < g.ny; j++) {
+        const yc = g.y0 + j * g.dy;
+        for (let i = 0; i < g.nx; i++) {
+          if (!mask[j * g.nx + i]) continue;
+          const xc = g.x0 + i * g.dx;
+          const x0 = xc - g.dx / 2;
+          const x1 = xc + g.dx / 2;
+          const y0 = yc - g.dy / 2;
+          const y1 = yc + g.dy / 2;
+          const a = [x0, dunyaY(x0, y0, 0.45), -y0];
+          const b = [x1, dunyaY(x1, y0, 0.45), -y0];
+          const c = [x0, dunyaY(x0, y1, 0.45), -y1];
+          const d = [x1, dunyaY(x1, y1, 0.45), -y1];
+          pos.push(...a, ...b, ...c, ...b, ...d, ...c);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      const mat = new THREE.MeshBasicMaterial({
+        color: renkHex,
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = 3;
+      mesh.visible = false;
+      scene.add(mesh);
+      return mesh;
+    }
+
+    function sinirCizgileriOlustur(stage, renkHex, opaklik) {
+      const donguler = Array.isArray(stage.kontur_donguleri) && stage.kontur_donguleri.length
+        ? stage.kontur_donguleri
+        : (Array.isArray(stage.kontur) && stage.kontur.length ? [stage.kontur] : []);
+      const cizgiler = [];
+      for (const dongu of donguler) {
+        if (!Array.isArray(dongu) || dongu.length < 3) continue;
+        const noktalar = dongu.concat([dongu[0]]);
+        const poz = [];
+        for (const p of noktalar) {
+          const x = Number(p[0]);
+          const y = Number(p[1]);
+          poz.push(x, dunyaY(x, y, 0.85), -y);
+        }
+        const geo = new LineGeometry();
+        geo.setPositions(poz);
+        const mat = makeLineMaterial(renkHex, opaklik === 1 ? 3.0 : 1.8, opaklik);
+        const line = new Line2(geo, mat);
+        line.computeLineDistances();
+        line.renderOrder = 5;
+        scene.add(line);
+        cizgiler.push({ line, mat });
+      }
+      return cizgiler;
+    }
+
+    function sinirlariOlustur(sinirlar) {
+      stageDugmeleri.replaceChildren();
+      sinirlar.forEach((stage, idx) => {
+        const renkHex = BOUNDARY_RENKLERI[idx % BOUNDARY_RENKLERI.length];
+        const renkCss = renkHex;
+        const mesh = sinirAlaniOlustur(stage, renkHex);
+        const cizgiler = sinirCizgileriOlustur(stage, renkHex, 0.38);
+        const dugme = document.createElement("button");
+        dugme.type = "button";
+        dugme.className = "stageDugme";
+        dugme.style.setProperty("--renk", renkCss);
+        dugme.textContent = String(stage.ad);
+        dugme.setAttribute("aria-pressed", "false");
+        dugme.addEventListener("click", () => asamaSec(idx));
+        stageDugmeleri.appendChild(dugme);
+        stageObjects.push({ stage, mesh, cizgiler, dugme, renk: renkCss });
+      });
+      let baslangic = stageObjects.findIndex((s) => String(s.stage.ad) === "1550");
+      if (baslangic < 0) baslangic = 0;
+      if (stageObjects.length) asamaSec(baslangic);
+    }
+
+    function asamaSec(idx) {
+      seciliAsama = idx;
+      stageObjects.forEach((s, i) => {
+        const aktif = i === idx;
+        s.mesh.visible = aktif;
+        s.dugme.classList.toggle("secili", aktif);
+        s.dugme.setAttribute("aria-pressed", aktif ? "true" : "false");
+        for (const item of s.cizgiler) {
+          item.mat.opacity = aktif ? 1.0 : 0.34;
+          item.mat.linewidth = aktif ? 3.0 : 1.8;
+        }
+      });
+      const secili = stageObjects[idx];
+      if (secili) {
+        alanEl.textContent = "Seçili sınır alanı: " + formatHa(secili.stage.alan_ha);
+      }
+    }
+
+    function eskiYerleriOlustur(veri) {
+      const anchors = Array.isArray(veri.anchors) ? veri.anchors : [];
+      const yapiHaritasi = new Map();
+      for (const row of anaYapilar) {
+        if (Array.isArray(row)) yapiHaritasi.set(String(row[0]), row);
+      }
+      const g = grid;
+      const grup = new THREE.Group();
+      grup.visible = false;
+      scene.add(grup);
+      const morMat = new THREE.MeshBasicMaterial({ color: 0xc084fc });
+      const noktaGeo = new THREE.SphereGeometry(9, 14, 10);
+      for (const eski of ESKI_ESLER) {
+        const anchor = anchors.find((a) => {
+          const id = String(a && a.id ? a.id : "");
+          return id.includes(eski.anahtar);
+        });
+        if (!anchor) continue;
+        const ox = Number(anchor.x);
+        const oy = Number(anchor.y);
+        if (!Number.isFinite(ox) || !Number.isFinite(oy)) continue;
+        const yapi = yapiHaritasi.get(eski.yapi);
+        if (!yapi) continue;
+        const [rx, ry] = lonlatToXY(Number(yapi[1]), Number(yapi[2]));
+        const fark = Math.hypot(rx - ox, ry - oy);
+        const nokta = new THREE.Mesh(noktaGeo, morMat);
+        nokta.position.set(ox, dunyaY(ox, oy, 16), -oy);
+        grup.add(nokta);
+        const cizgiPoz = [];
+        const adim = 24;
+        for (let k = 0; k <= adim; k++) {
+          const t = k / adim;
+          const x = ox + (rx - ox) * t;
+          const y = oy + (ry - oy) * t;
+          cizgiPoz.push(x, dunyaY(x, y, 11), -y);
+        }
+        const cizgiGeo = new LineGeometry();
+        cizgiGeo.setPositions(cizgiPoz);
+        const cizgiMat = makeLineMaterial(0xc084fc, 2.8, 0.95);
+        const cizgi = new Line2(cizgiGeo, cizgiMat);
+        cizgi.computeLineDistances();
+        grup.add(cizgi);
+        const mx = (ox + rx) / 2;
+        const my = (oy + ry) / 2;
+        const etiket = etiketElemani(eski.kisa, "3B şehirde kayması " + formatMetre(fark), "#c084fc", "etiket-eski");
+        const etiketObj = new CSS2DObject(etiket);
+        etiketObj.center.set(0.5, 1.0);
+        const etiketKonum = new THREE.Vector3(mx, dunyaY(mx, my, 42), -my);
+        etiketObj.position.copy(etiketKonum);
+        grup.add(etiketObj);
+        etiketEkle(etiketObj, etiket, "eski", etiketKonum, eski.kisa + " sapma");
+      }
+      return grup;
+    }
+
+    async function eskiToggle() {
+      if (!eskiKutu.checked) {
+        eskiAcik = false;
+        if (eskiGrup) eskiGrup.visible = false;
+        yazDurum("");
+        return;
+      }
+      if (eskiYukleniyor) return;
+      if (!eskiYuklendi) {
+        eskiYukleniyor = true;
+        yazDurum("Eski model konumları yükleniyor…");
+        try {
+          const res = await fetch("/data/solved_uskudar_1550.json");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const veri = await res.json();
+          eskiGrup = eskiYerleriOlustur(veri);
+          eskiYuklendi = true;
+          yazDurum("");
+        } catch (err) {
+          eskiKutu.checked = false;
+          eskiAcik = false;
+          yazDurum("Eski model verisi yüklenemedi.");
+          return;
+        } finally {
+          eskiYukleniyor = false;
+        }
+      }
+      if (!eskiKutu.checked) return;
+      if (eskiGrup) eskiGrup.visible = true;
+      eskiAcik = true;
+    }
+
+    eskiKutu.addEventListener("change", eskiToggle);
+
+    const projVec = new THREE.Vector3();
+    function etiketleriGuncelle() {
+      const w = renderer.domElement.clientWidth;
+      const h = renderer.domElement.clientHeight;
+      if (!w || !h) return;
+      camera.updateMatrixWorld();
+      const adaylar = [];
+      for (const entry of labelEntries) {
+        if (entry.tur === "eski" && !eskiAcik) {
+          entry.el.style.visibility = "hidden";
+          continue;
+        }
+        projVec.copy(entry.pos).project(camera);
+        const gecerli = projVec.z >= -1 && projVec.z <= 1;
+        let px = (projVec.x * 0.5 + 0.5) * w;
+        let py = (-projVec.y * 0.5 + 0.5) * h;
+        if (!gecerli || px < 0 || px > w || py < 0 || py > h) {
+          entry.el.style.visibility = "hidden";
+          continue;
+        }
+        if (entry.el.offsetWidth > 0) {
+          entry.w = entry.el.offsetWidth;
+          entry.h = entry.el.offsetHeight;
+        }
+        adaylar.push({
+          entry,
+          px,
+          py,
+          dist: camera.position.distanceToSquared(entry.pos),
+          rect: {
+            x: px - entry.w / 2 - 4,
+            y: py - entry.h - 4,
+            w: entry.w + 8,
+            h: entry.h + 8
+          }
+        });
+      }
+      adaylar.sort((a, b) => (b.entry.oncelik - a.entry.oncelik) || (a.dist - b.dist));
+      const secilenler = [];
+      for (const a of adaylar) {
+        const r = a.rect;
+        const ekranda = r.x >= 0 && r.y >= 0 && r.x + r.w <= w && r.y + r.h <= h;
+        let cakisiyor = false;
+        if (ekranda) {
+          for (const s of secilenler) {
+            if (r.x < s.x + s.w && r.x + r.w > s.x && r.y < s.y + s.h && r.y + r.h > s.y) {
+              cakisiyor = true;
+              break;
+            }
+          }
+        }
+        if (ekranda && !cakisiyor) {
+          a.entry.el.style.visibility = "visible";
+          secilenler.push(r);
+        } else {
+          a.entry.el.style.visibility = "hidden";
+        }
+      }
+    }
+
+    function boyutGuncelle() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      labelRenderer.setSize(w, h);
+      for (const mat of lineMaterials) {
+        mat.resolution.set(w, h);
+      }
+    }
+
+    window.addEventListener("resize", boyutGuncelle);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      etiketleriGuncelle();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+
+    async function baslat() {
+      animate();
+      yazDurum("Arazi verisi yükleniyor…");
+      try {
+        const res = await fetch("/data/taban_harita_1550.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const veri = await res.json();
+        grid = gridOku(veri.izgara);
+        anaYapilar = Array.isArray(veri.yapilar) ? veri.yapilar : [];
+        araziOlustur();
+        yapilariOlustur(anaYapilar);
+        sinirlariOlustur(veri.sinirlar || []);
+        yazDurum("");
+      } catch (err) {
+        yazDurum("Harita verisi yüklenemedi.");
+        console.error(err);
+      }
+    }
+
+    baslat();
+  </script>
+</body>
+</html>

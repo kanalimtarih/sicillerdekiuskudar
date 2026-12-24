@@ -1,0 +1,3151 @@
+{
+  "summary": {
+    "siniflandirilan_parsel": 359,
+    "muslim": 170,
+    "gayrimuslim": 10,
+    "muhtedi": 96,
+    "belirsiz": 83,
+    "gozlenen_karisik_oran": 0.0,
+    "rastgele_karisik_oran_ort": 0.069889,
+    "permutasyon_p": 0.004995,
+    "yorum": "Gözlenen karışık komşuluk %0.0, rastgele beklenen %7.0, p=0.0050. Gayrimüslim parsellerin en yakın 5 komşusunda gayrimüslim oranı %6.0 (genel %3.6)."
+  },
+  "mahalleler": [
+    {
+      "mahalle": "Nefs-i Üsküdar",
+      "n": 91,
+      "muslim": 42,
+      "gayrimuslim": 7,
+      "muhtedi": 24,
+      "belirsiz": 18
+    },
+    {
+      "mahalle": "Atik Valide / Ma‘mûre Mahallesi",
+      "n": 71,
+      "muslim": 27,
+      "gayrimuslim": 1,
+      "muhtedi": 24,
+      "belirsiz": 19
+    },
+    {
+      "mahalle": "Selman Ağa Mahallesi",
+      "n": 32,
+      "muslim": 16,
+      "gayrimuslim": 0,
+      "muhtedi": 10,
+      "belirsiz": 6
+    },
+    {
+      "mahalle": "Kepçe (Kefçe) Mahallesi",
+      "n": 29,
+      "muslim": 12,
+      "gayrimuslim": 0,
+      "muhtedi": 5,
+      "belirsiz": 12
+    },
+    {
+      "mahalle": "Mehmed Paşa İmâreti / Camii Mahallesi",
+      "n": 21,
+      "muslim": 14,
+      "gayrimuslim": 0,
+      "muhtedi": 3,
+      "belirsiz": 4
+    },
+    {
+      "mahalle": "Debbağlar / Hacı Hesna Mahallesi",
+      "n": 18,
+      "muslim": 7,
+      "gayrimuslim": 0,
+      "muhtedi": 7,
+      "belirsiz": 4
+    },
+    {
+      "mahalle": "Tembel Hacı / Tavaşi Hasan Ağa",
+      "n": 18,
+      "muslim": 8,
+      "gayrimuslim": 0,
+      "muhtedi": 6,
+      "belirsiz": 4
+    },
+    {
+      "mahalle": "Ahmed Çelebi Mahallesi",
+      "n": 16,
+      "muslim": 7,
+      "gayrimuslim": 2,
+      "muhtedi": 3,
+      "belirsiz": 4
+    },
+    {
+      "mahalle": "Toygar Mahallesi",
+      "n": 13,
+      "muslim": 8,
+      "gayrimuslim": 0,
+      "muhtedi": 3,
+      "belirsiz": 2
+    },
+    {
+      "mahalle": "Gerede Mahallesi",
+      "n": 12,
+      "muslim": 2,
+      "gayrimuslim": 0,
+      "muhtedi": 6,
+      "belirsiz": 4
+    },
+    {
+      "mahalle": "Çavuş Mahallesi",
+      "n": 12,
+      "muslim": 10,
+      "gayrimuslim": 0,
+      "muhtedi": 0,
+      "belirsiz": 2
+    }
+  ],
+  "parcels": {
+    "USK001_721": {
+      "topluluk": "muslim",
+      "kisi": "İlyas b. Hızır",
+      "neden": "isim_listesi:İlyas",
+      "sinir_komsulari": [
+        {
+          "isim": "Başcı Hacı",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Şâhî",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK002_173": {
+      "topluluk": "belirsiz",
+      "kisi": "Altınbaş b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Kemal Bey",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Kazzâz Yakub",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Balıkçı Yunus",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK002_316": {
+      "topluluk": "belirsiz",
+      "kisi": "Piri b. İbrahim",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Selür Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK009_621": {
+      "topluluk": "muhtedi",
+      "kisi": "Kasap Karaca b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "İlyas",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Turâb",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Alagöz",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_355": {
+      "topluluk": "belirsiz",
+      "kisi": "Marziye Hatun bt. Ayas",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hüseyin",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Veli Halîfe",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Şencan Bey",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hızır",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK002_43": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Hoşkadem",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Saltuk",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Şah Bâli",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK002_133": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Hızır",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Çoban Mahmud",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Seferşah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK002_117": {
+      "topluluk": "muhtedi",
+      "kisi": "Gümüş Hatun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Resul Demirci",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_278": {
+      "topluluk": "belirsiz",
+      "kisi": "Hâc Musa b. Ahmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_557": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Efendi b. Ebûbekir",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Baba Kemal",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_790": {
+      "topluluk": "muslim",
+      "kisi": "Ramazan b. Nasûh",
+      "neden": "isim_listesi:Ramazan",
+      "sinir_komsulari": []
+    },
+    "USK084_819": {
+      "topluluk": "belirsiz",
+      "kisi": "Bekir b. Şaban",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK001_644": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. İsa",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK026_613": {
+      "topluluk": "muhtedi",
+      "kisi": "Hacı Haydar b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_94": {
+      "topluluk": "muslim",
+      "kisi": "Müezzin Mahmud b. Hasan",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK051_157": {
+      "topluluk": "muhtedi",
+      "kisi": "Rıdvân bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_562": {
+      "topluluk": "muslim",
+      "kisi": "Fatma bt. İbrahim",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": [
+        {
+          "isim": "İbrahim",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_565": {
+      "topluluk": "belirsiz",
+      "kisi": "Kamer bt. Hasan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hacı Hamza",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mehmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_580": {
+      "topluluk": "muslim",
+      "kisi": "Sinan Bey b. Ali",
+      "neden": "isim_listesi:Sinan",
+      "sinir_komsulari": []
+    },
+    "USK051_652": {
+      "topluluk": "muslim",
+      "kisi": "Kerime bt. Sefer",
+      "neden": "isim_listesi:Kerime",
+      "sinir_komsulari": []
+    },
+    "USK051_654": {
+      "topluluk": "muslim",
+      "kisi": "Kerime bt. Sefer",
+      "neden": "isim_listesi:Kerime",
+      "sinir_komsulari": []
+    },
+    "USK084_53": {
+      "topluluk": "belirsiz",
+      "kisi": "Nisa Hâtun bt. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hüsrev",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Nuh Bâli",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_228": {
+      "topluluk": "belirsiz",
+      "kisi": "Fahrî Hâtun bt. Abdurrahman",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hâfız Mehmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_541": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Çavuş b. Hüsam",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_734": {
+      "topluluk": "muslim",
+      "kisi": "İlyas Bey b. Abdülmennân",
+      "neden": "isim_listesi:İlyas",
+      "sinir_komsulari": [
+        {
+          "isim": "Süleyman",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_736": {
+      "topluluk": "muhtedi",
+      "kisi": "Behrâm b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_802": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. İlyas",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK084_1068": {
+      "topluluk": "belirsiz",
+      "kisi": "Zeyneb bt. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK001_722": {
+      "topluluk": "muslim",
+      "kisi": "Şâhî bt. Mustafa",
+      "neden": "isim_listesi:Şâhî",
+      "sinir_komsulari": []
+    },
+    "USK017_770": {
+      "topluluk": "muhtedi",
+      "kisi": "Hüseyin b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK026_320": {
+      "topluluk": "muhtedi",
+      "kisi": "Yasemin bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Derviş",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_336": {
+      "topluluk": "belirsiz",
+      "kisi": "Kethuda b. Abdülmennân",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_512": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Mustafa",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Bilen",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Sultan",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_673": {
+      "topluluk": "muhtedi",
+      "kisi": "Şâkire Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Durmuş",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_9": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Ahmed Beşe",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_187": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe Hâtun bt. İbrahim",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": [
+        {
+          "isim": "Ayşe Hâtun",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Koçi Kethüdâ",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_204": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Kasım",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Sinan Efendi",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Semerci Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_269": {
+      "topluluk": "muhtedi",
+      "kisi": "Hatice Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Hamza",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Kayıkçı İbrahim",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Muslihiddin",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_329": {
+      "topluluk": "muslim",
+      "kisi": "Hâfız Ali b. Hızır",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_437": {
+      "topluluk": "muslim",
+      "kisi": "Fatma bt. Hacı",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": [
+        {
+          "isim": "Cinci Kadı",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Gülâbi",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_553": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed Çelebi b. Süleyman",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Kara Hâce",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_599": {
+      "topluluk": "muslim",
+      "kisi": "Fatma Hâtun bt. Cafer",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": []
+    },
+    "USK084_604": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin Çelebi b. Sinan",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK084_624": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Ahmed",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_742": {
+      "topluluk": "muhtedi",
+      "kisi": "Hüseyin Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Semerci Hamza",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_798": {
+      "topluluk": "muslim",
+      "kisi": "Sultan bt. Solak",
+      "neden": "isim_listesi:Sultan",
+      "sinir_komsulari": []
+    },
+    "USK084_1079": {
+      "topluluk": "muslim",
+      "kisi": "Ölen Nasûh b. Şükrullah",
+      "neden": "isim_listesi:Nasûh",
+      "sinir_komsulari": [
+        {
+          "isim": "Kınacı Osman",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mustafa Bey",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_907": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Çelebi b. İbrahim",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_1191": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. İbrahim",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Durak Hân",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Arpacı Yusuf",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK026_328": {
+      "topluluk": "muhtedi",
+      "kisi": "Şirin bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Nefes",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hacı Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_379": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Ahmed",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": [
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_627": {
+      "topluluk": "muslim",
+      "kisi": "Hasan b. Ramazan",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": [
+        {
+          "isim": "Ramazan",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_39": {
+      "topluluk": "muhtedi",
+      "kisi": "Nefîse Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Hasan Reis",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Suyolcu Hüseyin",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_137": {
+      "topluluk": "belirsiz",
+      "kisi": "Sitti Hâtun b. Abdi",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_503": {
+      "topluluk": "muslim",
+      "kisi": "Hatice bt. Nasûh",
+      "neden": "isim_listesi:Hatice",
+      "sinir_komsulari": []
+    },
+    "USK084_837": {
+      "topluluk": "belirsiz",
+      "kisi": "Fati bt. Ali",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Cafer",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Şucâ",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Ali Halîfe",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK009_48": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Marola bt. Dimitri",
+      "neden": "baba_listesi:Dimitri",
+      "sinir_komsulari": [
+        {
+          "isim": "Kara Hubar",
+          "topluluk": "gayrimuslim"
+        }
+      ]
+    },
+    "USK014_138": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Yani b. Madyos",
+      "neden": "isim_listesi:Yani",
+      "sinir_komsulari": []
+    },
+    "USK014_179": {
+      "topluluk": "muhtedi",
+      "kisi": "Mehmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK017_21": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. Şaban",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Ahmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Hasan Halîfe",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK017_735": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud b. Tanrıvermiş",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK017_736": {
+      "topluluk": "muhtedi",
+      "kisi": "Hasnâ Hatun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK026_394": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. İsa",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Fatıma Hâtun",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hacı Süleyman",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Zâhide Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_494": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Halil",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK026_629": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Halid b. Yakub",
+      "neden": "baglam:yahudi",
+      "sinir_komsulari": []
+    },
+    "USK026_706": {
+      "topluluk": "muslim",
+      "kisi": "İlyas b. Hasan",
+      "neden": "isim_listesi:İlyas",
+      "sinir_komsulari": [
+        {
+          "isim": "Hacı Ahmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Köse Şeyh",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Şaban",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_805": {
+      "topluluk": "muslim",
+      "kisi": "Sinan Halife b. Mahmud",
+      "neden": "isim_listesi:Sinan",
+      "sinir_komsulari": [
+        {
+          "isim": "Boğdan",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK026_890": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa Çelebi b. Abdi",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK051_217": {
+      "topluluk": "belirsiz",
+      "kisi": "Haydar b. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_267": {
+      "topluluk": "muslim",
+      "kisi": "Şerbetçi İbrahim b. Abdi",
+      "neden": "isim_listesi:İbrahim",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Behrâm",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_286": {
+      "topluluk": "belirsiz",
+      "kisi": "Ümmî bt. Evranos",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_287": {
+      "topluluk": "muslim",
+      "kisi": "Kara Ali b. Yakub",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK051_351": {
+      "topluluk": "belirsiz",
+      "kisi": "Şâhnisâ bt. Halil",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_373": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Hüseyin",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK051_378": {
+      "topluluk": "belirsiz",
+      "kisi": "Yakub b. Yiğid",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hamza",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_424": {
+      "topluluk": "muhtedi",
+      "kisi": "İlyas b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Emrullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_438": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Hacı",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK051_469": {
+      "topluluk": "belirsiz",
+      "kisi": "Sadeddin b. İsâ",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_498": {
+      "topluluk": "muhtedi",
+      "kisi": "Hüseyin b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_533": {
+      "topluluk": "muslim",
+      "kisi": "Osman b. Ali",
+      "neden": "isim_listesi:Osman",
+      "sinir_komsulari": []
+    },
+    "USK051_550": {
+      "topluluk": "muhtedi",
+      "kisi": "Servinaz Hâtun b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_591": {
+      "topluluk": "muslim",
+      "kisi": "Süleyman b. Abdi",
+      "neden": "isim_listesi:Süleyman",
+      "sinir_komsulari": []
+    },
+    "USK051_618": {
+      "topluluk": "muslim",
+      "kisi": "Fatma bt. Hacı",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": []
+    },
+    "USK051_624": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Hamza",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Murad",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_628": {
+      "topluluk": "belirsiz",
+      "kisi": "Derviş b. Demir",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_629": {
+      "topluluk": "muhtedi",
+      "kisi": "Yasemin bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Aşçı Hamza",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_647": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin b. Ahmed",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": [
+        {
+          "isim": "Hasan",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_660": {
+      "topluluk": "muslim",
+      "kisi": "Fatma Hâtun bt. Mustafa",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": []
+    },
+    "USK051_672": {
+      "topluluk": "belirsiz",
+      "kisi": "Mihri bt. İbrahim",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Süleyman",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_676": {
+      "topluluk": "muhtedi",
+      "kisi": "Mahmud b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Emin",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_684": {
+      "topluluk": "muslim",
+      "kisi": "Nasûh Halife b. Hamza",
+      "neden": "isim_listesi:Nasûh",
+      "sinir_komsulari": [
+        {
+          "isim": "Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_686": {
+      "topluluk": "muslim",
+      "kisi": "Emine bt. Veli",
+      "neden": "isim_listesi:Emine",
+      "sinir_komsulari": [
+        {
+          "isim": "Saraylı Hâtun",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Abdüllatîf",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Şâhhubân Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_691": {
+      "topluluk": "muslim",
+      "kisi": "Seyyid Hasan b. Ali",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": [
+        {
+          "isim": "Ahmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mahmud’a",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_698": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Hasan",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Emirza",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hasan Halîfe",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Hızır",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_716": {
+      "topluluk": "muslim",
+      "kisi": "Nuh Bâli b. Ali",
+      "neden": "isim_listesi:Bâli",
+      "sinir_komsulari": []
+    },
+    "USK051_717": {
+      "topluluk": "belirsiz",
+      "kisi": "Belkıs bt. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_719": {
+      "topluluk": "muhtedi",
+      "kisi": "Gülbahar bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_720": {
+      "topluluk": "muhtedi",
+      "kisi": "Gülbahar bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_748": {
+      "topluluk": "belirsiz",
+      "kisi": "Evhad b. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_25": {
+      "topluluk": "muhtedi",
+      "kisi": "Lâleruh bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_34": {
+      "topluluk": "belirsiz",
+      "kisi": "Sefer Reis b. Kemal",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_68": {
+      "topluluk": "belirsiz",
+      "kisi": "Fâtıma bt. Şaban",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Mirza",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_92": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. Mahmud",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Muharrem",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Murad",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Kerim Halîfe",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_97": {
+      "topluluk": "belirsiz",
+      "kisi": "Fâtıma bt. Kasım",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Ayşe Hâtun",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Receb",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_185": {
+      "topluluk": "belirsiz",
+      "kisi": "Ümmî bt. Kasım",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Aynî Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_259": {
+      "topluluk": "muhtedi",
+      "kisi": "Ölen Behrâm b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Nasûh Dede",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_261": {
+      "topluluk": "muslim",
+      "kisi": "Hacı Ahi b. Eymir",
+      "neden": "isim_listesi:Hacı",
+      "sinir_komsulari": [
+        {
+          "isim": "Musa",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_263": {
+      "topluluk": "muhtedi",
+      "kisi": "Hurşud bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Güherşâh",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Kâmile Usta",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Ahmed Subaşı",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_296": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Çelebi b. Hüseyin",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK056_310": {
+      "topluluk": "muslim",
+      "kisi": "Hızır b. Ahmed",
+      "neden": "isim_listesi:Hızır",
+      "sinir_komsulari": []
+    },
+    "USK056_313": {
+      "topluluk": "muhtedi",
+      "kisi": "Hasan b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_318": {
+      "topluluk": "muhtedi",
+      "kisi": "Hemsâye bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_326": {
+      "topluluk": "belirsiz",
+      "kisi": "Haydar b. Karlı",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_347": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa Nebi b. Sofu",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK056_351": {
+      "topluluk": "belirsiz",
+      "kisi": "Fâtıma bt. Derviş",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_352": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_354": {
+      "topluluk": "belirsiz",
+      "kisi": "Sefer Reis b. Kemal",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_359": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Mehmed Çelebi",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_384": {
+      "topluluk": "belirsiz",
+      "kisi": "Sefer Reis b. Kemal",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "İbrahim",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Sefer Reis",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_385": {
+      "topluluk": "muslim",
+      "kisi": "İbrahim Dede b. Mustafa",
+      "neden": "isim_listesi:İbrahim",
+      "sinir_komsulari": []
+    },
+    "USK056_392": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Şeyh Mehmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_420": {
+      "topluluk": "muhtedi",
+      "kisi": "Mihribân bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_427": {
+      "topluluk": "muslim",
+      "kisi": "İsmail b. Abdülmennan",
+      "neden": "isim_listesi:İsmail",
+      "sinir_komsulari": []
+    },
+    "USK056_464": {
+      "topluluk": "muslim",
+      "kisi": "Eskici Hasan b. Mehmed",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": [
+        {
+          "isim": "Fâtıma",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_470": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_473": {
+      "topluluk": "belirsiz",
+      "kisi": "Fâtıma bt. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_46": {
+      "topluluk": "belirsiz",
+      "kisi": "Derviş b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Kerime Hâtun",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_50": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. Abdülvehhâb",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK084_100": {
+      "topluluk": "belirsiz",
+      "kisi": "Pîrî Bey b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_119": {
+      "topluluk": "muhtedi",
+      "kisi": "Mehmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_146": {
+      "topluluk": "belirsiz",
+      "kisi": "Sefer Bey b. Ahmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_148": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe Hâtun bt. Yusuf",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": []
+    },
+    "USK084_155": {
+      "topluluk": "muhtedi",
+      "kisi": "Nezir b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_165": {
+      "topluluk": "muhtedi",
+      "kisi": "Hüseyin b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Bâli",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_184": {
+      "topluluk": "muslim",
+      "kisi": "İsmail Bey b. Abdülmennân",
+      "neden": "isim_listesi:İsmail",
+      "sinir_komsulari": []
+    },
+    "USK084_217": {
+      "topluluk": "belirsiz",
+      "kisi": "Receb b. Durmuş",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_284": {
+      "topluluk": "muslim",
+      "kisi": "Fatma Hâtun bt. İskender",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": [
+        {
+          "isim": "Memi",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Fâtıma",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_305": {
+      "topluluk": "belirsiz",
+      "kisi": "Bilâl Halîfe b. Pîr",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_343": {
+      "topluluk": "belirsiz",
+      "kisi": "Nazlı bt. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Eğeci",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_373": {
+      "topluluk": "belirsiz",
+      "kisi": "Sâime bt. Hamza",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_383": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_396": {
+      "topluluk": "belirsiz",
+      "kisi": "Müstecâb b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_423": {
+      "topluluk": "belirsiz",
+      "kisi": "Şahhuban bt. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_428": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. İbrahim",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_447": {
+      "topluluk": "muslim",
+      "kisi": "Hümâ Hâtun bt. Yahşi",
+      "neden": "isim_listesi:Hümâ",
+      "sinir_komsulari": []
+    },
+    "USK084_451": {
+      "topluluk": "belirsiz",
+      "kisi": "Ümmügülsüm bt. Hasan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_483": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Ali",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_504": {
+      "topluluk": "muslim",
+      "kisi": "Osman b. Sinan",
+      "neden": "isim_listesi:Osman",
+      "sinir_komsulari": [
+        {
+          "isim": "Divâne Mehmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Pervâne",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_508": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Ahmed",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": []
+    },
+    "USK084_515": {
+      "topluluk": "muslim",
+      "kisi": "Derviş Ali b. Ramazan",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_527": {
+      "topluluk": "muslim",
+      "kisi": "Halil b. Ferid",
+      "neden": "isim_listesi:Halil",
+      "sinir_komsulari": [
+        {
+          "isim": "Behrâm",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_586": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Süleyman",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Nalçacı Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_608": {
+      "topluluk": "muslim",
+      "kisi": "Bâli Çavuş b. Hamza",
+      "neden": "isim_listesi:Bâli",
+      "sinir_komsulari": []
+    },
+    "USK084_610": {
+      "topluluk": "muhtedi",
+      "kisi": "Fatma bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_611": {
+      "topluluk": "muslim",
+      "kisi": "Ali Beşe b. Hamza",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_615": {
+      "topluluk": "muslim",
+      "kisi": "Ali Halîfe b. Mahmud",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": [
+        {
+          "isim": "Yusuf",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_618": {
+      "topluluk": "muhtedi",
+      "kisi": "Cemile bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Arpacı Hüseyin",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Osman Ağa",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Hamza Usta",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_627": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Sefer",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": []
+    },
+    "USK084_652": {
+      "topluluk": "belirsiz",
+      "kisi": "Pervâne Ağa b. Abdülmennân",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_665": {
+      "topluluk": "muslim",
+      "kisi": "Râbia bt. Hâce",
+      "neden": "isim_listesi:Râbia",
+      "sinir_komsulari": []
+    },
+    "USK084_744": {
+      "topluluk": "muslim",
+      "kisi": "Osman b. Sinan",
+      "neden": "isim_listesi:Osman",
+      "sinir_komsulari": [
+        {
+          "isim": "Dîvâne Mehmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Pervâne Hoca",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_745": {
+      "topluluk": "muslim",
+      "kisi": "Ali Çelebi b. Mehmed",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_774": {
+      "topluluk": "muslim",
+      "kisi": "Halil Efendi b. Ömer",
+      "neden": "isim_listesi:Halil",
+      "sinir_komsulari": [
+        {
+          "isim": "Sarı Mustafa",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_793": {
+      "topluluk": "muslim",
+      "kisi": "Hasan b. Veliyyüddin",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": []
+    },
+    "USK084_844": {
+      "topluluk": "muslim",
+      "kisi": "Murad b. Nefes",
+      "neden": "isim_listesi:Murad",
+      "sinir_komsulari": [
+        {
+          "isim": "Ayşe Hâtun",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_860": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Musa",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Ahmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_862": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Sinan",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": [
+        {
+          "isim": "Satıcının",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_866": {
+      "topluluk": "belirsiz",
+      "kisi": "Veli b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_897": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Hızır",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_899": {
+      "topluluk": "muhtedi",
+      "kisi": "Server Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_900": {
+      "topluluk": "muhtedi",
+      "kisi": "Hümâ Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_939": {
+      "topluluk": "muhtedi",
+      "kisi": "Hasnâ bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_948": {
+      "topluluk": "belirsiz",
+      "kisi": "Derviş b. Mustafa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_1070": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. İskender",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK084_1115": {
+      "topluluk": "muhtedi",
+      "kisi": "Behrâm Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_1126": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Çelebi b. Hamza",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_1135": {
+      "topluluk": "muslim",
+      "kisi": "Osman Ağa b. Abdülmüsteân",
+      "neden": "isim_listesi:Osman",
+      "sinir_komsulari": []
+    },
+    "USK084_1140": {
+      "topluluk": "muhtedi",
+      "kisi": "Hızır b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_1166": {
+      "topluluk": "belirsiz",
+      "kisi": "Hûri bt. Musa",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_1175": {
+      "topluluk": "muhtedi",
+      "kisi": "Kubad b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_1190": {
+      "topluluk": "muhtedi",
+      "kisi": "Şirin bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_1199": {
+      "topluluk": "muhtedi",
+      "kisi": "Hâc Murad b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_1201": {
+      "topluluk": "muhtedi",
+      "kisi": "Ahmed Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK001_405": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK001_598": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK001_664": {
+      "topluluk": "muhtedi",
+      "kisi": "Gülüstü bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK001_695": {
+      "topluluk": "muhtedi",
+      "kisi": "Yusuf b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK002_86": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. Yakub",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK005_199": {
+      "topluluk": "belirsiz",
+      "kisi": "Fatıma bt. Turmuş",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK005_300": {
+      "topluluk": "muslim",
+      "kisi": "Aşçı Halil b. Resul",
+      "neden": "isim_listesi:Halil",
+      "sinir_komsulari": []
+    },
+    "USK005_593": {
+      "topluluk": "muhtedi",
+      "kisi": "Habbâz Alagöz b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_116": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. İlyas",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK009_118": {
+      "topluluk": "muhtedi",
+      "kisi": "Ayas b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_122": {
+      "topluluk": "muhtedi",
+      "kisi": "Hacı b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_129": {
+      "topluluk": "belirsiz",
+      "kisi": "Behlül b. Süleyman",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK009_140": {
+      "topluluk": "muslim",
+      "kisi": "Yaycı Hamza b. Mustafa",
+      "neden": "isim_listesi:Hamza",
+      "sinir_komsulari": []
+    },
+    "USK009_204": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Karaca",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK009_631": {
+      "topluluk": "belirsiz",
+      "kisi": "Behlül b. Süleyman",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK009_633": {
+      "topluluk": "belirsiz",
+      "kisi": "Memi b. Şaban",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_664": {
+      "topluluk": "muhtedi",
+      "kisi": "Yusuf b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_516": {
+      "topluluk": "belirsiz",
+      "kisi": "Nebi Halife b. Hasan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Alagöz",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_596": {
+      "topluluk": "muslim",
+      "kisi": "Yusuf b. Burak",
+      "neden": "isim_listesi:Yusuf",
+      "sinir_komsulari": []
+    },
+    "USK084_386": {
+      "topluluk": "muslim",
+      "kisi": "Hamza b. Mustafa",
+      "neden": "isim_listesi:Hamza",
+      "sinir_komsulari": []
+    },
+    "USK084_1063": {
+      "topluluk": "muslim",
+      "kisi": "Sinan Bey b. Abdülmennân",
+      "neden": "isim_listesi:Sinan",
+      "sinir_komsulari": []
+    },
+    "USK051_104": {
+      "topluluk": "belirsiz",
+      "kisi": "Mirza b. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_934": {
+      "topluluk": "muslim",
+      "kisi": "Hasan Reis b. Seyyid",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": []
+    },
+    "USK002_14": {
+      "topluluk": "belirsiz",
+      "kisi": "İmam Musa b. İbrahim",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hoşkadem",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Abdi",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK002_24": {
+      "topluluk": "belirsiz",
+      "kisi": "İvaz b. İlyas",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK002_682": {
+      "topluluk": "muslim",
+      "kisi": "Ramazan b. İskender",
+      "neden": "isim_listesi:Ramazan",
+      "sinir_komsulari": []
+    },
+    "USK005_24": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Yorgi b. Cemelado",
+      "neden": "isim_listesi:Yorgi",
+      "sinir_komsulari": []
+    },
+    "USK026_48": {
+      "topluluk": "muhtedi",
+      "kisi": "Alagöz Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "İlyas",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK026_81": {
+      "topluluk": "belirsiz",
+      "kisi": "Fahrünnisa bt. Ayas",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Himmet Bey",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Debbağ Mustafa",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Ayas",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_116": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Kara",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Yahşi",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hamza",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK026_170": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin b. Ali",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK026_200": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin b. Hasan",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": [
+        {
+          "isim": "Mehmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK026_426": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Hasan",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK026_645": {
+      "topluluk": "muhtedi",
+      "kisi": "Hesna bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "İskender",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "İbrahim",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Arab Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_742": {
+      "topluluk": "muslim",
+      "kisi": "İbrahim b. Veli",
+      "neden": "isim_listesi:İbrahim",
+      "sinir_komsulari": [
+        {
+          "isim": "İskender Bey",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "İzzet Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_876": {
+      "topluluk": "muhtedi",
+      "kisi": "Mihri Hatun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Kurt Hâtun",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Nalband Ali",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Ahmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_296": {
+      "topluluk": "muhtedi",
+      "kisi": "Abdi b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_558": {
+      "topluluk": "muslim",
+      "kisi": "Süleyman b. Mahmud",
+      "neden": "isim_listesi:Süleyman",
+      "sinir_komsulari": []
+    },
+    "USK056_44": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Ahmed",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": []
+    },
+    "USK056_98": {
+      "topluluk": "belirsiz",
+      "kisi": "Şehsuvar b. Seydî",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Şehsuvar",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_118": {
+      "topluluk": "muslim",
+      "kisi": "Hümâ bt. Kasım",
+      "neden": "isim_listesi:Hümâ",
+      "sinir_komsulari": [
+        {
+          "isim": "Ferruh",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hamza",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Ayşe",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Yasemin",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_181": {
+      "topluluk": "muhtedi",
+      "kisi": "Ferruh b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_186": {
+      "topluluk": "muhtedi",
+      "kisi": "Mehmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_12": {
+      "topluluk": "muslim",
+      "kisi": "Kasım b. Hasan",
+      "neden": "isim_listesi:Kasım",
+      "sinir_komsulari": [
+        {
+          "isim": "Bozacı Yusuf",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_43": {
+      "topluluk": "muhtedi",
+      "kisi": "Kadem bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Ali Bey",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_308": {
+      "topluluk": "muhtedi",
+      "kisi": "Hümâ bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Turâbî Hoca",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Hamza Bey",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_407": {
+      "topluluk": "muslim",
+      "kisi": "Hasan b. Mehmed",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": []
+    },
+    "USK084_408": {
+      "topluluk": "muslim",
+      "kisi": "Abdi b. Mehmed",
+      "neden": "isim_listesi:Abdi",
+      "sinir_komsulari": []
+    },
+    "USK084_502": {
+      "topluluk": "belirsiz",
+      "kisi": "Hâc İsa b. Veli",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_609": {
+      "topluluk": "muslim",
+      "kisi": "Râbia bt. Ali",
+      "neden": "isim_listesi:Râbia",
+      "sinir_komsulari": [
+        {
+          "isim": "Murad Halîfe",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Hüseyin",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK002_576": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK005_68": {
+      "topluluk": "muhtedi",
+      "kisi": "Ferahnaz bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_714": {
+      "topluluk": "muhtedi",
+      "kisi": "Karaca b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_374": {
+      "topluluk": "muhtedi",
+      "kisi": "Ayşe bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_872": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. Süleyman",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK001_211": {
+      "topluluk": "muslim",
+      "kisi": "Demirci Ali b. Hamza",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK001_639": {
+      "topluluk": "muhtedi",
+      "kisi": "Bakkal Yusuf b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK001_723": {
+      "topluluk": "belirsiz",
+      "kisi": "Seferşah b. Süleyman",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK002_54": {
+      "topluluk": "muhtedi",
+      "kisi": "Hüseyin b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK002_512": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud b. Acem",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK002_577": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Yani b. Çengel",
+      "neden": "isim_listesi:Yani",
+      "sinir_komsulari": []
+    },
+    "USK002_628": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Andros b. Yorgi",
+      "neden": "baba_listesi:Yorgi",
+      "sinir_komsulari": []
+    },
+    "USK002_704": {
+      "topluluk": "muhtedi",
+      "kisi": "Yusuf b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK002_792": {
+      "topluluk": "belirsiz",
+      "kisi": "Timurhan b. İsmail",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK005_671": {
+      "topluluk": "muhtedi",
+      "kisi": "Atmaca b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_212": {
+      "topluluk": "muhtedi",
+      "kisi": "Saraç Murad b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK009_213": {
+      "topluluk": "muhtedi",
+      "kisi": "Saraç Murad b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Çepni",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK009_409": {
+      "topluluk": "belirsiz",
+      "kisi": "Karaca b. Sarıca",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK009_854": {
+      "topluluk": "muhtedi",
+      "kisi": "Ayas b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK017_224": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Marya bt. Andon",
+      "neden": "baba_listesi:Andon",
+      "sinir_komsulari": []
+    },
+    "USK017_361": {
+      "topluluk": "belirsiz",
+      "kisi": "Hüdâverdi b. Ahmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK017_607": {
+      "topluluk": "muhtedi",
+      "kisi": "Mehmed Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK017_610": {
+      "topluluk": "muslim",
+      "kisi": "Şeyh Mehmed b. Nefs",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK017_611": {
+      "topluluk": "muslim",
+      "kisi": "Ekmekçi Ali b. Ahmed",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK017_746": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Ispanakçı Mihal b. Nikola",
+      "neden": "isim_listesi:Mihal",
+      "sinir_komsulari": []
+    },
+    "USK026_192": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. Koca",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK026_393": {
+      "topluluk": "muhtedi",
+      "kisi": "Keyvan b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "İskender",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Mahmud",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Tabak",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK026_403": {
+      "topluluk": "belirsiz",
+      "kisi": "Hanife bt. Hasan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_610": {
+      "topluluk": "muhtedi",
+      "kisi": "Hamza b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK026_616": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin Çelebi b. Hamza",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK026_619": {
+      "topluluk": "belirsiz",
+      "kisi": "Zahide bt. Mahmud",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_676": {
+      "topluluk": "muhtedi",
+      "kisi": "Mihri bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK026_695": {
+      "topluluk": "belirsiz",
+      "kisi": "Sedef bt. Odel",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_59": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa Çelebi b. Seydî",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK051_120": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed b. Mustafa",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK051_189": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Ağa b. Abdülhay",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Çırakçıoğlu",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Nuh Reis",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK051_211": {
+      "topluluk": "belirsiz",
+      "kisi": "İkrâm bt. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK051_406": {
+      "topluluk": "muhtedi",
+      "kisi": "Kamer Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": [
+        {
+          "isim": "Mahmud Bey’e",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK051_494": {
+      "topluluk": "muslim",
+      "kisi": "Sultan bt. Hüseyin",
+      "neden": "isim_listesi:Sultan",
+      "sinir_komsulari": []
+    },
+    "USK051_563": {
+      "topluluk": "muhtedi",
+      "kisi": "Ali Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_601": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud Çelebi b. Bahşî",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK051_679": {
+      "topluluk": "belirsiz",
+      "kisi": "Aynî bt. Yusuf",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Reis",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK056_125": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud Bey b. İshak",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK056_126": {
+      "topluluk": "muslim",
+      "kisi": "Râbia bt. Hüseyin",
+      "neden": "isim_listesi:Râbia",
+      "sinir_komsulari": []
+    },
+    "USK056_134": {
+      "topluluk": "muslim",
+      "kisi": "Râbia bt. Hüseyin",
+      "neden": "isim_listesi:Râbia",
+      "sinir_komsulari": []
+    },
+    "USK056_135": {
+      "topluluk": "muslim",
+      "kisi": "Râbia bt. Hüseyin",
+      "neden": "isim_listesi:Râbia",
+      "sinir_komsulari": []
+    },
+    "USK056_273": {
+      "topluluk": "belirsiz",
+      "kisi": "Muharrem b. Budak",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_274": {
+      "topluluk": "muhtedi",
+      "kisi": "Mihribân bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_294": {
+      "topluluk": "belirsiz",
+      "kisi": "Sakine bt. Kasım",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK056_295": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud b. İdris",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": []
+    },
+    "USK056_415": {
+      "topluluk": "muslim",
+      "kisi": "Hümâ bt. Benlihan",
+      "neden": "isim_listesi:Hümâ",
+      "sinir_komsulari": [
+        {
+          "isim": "Kirişci Mehmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Şaban",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Eskici Hasan",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_457": {
+      "topluluk": "muslim",
+      "kisi": "Kasım b. Bayramlı",
+      "neden": "isim_listesi:Kasım",
+      "sinir_komsulari": []
+    },
+    "USK056_460": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Şehsuvar",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Hümâ",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Hasan",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK056_466": {
+      "topluluk": "belirsiz",
+      "kisi": "Anuş bt. Evren",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_4": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed Çelebi b. Şucâ",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_38": {
+      "topluluk": "muhtedi",
+      "kisi": "Yahya Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_57": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa Çavuş b. Ali",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": [
+        {
+          "isim": "Ahmed",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Yaya Hüsam",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_92": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed Çelebi b. Seyyid",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK084_98": {
+      "topluluk": "muslim",
+      "kisi": "Yusuf Çelebi b. Nuh",
+      "neden": "isim_listesi:Yusuf",
+      "sinir_komsulari": []
+    },
+    "USK084_104": {
+      "topluluk": "muhtedi",
+      "kisi": "Terzibaşı Hüseyin b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_141": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. Ahmed",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_147": {
+      "topluluk": "muhtedi",
+      "kisi": "Attâr Hüsrev b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_225": {
+      "topluluk": "muslim",
+      "kisi": "Süleyman b. Hayran",
+      "neden": "isim_listesi:Süleyman",
+      "sinir_komsulari": []
+    },
+    "USK084_272": {
+      "topluluk": "muslim",
+      "kisi": "Ramazan b. Ali",
+      "neden": "isim_listesi:Ramazan",
+      "sinir_komsulari": []
+    },
+    "USK084_314": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Habîb",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_316": {
+      "topluluk": "belirsiz",
+      "kisi": "Fâtıma bt. Münşi",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_325": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_356": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin b. Mehmed",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK084_376": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed Çelebi b. Hızır",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK084_435": {
+      "topluluk": "muhtedi",
+      "kisi": "Şaban Hâtun bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_442": {
+      "topluluk": "muslim",
+      "kisi": "Süleyman b. Memi",
+      "neden": "isim_listesi:Süleyman",
+      "sinir_komsulari": []
+    },
+    "USK084_449": {
+      "topluluk": "muhtedi",
+      "kisi": "Ölen Mesih b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_462": {
+      "topluluk": "muslim",
+      "kisi": "Hacı Hüseyin b. Abdurrahim",
+      "neden": "isim_listesi:Hacı",
+      "sinir_komsulari": [
+        {
+          "isim": "Ayas",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Ali Bey",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Şems Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_479": {
+      "topluluk": "muslim",
+      "kisi": "Kasab Süleyman b. Kemal",
+      "neden": "isim_listesi:Süleyman",
+      "sinir_komsulari": []
+    },
+    "USK084_543": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. Hamza",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK084_548": {
+      "topluluk": "belirsiz",
+      "kisi": "Yahya b. Hasan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_559": {
+      "topluluk": "muslim",
+      "kisi": "Ayşe bt. Eymirşah",
+      "neden": "isim_listesi:Ayşe",
+      "sinir_komsulari": []
+    },
+    "USK084_575": {
+      "topluluk": "muhtedi",
+      "kisi": "Hasan b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_659": {
+      "topluluk": "muslim",
+      "kisi": "İbrahim Çelebi b. Sinan",
+      "neden": "isim_listesi:İbrahim",
+      "sinir_komsulari": []
+    },
+    "USK084_673": {
+      "topluluk": "belirsiz",
+      "kisi": "Fazlı Çelebi b. Ahmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_684": {
+      "topluluk": "muslim",
+      "kisi": "Ramazan b. Nasûh",
+      "neden": "isim_listesi:Ramazan",
+      "sinir_komsulari": []
+    },
+    "USK084_695": {
+      "topluluk": "belirsiz",
+      "kisi": "Rukiye bt. Memi",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_729": {
+      "topluluk": "belirsiz",
+      "kisi": "Kadri b. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_768": {
+      "topluluk": "muslim",
+      "kisi": "Davud b. Hüseyin",
+      "neden": "isim_listesi:Davud",
+      "sinir_komsulari": []
+    },
+    "USK084_775": {
+      "topluluk": "muhtedi",
+      "kisi": "Cemile bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_776": {
+      "topluluk": "muhtedi",
+      "kisi": "Cemile bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_803": {
+      "topluluk": "muslim",
+      "kisi": "Ahmed Çelebi b. Budak",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK084_818": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Burhan",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_846": {
+      "topluluk": "muslim",
+      "kisi": "Kirişçi Mehmed b. Ömer",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": [
+        {
+          "isim": "Abdullah",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_1083": {
+      "topluluk": "muslim",
+      "kisi": "Hâc Hüseyin b. Abdurrahim",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK084_1137": {
+      "topluluk": "muslim",
+      "kisi": "Mahmud Çelebi b. Mustafa",
+      "neden": "isim_listesi:Mahmud",
+      "sinir_komsulari": [
+        {
+          "isim": "Mehmed Bey",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Aşçı Davud",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK084_1189": {
+      "topluluk": "belirsiz",
+      "kisi": "Yeniçeri Durak b. Mehmed",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Celil",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Tavâşî Mehmed",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK001_140": {
+      "topluluk": "muslim",
+      "kisi": "Hızır b. Kameri",
+      "neden": "isim_listesi:Hızır",
+      "sinir_komsulari": [
+        {
+          "isim": "Varilya",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK002_2": {
+      "topluluk": "belirsiz",
+      "kisi": "Ulukadın bt. Hüseyin",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK002_13": {
+      "topluluk": "belirsiz",
+      "kisi": "Musa b. İbrahim",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK002_613": {
+      "topluluk": "muslim",
+      "kisi": "Halil b. Ali",
+      "neden": "isim_listesi:Halil",
+      "sinir_komsulari": []
+    },
+    "USK002_813": {
+      "topluluk": "muslim",
+      "kisi": "Hacı Mihteran b. Dündar",
+      "neden": "isim_listesi:Hacı",
+      "sinir_komsulari": []
+    },
+    "USK002_815": {
+      "topluluk": "belirsiz",
+      "kisi": "Zeynel b. Ali",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK005_253": {
+      "topluluk": "belirsiz",
+      "kisi": "Sâre bt. Mehmedî",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK009_397": {
+      "topluluk": "muslim",
+      "kisi": "Hasan b. İğneci",
+      "neden": "isim_listesi:Hasan",
+      "sinir_komsulari": []
+    },
+    "USK014_370": {
+      "topluluk": "muslim",
+      "kisi": "Fatma bt. Yusuf",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": [
+        {
+          "isim": "Sıddık",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Halil",
+          "topluluk": "muslim"
+        }
+      ]
+    },
+    "USK017_599": {
+      "topluluk": "muhtedi",
+      "kisi": "Mehmed b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK017_775": {
+      "topluluk": "belirsiz",
+      "kisi": "Aslıhan b. Ali",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_252": {
+      "topluluk": "belirsiz",
+      "kisi": "Şahhuban bt. Çalapverdi",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_289": {
+      "topluluk": "belirsiz",
+      "kisi": "Bahadır b. Hüseyin",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK026_705": {
+      "topluluk": "muslim",
+      "kisi": "Ali b. Hızır",
+      "neden": "isim_listesi:Ali",
+      "sinir_komsulari": []
+    },
+    "USK051_63": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa b. Hüseyin",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK051_213": {
+      "topluluk": "muslim",
+      "kisi": "Hüseyin b. Ali",
+      "neden": "isim_listesi:Hüseyin",
+      "sinir_komsulari": []
+    },
+    "USK051_433": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Turhan",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK051_576": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK051_577": {
+      "topluluk": "muslim",
+      "kisi": "Yusuf b. Hacı",
+      "neden": "isim_listesi:Yusuf",
+      "sinir_komsulari": []
+    },
+    "USK051_622": {
+      "topluluk": "muslim",
+      "kisi": "Fatma bt. Mehmed",
+      "neden": "isim_listesi:Fatma",
+      "sinir_komsulari": []
+    },
+    "USK056_11": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Muharrem b. Şadi",
+      "neden": "baglam:zimmi",
+      "sinir_komsulari": [
+        {
+          "isim": "Hüseyin",
+          "topluluk": "gayrimuslim"
+        }
+      ]
+    },
+    "USK056_117": {
+      "topluluk": "muhtedi",
+      "kisi": "Pervâne b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK056_222": {
+      "topluluk": "muslim",
+      "kisi": "Hâc Ahmed b. Ali",
+      "neden": "isim_listesi:Ahmed",
+      "sinir_komsulari": []
+    },
+    "USK056_312": {
+      "topluluk": "belirsiz",
+      "kisi": "Veli b. Nebi",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_72": {
+      "topluluk": "muslim",
+      "kisi": "Hâc İsmail b. Mehmed",
+      "neden": "isim_listesi:İsmail",
+      "sinir_komsulari": []
+    },
+    "USK084_80": {
+      "topluluk": "belirsiz",
+      "kisi": "Tenzile Hâtun bt. Hızır",
+      "neden": "liste_disinda",
+      "sinir_komsulari": [
+        {
+          "isim": "Hüseyin",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Kamer Hâtun",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_126": {
+      "topluluk": "belirsiz",
+      "kisi": "Kamile Hâtun bt. Ramazan",
+      "neden": "liste_disinda",
+      "sinir_komsulari": []
+    },
+    "USK084_186": {
+      "topluluk": "muhtedi",
+      "kisi": "Aynî bt. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_484": {
+      "topluluk": "muslim",
+      "kisi": "Emine Hâtun bt. Ahmed",
+      "neden": "isim_listesi:Emine",
+      "sinir_komsulari": [
+        {
+          "isim": "Zâhide Hâtun",
+          "topluluk": "belirsiz"
+        },
+        {
+          "isim": "Emine",
+          "topluluk": "muslim"
+        },
+        {
+          "isim": "Fâtıma",
+          "topluluk": "belirsiz"
+        }
+      ]
+    },
+    "USK084_635": {
+      "topluluk": "muslim",
+      "kisi": "Mehmed b. Hasan",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_663": {
+      "topluluk": "muhtedi",
+      "kisi": "Mustafa Bey b. Abdullah",
+      "neden": "baba:Abdullah",
+      "sinir_komsulari": []
+    },
+    "USK084_800": {
+      "topluluk": "muslim",
+      "kisi": "Seyyid Mehmed b. Seyyid",
+      "neden": "isim_listesi:Mehmed",
+      "sinir_komsulari": []
+    },
+    "USK084_814": {
+      "topluluk": "muslim",
+      "kisi": "Mustafa Bey b. Ahmed",
+      "neden": "isim_listesi:Mustafa",
+      "sinir_komsulari": []
+    },
+    "USK084_1035": {
+      "topluluk": "gayrimuslim",
+      "kisi": "Ezmerağda bt. Yani",
+      "neden": "baba_listesi:Yani",
+      "sinir_komsulari": []
+    }
+  },
+  "mekansal_olcu": {
+    "gayrimuslim_en_yakin5_oran": 0.06,
+    "genel_gayrimuslim_oran": 0.036232,
+    "en_yakin_k": 5
+  }
+}

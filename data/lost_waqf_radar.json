@@ -1,0 +1,71 @@
+[
+  {
+    "name": "Geredeli Mescidi",
+    "status": "Ayakta (Sabit Çapa)",
+    "mahalle": "Gerede Mahallesi",
+    "mention_count": 2,
+    "sample_docs": [
+      "USK026_328",
+      "USK009_714"
+    ],
+    "estimated_lat": 41.0243333,
+    "estimated_lon": 29.0146167,
+    "elevation_m": 11.53,
+    "search_radius_m": 29.0,
+    "anchor_id": "ANCHOR_GEREDE"
+  },
+  {
+    "name": "Eski Hamam",
+    "status": "Kayıp / Değişmiş Vakıf Adayı",
+    "mahalle": "Nefs-i Üsküdar",
+    "mention_count": 2,
+    "sample_docs": [
+      "USK051_560",
+      "USK009_397"
+    ],
+    "estimated_lat": 41.024714,
+    "estimated_lon": 29.015578,
+    "elevation_m": 8.7,
+    "search_radius_m": 29.0
+  },
+  {
+    "name": "Gülfem Hâtun Câmii",
+    "status": "Ayakta (Sabit Çapa)",
+    "mahalle": "Nefs-i Üsküdar",
+    "mention_count": 1,
+    "sample_docs": [
+      "USK026_613"
+    ],
+    "estimated_lat": 41.0236549,
+    "estimated_lon": 29.0151339,
+    "elevation_m": 12.61,
+    "search_radius_m": 33.5,
+    "anchor_id": "ANCHOR_GULFEM"
+  },
+  {
+    "name": "Ahmed Çelebi Mescidi",
+    "status": "Ayakta",
+    "mahalle": "Ahmed Çelebi Mahallesi",
+    "mention_count": 1,
+    "sample_docs": [
+      "USK084_541"
+    ],
+    "estimated_lat": 41.021724,
+    "estimated_lon": 29.01349,
+    "elevation_m": 42.69,
+    "search_radius_m": 33.5
+  },
+  {
+    "name": "Vâlide Sultan Hamam",
+    "status": "Ayakta",
+    "mahalle": "Atik Valide / Ma‘mûre Mahallesi",
+    "mention_count": 1,
+    "sample_docs": [
+      "USK084_98"
+    ],
+    "estimated_lat": 41.018891,
+    "estimated_lon": 29.023886,
+    "elevation_m": 51.51,
+    "search_radius_m": 33.5
+  }
+]

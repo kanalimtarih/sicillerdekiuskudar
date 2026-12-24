@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Üsküdar 1550 — 3D Kent Rekonstrüksiyonu, Uydu Haritası & 16. Yüzyıl Veri Platformu</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #0b0e12;
+      --surface: #121720;
+      --card: rgba(16, 21, 29, 0.94);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f2ee;
+      --muted: #9aa5b5;
+      --accent: #d9822b;
+      --accent-soft: rgba(217, 130, 43, 0.18);
+      --green: #10b981;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* TOP HEADER */
+    .navbar {
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: #0f141c;
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand > div { min-width: 0; overflow: hidden; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex-shrink: 0; }
+    .brand h1 { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    #ayarlarDugmesi {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.14s;
+    }
+    #ayarlarDugmesi:hover { background: rgba(255,255,255,0.14); }
+    .mode-tabs { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .mode-tab {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: normal;
+      text-align: left;
+      width: 100%;
+      min-height: 36px;
+    }
+    .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .mode-tab.active { background: var(--accent); color: #0b0e12; font-weight: 700; }
+    .nav-stats { display: flex; gap: 6px; align-items: center; }
+    .chip {
+      font-size: 10.5px;
+      font-family: ui-monospace, monospace;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .chip.gold { background: var(--accent-soft); border-color: rgba(245,158,11,0.4); color: #fbbf24; }
+
+    /* AYARLAR PANELİ */
+    #ayarlarPaneli {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 600;
+      width: min(360px, calc(100% - 24px));
+      max-height: calc(100% - 24px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+    }
+    #ayarlarPaneli[hidden] { display: none !important; }
+    #ayarlarPaneli .ay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #ayarlarPaneli .ay-head strong { font-size: 13.5px; font-weight: 700; }
+    #ayarlarKapat {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #ayarlarKapat:hover { background: rgba(255,255,255,0.14); }
+    #ayarlarPaneli .ay-bolum {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    #ayarlarPaneli .ay-baslik {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    #ayarlarPaneli[data-mod="tour"] .ay-serbest,
+    #ayarlarPaneli[data-mod="curtain"] .ay-serbest,
+    #ayarlarPaneli[data-mod="curtain"] .ay-gorunum { display: none !important; }
+    #ayarlarPaneli .ay-model:has(#modelSecimi[hidden]) { display: none; }
+    #ayarlarPaneli #gorunumModu,
+    #ayarlarPaneli #modelSecimi,
+    #ayarlarPaneli .sp-bar,
+    #ayarlarPaneli #explore-tip {
+      position: static !important;
+      inset: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      z-index: auto !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      flex-wrap: wrap !important;
+    }
+    #ayarlarPaneli .sp-bar input[type=range] { max-width: 100%; }
+    #ayarlarPaneli #explore-tip > * { min-width: 0; max-width: 100%; }
+    #ayarlarPaneli button,
+    #ayarlarPaneli select { min-height: 36px; }
+    #ayarlarPaneli .mode-tab.active { background: var(--accent); color: #0b0e12; font-weight: 700; border-color: var(--accent); }
+    #ayarlarPaneli .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    #ayarlarPaneli .mode-tab.active:hover { color: #0b0e12; background: var(--accent); }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    .btn:focus-visible,
+    .mode-tab:focus-visible,
+    #ayarlarDugmesi:focus-visible,
+    #ayarlarKapat:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      position: relative;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .stage { flex: 1; position: relative; min-width: 0; height: 100%; }
+    .view-pane { position: absolute; inset: 0; display: none; }
+    .view-pane.active { display: block; }
+
+    /* 3D HUD CONTROLS */
+    .hud-top {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-box {
+      pointer-events: auto;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      padding: 7px 10px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    #gorunumModu {
+      position: absolute; top: 66px; right: 16px; z-index: 15;
+      display: flex; flex-wrap: nowrap; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 999px;
+      background: rgba(11, 14, 18, 0.72); border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px); box-shadow: 0 5px 18px rgba(0,0,0,0.28);
+    }
+    #pane-3d:has(#tc-root.open) #gorunumModu { display: none; }
+    /* 3B model seçimi (gravür | eski): seçim sayfayı yeniden yükler */
+    #modelSecimi {
+      position: absolute; bottom: 64px; left: 16px; z-index: 15;
+      display: flex; flex-wrap: nowrap; align-items: center; gap: 4px;
+      padding: 4px 4px 4px 10px; border-radius: 999px; font-size: 11px; color: #c8d0da;
+      background: rgba(11, 14, 18, 0.72); border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px); box-shadow: 0 5px 18px rgba(0,0,0,0.28);
+    }
+    #modelSecimi[hidden], #gorunumModu [hidden] { display: none; }
+    #pane-3d:has(#tc-root.open) #modelSecimi { display: none; }
+    #modelSecimi .btn { border-radius: 999px; padding: 5px 10px; white-space: nowrap; background: transparent; border-color: transparent; color: #e8edf2; }
+    #modelSecimi .btn:hover { background: rgba(255,255,255,0.10); }
+    #modelSecimi .btn.active {
+      color: #fff4d6; background: rgba(217,130,43,0.18);
+      border-color: #f5c45e; box-shadow: inset 0 0 0 1px rgba(245,196,94,0.2);
+    }
+    #gorunumModu .btn { border-radius: 999px; padding: 5px 10px; white-space: nowrap; background: transparent; border-color: transparent; color: #e8edf2; }
+    #gorunumModu .btn:hover { background: rgba(255,255,255,0.10); }
+    #gorunumModu .btn.active {
+      color: #fff4d6; background: rgba(217,130,43,0.18);
+      border-color: #f5c45e; box-shadow: inset 0 0 0 1px rgba(245,196,94,0.2);
+    }
+    .hud-bottom {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px;
+      pointer-events: none;
+    }
+    .btn {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 7px; font-size: 11.5px; cursor: pointer; transition: 0.14s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.14); }
+    .btn.active { background: var(--accent); border-color: #f59e0b; color: #0b0e12; font-weight: 700; }
+    .legend {
+      pointer-events: auto;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); font-size: 11.5px; color: #e2e8f0;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* INSPECTOR SIDEBAR (shared by 3D & Map!) */
+    .inspector {
+      width: 360px;
+      flex-shrink: 0;
+      background: #10151e;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .inspector.hidden { display: none; }
+    .ins-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ins-tag { font-size: 10px; font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 5px; display: inline-block; margin-bottom: 5px; font-weight: 700; }
+    .tag-anchor { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.4); }
+    .tag-direct { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
+    .tag-neighbor { background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); }
+    .ins-title { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+    .conf { font-size: 11px; font-family: ui-monospace, monospace; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(52,211,153,0.35); flex-shrink: 0; }
+    .ins-body { padding: 14px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .box { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; }
+    .box span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .f-badge { font-size: 10.5px; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: #e2e8f0; }
+    .quote { font-size: 12px; line-height: 1.55; color: #e5e7eb; background: rgba(0,0,0,0.32); border-left: 3px solid var(--accent); padding: 10px; border-radius: 0 8px 8px 0; }
+    .sec { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .waqf-btn {
+      text-align: left; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 7px; color: #e2e8f0; font-size: 11.5px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .waqf-btn:hover { background: rgba(217,130,43,0.16); border-color: rgba(245,158,11,0.45); }
+
+    /* MAP VIEW */
+    #map-canvas { width: 100%; height: 100%; background: #0d1219; }
+    .map-toolbar {
+      position: absolute; top: 12px; left: 54px; z-index: 500;
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 10px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(10px);
+    }
+
+    /* ANALYTICS DASHBOARD */
+    #pane-charts { overflow-y: auto; padding: 24px 28px 40px; background: radial-gradient(circle at top right, #182130 0%, #0b0e12 58%); }
+    .dash-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi small { color: var(--muted); font-size: 11px; display: block; margin-bottom: 4px; }
+    .kpi strong { font-size: 22px; font-weight: 800; color: #fff; }
+    .kpi p { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .chart-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .chart-card .sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .bar-row { display: grid; grid-template-columns: 168px 1fr 78px; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-track { height: 14px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+    .method-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .method-box h4 { font-size: 13px; color: #34d399; margin-bottom: 5px; }
+    .method-box p { font-size: 12px; color: #d1d5db; line-height: 1.5; }
+
+    .loading {
+      position: absolute; inset: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(11,14,18,0.95); font-size: 14px;
+    }
+    @media (max-width: 1080px) {
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .charts-grid, .method-box { grid-template-columns: 1fr; }
+      .nav-stats { display: none; }
+    }
+    @media (max-width: 640px) {
+      .navbar { padding: 0 10px; gap: 8px; }
+      .brand h1 { font-size: 13px; }
+      #ayarlarDugmesi { padding: 6px 10px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>16. Yüzyıl Üsküdar (1519–1591) · 3B Tarihî Kent</h1>
+      </div>
+    </div>
+    <button id="ayarlarDugmesi" type="button" aria-expanded="false" aria-controls="ayarlarPaneli">⚙️ Ayarlar</button>
+    <div class="nav-stats" style="display:none;">
+      <span class="chip gold" id="stat-streets">Sokaklar</span>
+      <span class="chip" id="stat-blds">617 Yapı</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="stage">
+      <!-- PANE 1: 3D VIEW -->
+      <section id="pane-3d" class="view-pane active">
+        <div id="loading" class="loading">
+          <strong>16. Yüzyıl Üsküdar (1519–1591) 3B Kent Yükleniyor...</strong>
+          <span style="font-size:12px;color:#9aa5b5;">617 Saf 16. Yüzyıl Belgeli Yapı · <span id="alt-baslik-sokak">Sokaklar</span> · 4B Zaman & Göz Hizası Modu</span>
+        </div>
+        <div id="viewport" style="width:100%;height:100%;"></div>
+
+        <!-- Ayarlar paneli: .hud-top'tan önce; tüm ayar düğmeleri burada toplanır -->
+        <aside id="ayarlarPaneli" hidden data-mod="3d">
+          <div class="ay-head">
+            <strong>Ayarlar</strong>
+            <button type="button" id="ayarlarKapat" aria-label="Ayarları kapat">✕</button>
+          </div>
+          <section class="ay-bolum">
+            <h2 class="ay-baslik">Mod</h2>
+            <nav class="mode-tabs" aria-label="Platform Görünüm Modları">
+              <button class="mode-tab active" data-tab="3d">🏘️ Şehri Keşfet (Ev &amp; Sokak)</button>
+              <button class="mode-tab" data-tab="tour" id="tab-btn-tour">🎯 Keşif Görevleri (0 / 120)</button>
+              <button class="mode-tab" data-tab="curtain" id="tab-btn-curtain">🌗 Zaman Perdesi (1550 ↔ 2026)</button>
+            </nav>
+          </section>
+          <section class="ay-bolum ay-serbest">
+            <h2 class="ay-baslik">Bölge ve katman</h2>
+            <div id="ay-slot-bolge"></div>
+          </section>
+          <section class="ay-bolum ay-serbest">
+            <h2 class="ay-baslik">Zaman, sokak ve ışık</h2>
+            <div id="ay-slot-zaman"></div>
+          </section>
+          <section class="ay-bolum ay-gorunum">
+            <h2 class="ay-baslik">Görünüm</h2>
+            <!-- Görünüm modu: .hud-top dışında (keşif turu .hud-top'u gizler) -->
+            <div id="gorunumModu" role="group" aria-label="Sahne görünüm modu">
+              <button class="btn" data-look="gercekci" aria-pressed="false">☀️ Gerçekçi</button>
+              <button class="btn" data-look="altin_saat" aria-pressed="false">🌇 Altın Saat</button>
+              <button class="btn" data-look="minyatur" aria-pressed="false">🎨 Minyatür</button>
+              <button class="btn" data-look="ogleden_sonra" aria-pressed="false" hidden>🌤️ Öğleden Sonra</button>
+            </div>
+          </section>
+          <section class="ay-bolum ay-gorunum ay-model">
+            <h2 class="ay-baslik">3B model</h2>
+            <a href="/web/harita_1550.html" style="display:block;margin:6px 0 10px;color:#fbbf24;font-size:13px">🗺️ Gerçek arazi ve 1500'lerin sınırları →</a>
+            <!-- 3B model seçimi: gravür (yeni, varsayılan) ya da eski kutu model; ?model=eski|gravur URL'si önceliklidir -->
+            <div id="modelSecimi" role="group" aria-label="3B model seçimi">
+              <span>Model:</span>
+              <button class="btn" data-model="yeni" aria-pressed="false">🏛️ Yeni</button>
+              <button class="btn" data-model="gravur" aria-pressed="false">🖋️ Gravür</button>
+              <button class="btn" data-model="eski" aria-pressed="false" style="display:none">📦 Eski</button>
+            </div>
+          </section>
+          <section class="ay-bolum ay-serbest">
+            <h2 class="ay-baslik">İpucu</h2>
+            <div id="ay-slot-ipucu"></div>
+          </section>
+        </aside>
+
+        <div class="hud-top">
+          <div class="hud-box">
+            <span style="font-size:11px;color:var(--muted);margin-right:4px;">Kamera:</span>
+            <button class="btn cam-btn active" data-cam="iskele">İskele & Mihrimah</button>
+            <button class="btn cam-btn" data-cam="rum">Rum Mehmed Paşa</button>
+            <button class="btn cam-btn" data-cam="gulfem">Gülfem & Çarşı</button>
+            <button class="btn cam-btn" data-cam="selman">Selman Ağa & Kepçe</button>
+            <button class="btn cam-btn" data-cam="kusbakisi">Kuşbakışı</button>
+            <button class="btn active" id="toggle-labels" style="margin-left:6px;">Sokak Tabelaları: Açık</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="hud-box">
+            <span style="font-size:11px;color:var(--muted);margin-right:4px;">3D Katman:</span>
+            <button class="btn layer-btn active" data-mode="realistic">Gerçekçi Doku</button>
+            <button class="btn layer-btn" data-mode="evidence">Kanıt Güven Katmanı</button>
+            <button class="btn layer-btn" data-mode="price">Fiyat Isı (Altın)</button>
+            <button class="btn layer-btn" data-mode="well">Su Kuyusu (Kuyu/Bîr)</button>
+            <button class="btn layer-btn" data-mode="green">Üzüm Bağı vs. Bostan</button>
+            <button class="btn layer-btn" data-mode="street">Çıkmaz Sk. vs. Ana Cadde</button>
+            <button class="btn layer-btn" data-mode="social">Borç & Kefalet Ağı</button>
+            <button class="btn layer-btn" data-mode="community">Topluluk / Komşuluk</button>
+            <button class="btn layer-btn" data-mode="wealth">Refah / Alım Gücü</button>
+          </div>
+          <div id="legend-3d" class="legend"></div>
+        </div>
+      </section>
+
+      <!-- PANE 2: SATELLITE MAP VIEW -->
+      <section id="pane-map" class="view-pane">
+        <div id="map-canvas"></div>
+        <div class="map-toolbar">
+          <button class="btn map-filter active" data-mfilter="evidence">Kanıt Güven Katmanı</button>
+          <button class="btn map-filter" data-mfilter="price">Fiyat (Altın)</button>
+          <button class="btn map-filter" data-mfilter="well">Su Kuyuları</button>
+          <button class="btn map-filter" data-mfilter="green">Bağ & Bostan</button>
+          <button class="btn map-filter" data-mfilter="street">Çıkmaz Sk. (Tarîk-i Hâs)</button>
+          <button class="btn" id="toggle-waqfs">Kayıp Vakıf Çemberleri</button>
+          <button class="btn" id="toggle-basemap">Uydu / Sokak Değiştir</button>
+        </div>
+      </section>
+
+      <!-- PANE 3: ANALYTICS VIEW -->
+      <section id="pane-charts" class="view-pane">
+        <div class="dash-wrap" id="charts-root"></div>
+      </section>
+    </main>
+
+    <!-- SHARED INSPECTOR SIDEBAR (Map view only) -->
+    <aside id="inspector" class="inspector hidden">
+      <div class="ins-head">
+        <div>
+          <div id="ins-tag" class="ins-tag tag-anchor">1. DERECE KESİN ÇAPA</div>
+          <div id="ins-title" class="ins-title">Mihrimah Sultan Camii (1548)</div>
+        </div>
+        <div id="ins-conf" class="conf">%100</div>
+      </div>
+      <div class="ins-body">
+        <div class="grid2">
+          <div class="box"><span>Sicil / Hüküm / Varak</span><strong id="ins-ref">Sabit GPS Çapa</strong></div>
+          <div class="box"><span>Mahalle</span><strong id="ins-mah">İskele / Mihrimah</strong></div>
+          <div class="box"><span>Mimari & Sokak</span><strong id="ins-arch">Çift Minareli Külliye</strong></div>
+          <div class="box"><span>Fiyat (Altın / Akçe)</span><strong id="ins-price">Sabit Vakıf</strong></div>
+          <div class="box" style="grid-column:span 2;"><span>Gerçek WGS84 GPS & SRTM Rakım</span><strong id="ins-gps" style="font-family:ui-monospace,monospace;">41.02660°N, 29.01600°E · 8.0 m</strong></div>
+        </div>
+
+        <div>
+          <div class="sec">Tespit Edilen Özellikler</div>
+          <div id="ins-badges" class="badges"><span class="f-badge">Sabit Tarihî Çapa</span></div>
+        </div>
+
+        <div>
+          <div class="sec">16. Yüzyıl Kadı Sicili Metni</div>
+          <div id="ins-quote" class="quote">3D şehirde veya uydu haritasında herhangi bir binaya tıklayarak doğrudan o yapının sicil belgesini, kanıt güven derecesini ve özelliklerini inceleyebilirsiniz.</div>
+        </div>
+
+        <div id="ins-social" style="display:none;">
+          <div class="sec">Sosyal Ağ (Borç, Kefalet & Şahitlik)</div>
+          <div id="ins-social-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+
+        <div id="ins-community" style="display:none;">
+          <div class="sec">Topluluk / Komşuluk (Dinî Sınıf)</div>
+          <div id="ins-community-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+
+        <div id="ins-economy" style="display:none;">
+          <div class="sec">Alım Gücü (Narh / Tereke Karşılığı)</div>
+          <div id="ins-economy-box" style="display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+
+        <div>
+          <div class="sec">Kayıp Vakıf Radarı (Tıkla → Konuma Uç)</div>
+          <div id="waqf-list" style="display:flex;flex-direction:column;gap:5px;max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+    import { Sky } from "three/addons/objects/Sky.js";
+    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+    import { OutlinePass } from "three/addons/postprocessing/OutlinePass.js";
+    import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+    import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+    import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+    import { applyOttomanMiniatureWorld } from "./miniature_style.js";
+    import { initDiscoveryExperience } from "./discovery_tour.js";
+    import { araziTablosu } from "./yol_ciz.js";
+    import { initSpatialExperiences } from "./spatial_experiences.js";
+    import { initTimeCurtain } from "./time_curtain.js";
+    import { initSceneLook } from "./scene_look.js";
+
+    let discoveryExp = null;
+    let miniatureWorld = null;
+    let spatialExp = null;
+    let timeCurtain = null;
+
+    // ------------------------------------------------------------------
+    // 0. 3B model seçimi: "gravur" (varsayılan, exports/uskudar_1550_gravur.glb) | "eski" (uskudar_1550_opt.glb)
+    //    "yeni" (varsayılan): gravür GLB'si yüklenir, evler/anıtlar/ağaçlar web/yeni_gorunum.js ile değiştirilir.
+    //    Öncelik: URL ?model= → localStorage "uskudarModel" → yeni. USB paketi yalnız eski modeli gömer.
+    // ------------------------------------------------------------------
+    const YENI_MODEL = "yeni";
+    const MODEL_YOLLARI = { gravur: "/exports/uskudar_1550_gravur.glb", eski: "/exports/uskudar_1550_opt.glb" };
+    const TASINABILIR_PAKET = typeof window.__USKUDAR_GLB_B64 === "string";
+    function modelSecimiOku() {
+      if (TASINABILIR_PAKET) return "eski";
+      // "Eski" GLB eski yerleşimde: kayıtlı ya da adresteki "eski" seçimi yeniye düşer.
+      const urlSecimi = new URLSearchParams(window.location.search).get("model");
+      if (urlSecimi && (urlSecimi === YENI_MODEL || urlSecimi === "gravur")) return urlSecimi;
+      try {
+        const kayitli = window.localStorage.getItem("uskudarModel");
+        if (kayitli === YENI_MODEL || kayitli === "gravur") return kayitli;
+      } catch (_) {
+        // localStorage kapalıysa varsayılan kullanılır.
+      }
+      return YENI_MODEL;
+    }
+    // Yeni görünüm gravür iskeletini kullanır: aktifModel "gravur" kalır, yalnız yeniGorunum açılır.
+    const secilenModel = modelSecimiOku();
+    let yeniGorunum = secilenModel === YENI_MODEL;
+    let aktifModel = yeniGorunum ? "gravur" : secilenModel;
+    const modelDugmeleri = document.querySelectorAll("#modelSecimi [data-model]");
+    function modelDugmeleriniEsitle() {
+      modelDugmeleri.forEach((button) => {
+        const aktif = button.dataset.model === (yeniGorunum ? YENI_MODEL : aktifModel);
+        button.classList.toggle("active", aktif);
+        button.setAttribute("aria-pressed", String(aktif));
+      });
+    }
+    document.getElementById("modelSecimi").hidden = TASINABILIR_PAKET;
+    modelDugmeleri.forEach((button) => {
+      button.addEventListener("click", () => {
+        const secim = button.dataset.model;
+        if (secim === (yeniGorunum ? YENI_MODEL : aktifModel)) return;
+        try {
+          window.localStorage.setItem("uskudarModel", secim);
+        } catch (_) {
+          // Kalıcı kayıt yoksa seçim yalnız URL ile taşınır.
+        }
+        const adres = new URL(window.location.href);
+        adres.searchParams.set("model", secim);
+        window.location.assign(adres.toString()); // en güvenli yol: sahneyi baştan kur
+      });
+    });
+    modelDugmeleriniEsitle();
+    // Aşağıdaki GLB yükleme bloğu (USB derleyicisi metnini birebir arar) eski yolu ister. Gravür seçiliyse
+    // yükleyici gravür dosyasına yönlenir; 404 ya da bozuk dosyada uyarı yazıp eski modele düşer.
+    const asilGltfYukle = GLTFLoader.prototype.load;
+    GLTFLoader.prototype.load = function (url, onLoad, onProgress, onError) {
+      if (aktifModel !== "gravur" || url !== MODEL_YOLLARI.eski) {
+        return asilGltfYukle.call(this, url, onLoad, onProgress, onError);
+      }
+      let teslimEdildi = false;
+      return asilGltfYukle.call(
+        this,
+        MODEL_YOLLARI.gravur,
+        async (gltf) => {
+          teslimEdildi = true;
+          let yeni = null;
+          if (yeniGorunum) {
+            try {
+              const { yeniGorunumeCevir } = await import("./yeni_gorunum.js");
+              yeni = await yeniGorunumeCevir({
+                THREE, gltf, solvedData, camera, controls, sun, renderer, sky,
+                seciliNesneler: () => [...targetOutlinePass.selectedObjects, ...hoverOutlinePass.selectedObjects],
+                cozunurluk(oran) {
+                  const hedef = Math.min(window.devicePixelRatio, oran);
+                  if (hedef === renderer.getPixelRatio()) return;
+                  renderer.setPixelRatio(hedef);
+                  composer.setPixelRatio(hedef);
+                  handleResize();
+                },
+              });
+            } catch (hata) {
+              // Dönüşüm yarıda kalmış olabilir: sahneyi gravürle baştan kurmak en güvenlisi.
+              console.warn("[Model] Yeni görünüm kurulamadı; gravür modeline dönülüyor.", hata);
+              const adres = new URL(window.location.href);
+              adres.searchParams.set("model", "gravur");
+              window.location.replace(adres.toString());
+              return;
+            }
+          }
+          onLoad(gltf);
+          yeni?.tamamla();
+          window.__yeniGorunum = yeni;
+        },
+        onProgress,
+        (hata) => {
+          if (teslimEdildi) {
+            // Model yüklendi, hata sahne kurulumunda: eski modeli üstüne yükleme.
+            console.error(hata);
+            return;
+          }
+          console.warn("[Model] Gravür modeli yüklenemedi; eski modele dönülüyor.", hata);
+          aktifModel = "eski";
+          yeniGorunum = false;
+          modelDugmeleriniEsitle();
+          // Eski modelin kendi görünüm kaydı ve düğmeleri geri gelir.
+          document.querySelector('#gorunumModu [data-look="ogleden_sonra"]').hidden = true;
+          let eskiMod = "altin_saat";
+          try {
+            eskiMod = window.localStorage.getItem("uskudar_gorunum_modu") || "altin_saat";
+          } catch (_) {
+            eskiMod = "altin_saat";
+          }
+          sceneLook.setMode(eskiMod);
+          syncLookButtons();
+          asilGltfYukle.call(this, url, onLoad, onProgress, onError);
+        }
+      );
+    };
+
+    // ------------------------------------------------------------------
+    // 1. Load Master Data
+    // ------------------------------------------------------------------
+    const [solvedData, waqfData, socialData, communityData, economyData, womenData, demData] = await Promise.all([
+      fetch("/data/solved_uskudar_1550.json").then(r => r.json()),
+      fetch("/data/lost_waqf_radar.json").then(r => r.json()).catch(() => []),
+      fetch("/data/social_network_1550.json").then(r => r.json()).catch(() => null),
+      fetch("/data/community_1550.json").then(r => r.json()).catch(() => null),
+      fetch("/data/economy_1550.json").then(r => r.json()).catch(() => null),
+      fetch("/data/women_property_analysis.json").then(r => r.json()).catch(() => null),
+      fetch("/data/uskudar_dem_grid.json").then(r => r.json()).catch(() => null),
+    ]);
+
+    const womenParcelSet = new Set(
+      (womenData?.points || []).filter(pt => pt.has_woman).map(pt => pt.id)
+    );
+    const womanPat = /(?<![\p{L}])(?:bt\.|(?:hatun|hâtun|zevce|vâlide|kızı|hanım|binti|hemşire)(?![\p{L}]))/iu;
+    for (const p of solvedData.parcels) {
+      if (womanPat.test((p.baslik || "") + " " + (p.metin_ozet || ""))) {
+        womenParcelSet.add(p.id);
+      }
+    }
+
+    const parcelById = new Map(solvedData.parcels.map(p => [p.id, p]));
+    const anchorById = new Map(solvedData.anchors.map(a => [a.id, a]));
+
+    const sb = solvedData.meta.street_breakdown || (solvedData.roads || []).reduce((t, r) => (t[r.street_type] = (t[r.street_type] || 0) + 1, t), { main: 0, secondary: 0, alley: 0, culdesac: 0 });
+    const sokakSayisi = solvedData.meta.total_streets || solvedData.roads.length;
+    document.getElementById("stat-streets").textContent = `${sokakSayisi} Sokak (${sb.culdesac} Çıkmaz)`;
+    document.getElementById("alt-baslik-sokak").textContent = `${sokakSayisi} Sokak`;
+    document.getElementById("stat-blds").textContent = `${solvedData.meta.total_parcels} Yapı`;
+
+    // ------------------------------------------------------------------
+    // 2. Shared Inspector Renderer
+    // ------------------------------------------------------------------
+    function showInspector(item, isAnchor = false) {
+      const tag = document.getElementById("ins-tag");
+      const title = document.getElementById("ins-title");
+      const conf = document.getElementById("ins-conf");
+      const ref = document.getElementById("ins-ref");
+      const mah = document.getElementById("ins-mah");
+      const arch = document.getElementById("ins-arch");
+      const price = document.getElementById("ins-price");
+      const gps = document.getElementById("ins-gps");
+      const badges = document.getElementById("ins-badges");
+      const quote = document.getElementById("ins-quote");
+      const socialSec = document.getElementById("ins-social");
+      const socialList = document.getElementById("ins-social-list");
+      if (socialSec) socialSec.style.display = "none";
+      if (socialList) socialList.innerHTML = "";
+      const communitySec = document.getElementById("ins-community");
+      const communityList = document.getElementById("ins-community-list");
+      if (communitySec) communitySec.style.display = "none";
+      if (communityList) communityList.innerHTML = "";
+      const economySec = document.getElementById("ins-economy");
+      const economyBox = document.getElementById("ins-economy-box");
+      if (economySec) economySec.style.display = "none";
+      if (economyBox) economyBox.innerHTML = "";
+
+      if (isAnchor) {
+        const isLost = item.evidence_tier === "lost_waqf_anchor";
+        const belgeYer = item.evidence_tier === "belge_yer";
+        const tahmini = item.evidence_tier === "tahmini_capa";
+        const yaklasik = item.evidence_tier === "ayakta_yaklasik";
+        tag.className = "ins-tag " + (isLost ? "tag-direct" : "tag-anchor");
+        tag.textContent = belgeYer ? "BELGEDEN BİLİNEN YER" : isLost ? "KAYIP VAKIF ADAYI · TAHMİN" : tahmini ? "TAHMİNÎ KONUM" : yaklasik ? "AYAKTA · YERİ YAKLAŞIK" : "1. DERECE KESİN ÇAPA (AYAKTA)";
+        title.textContent = item.name;
+        conf.textContent = `%${Math.round((item.confidence || 1) * 100)}`;
+        ref.textContent = belgeYer ? "1510 tarihli vakfiye" : item.year ? `Kuruluş ~${item.year}` : "Sicil kaydı";
+        mah.textContent = item.mahalle;
+        arch.textContent = item.type.toUpperCase();
+        price.textContent = belgeYer ? "Günümüze ulaşmadı" : yaklasik ? "Yeri mahalle düzeyinde" : tahmini ? "Tahminî yer" : item.error_m > 0 ? "Mahalle düzeyinde tahmin" : "Yeri biliniyor";
+        gps.textContent = `${Number(item.lat).toFixed(5)}°N, ${Number(item.lon).toFixed(5)}°E · ${Math.round(item.z)} m`;
+        badges.innerHTML = belgeYer ? `<span class="f-badge">Bina çizilmedi, yalnız yeri gösterildi</span>` : `<span class="f-badge">${isLost ? "Günümüze ulaşmadı (aday)" : tahmini ? "Tahminî yer" : yaklasik ? "Bugün ayakta" : "Tarihî Sabit Çapa"}</span><span class="f-badge">SRTM ${item.z} m</span>`;
+        quote.textContent = item.desc;
+        return;
+      }
+
+      const isDirect = item.evidence_tier === "direct";
+      tag.className = "ins-tag " + (isDirect ? "tag-direct" : "tag-neighbor");
+      tag.textContent = isDirect ? "2. DERECE: DOĞRUDAN SİCİL BELGESİ" : "3. DERECE: KOMŞU ZİNCİRİ ÇIKARIMI";
+      title.textContent = item.baslik || item.id;
+      conf.textContent = `%${Math.round((item.confidence || 0.7) * 100)}`;
+      ref.textContent = `${String(item.sicil || "").toUpperCase()} · H.${item.hukum || "-"} · V.${item.varak || "-"}`;
+      mah.textContent = item.mahalle_belge || item.mahalle || "-";
+      const stLabel = item.street_access === "tarik_has" ? "Tarîk-i Hâs (Çıkmaz)" : (item.street_access === "tarik_am" ? "Tarîk-i Âm (Ana Yol)" : "Mahalle İçi");
+      arch.textContent = `${item.building_type} · ${stLabel}`;
+      const pParts = [];
+      if (item.fiyat_altin) pParts.push(`${item.fiyat_altin} altın`);
+      if (item.fiyat_akce) pParts.push(`${Number(item.fiyat_akce).toLocaleString("tr-TR")} akçe`);
+      price.textContent = pParts.length ? pParts.join(" / ") : "Belirtilmemiş";
+      gps.textContent = `${Number(item.lat).toFixed(5)}°N, ${Number(item.lon).toFixed(5)}°E · ${item.z} m · mahalle düzeyinde tahmin`;
+
+      const bList = [];
+      if (item.has_well) bList.push("Su Kuyusu (Kuyu/Bîr)");
+      if (item.has_vineyard) bList.push("Üzüm Bağı (Bâğ)");
+      if (item.has_garden_only) bList.push("Sulu Bahçe / Bostan");
+      if (item.has_upper_floor) bList.push("2. Kat (Ulvî/Fevkânî)");
+      if (item.has_oven) bList.push("Özel Fırın");
+      if (item.has_stable) bList.push("Ahır (Âhûr)");
+      if (item.has_toilet) bList.push("Müstakil Tuvalet (Kenîf)");
+      if (item.street_access === "tarik_has") bList.push("Tarîk-i Hâs (Çıkmaz Sk.)");
+      if (item.street_access === "tarik_am") bList.push("Tarîk-i Âm (Ana Yol)");
+      if (!bList.length) bList.push(isDirect ? "Standart Hane" : "Sınır Komşusu Kaydı");
+      badges.innerHTML = bList.map(x => `<span class="f-badge">${x}</span>`).join("");
+
+      quote.textContent = item.metin_ozet || "Kayıt özeti bulunamadı.";
+
+      const links = socialData?.parcel_links?.[item.id];
+      if (!isAnchor && links && links.length) {
+        socialSec.style.display = "block";
+        socialList.innerHTML = links.slice(0, 5).map(lnk => {
+          const isDebt = lnk.type === "borc_kefalet";
+          const badge = isDebt
+            ? `<span class="f-badge" style="background:rgba(245,158,11,0.18);color:#fbbf24;border-color:rgba(245,158,11,0.4);">Borç/Kefalet</span>`
+            : `<span class="f-badge" style="background:rgba(56,189,248,0.18);color:#38bdf8;border-color:rgba(56,189,248,0.4);">Şahitlik</span>`;
+          const persons = (lnk.persons || []).slice(0, 3).join(", ");
+          return `<div class="box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              ${badge}
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);">${(lnk.sicil || "").toUpperCase()} #${lnk.hukum}</span>
+            </div>
+            <div style="font-size:11.5px;color:#e2e8f0;">${lnk.other_mahalle || "-"} · ${Math.round(lnk.dist_m)} m</div>
+            ${lnk.baslik ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${lnk.baslik}</div>` : ""}
+            ${persons ? `<div style="font-size:10px;color:var(--muted);margin-top:3px;">${persons}</div>` : ""}
+          </div>`;
+        }).join("");
+      }
+
+      // Topluluk / Komşuluk (dinî sınıf + gerekçe + sınır komşuları)
+      const cinfo = communityData?.parcels?.[item.id];
+      if (cinfo) {
+        communitySec.style.display = "block";
+        const classLabel = { muslim: "Müslüman", gayrimuslim: "Gayrimüslim", muhtedi: "Mühtedi (olası yeni Müslüman)", belirsiz: "Belirsiz" }[cinfo.topluluk] || cinfo.topluluk;
+        const classColor = { muslim: "#10b981", gayrimuslim: "#a855f7", muhtedi: "#f59e0b", belirsiz: "#475569" }[cinfo.topluluk] || "#64748b";
+        const nb = (cinfo.sinir_komsulari || []).slice(0, 5);
+        const nbText = nb.length
+          ? nb.map(n => {
+              const nc = { muslim: "#10b981", gayrimuslim: "#a855f7", muhtedi: "#f59e0b", belirsiz: "#475569" }[n.topluluk] || "#64748b";
+              const nl = { muslim: "Müslüman", gayrimuslim: "Gayrimüslim", muhtedi: "Mühtedi", belirsiz: "Belirsiz" }[n.topluluk] || n.topluluk;
+              return `<span style="color:${nc};">${n.isim} <small style="color:var(--muted);">(${nl})</small></span>`;
+            }).join(", ")
+          : "Sınır komşusu kaydı yok";
+        communityList.innerHTML = `
+          <div class="box">
+            <span>Sınıf</span>
+            <strong style="color:${classColor};">${classLabel}</strong>
+            <div style="margin-top:4px;font-size:10.5px;color:var(--muted);">Gerekçe: ${cinfo.neden || "-"}</div>
+          </div>
+          <div class="box">
+            <span>Sınır Komşularının Toplulukları</span>
+            <div style="font-size:11px;line-height:1.7;">${nbText}</div>
+          </div>`;
+      }
+
+      // Alım gücü (narh/tereke karşılığı) + mahalle refah özeti
+      const einfo = economyData?.parcels?.[item.id];
+      if (einfo) {
+        const parts = [];
+        if (einfo.ekmek_kg != null) parts.push(`<strong>≈ ${Number(einfo.ekmek_kg).toLocaleString("tr-TR")} kg ekmek</strong>`);
+        if (einfo.koyun_eti_kg != null) parts.push(`<strong>≈ ${Number(einfo.koyun_eti_kg).toLocaleString("tr-TR")} kg koyun eti</strong>`);
+        if (einfo.imam_gun != null) parts.push(`<strong>≈ ${Number(einfo.imam_gun).toLocaleString("tr-TR")} günlük imam ücreti</strong>`);
+        let html = "";
+        if (parts.length) {
+          html += `<div class="box"><span>Bu ev</span><div style="font-size:11.5px;line-height:1.7;">${parts.join(" · ")}</div></div>`;
+          if (einfo.kaynak) html += `<div class="box"><span>Kaynak Narh / Ücret Yılı</span><div style="font-size:10.5px;color:var(--muted);line-height:1.5;">${einfo.kaynak}</div></div>`;
+        } else {
+          html += `<div class="box"><span>Bu ev</span><div style="font-size:11px;color:var(--muted);">Fiyat / alım gücü kaydı yok.</div></div>`;
+        }
+        const refah = (economyData?.mahalle_refah || []).find(r => r.mahalle === item.mahalle);
+        if (refah) {
+          const med = refah.tereke_medyan_servet != null ? `${Number(refah.tereke_medyan_servet).toLocaleString("tr-TR")} akçe medyan servet` : null;
+          const kp = refah.kitap_oran != null ? `%${Math.round(refah.kitap_oran * 100)} kitaplı tereke` : null;
+          const ozet = [med, kp].filter(Boolean).join(" · ");
+          if (ozet) html += `<div class="box"><span>Mahalle Refah Özeti (${item.mahalle || "-"})</span><div style="font-size:11px;line-height:1.6;">${ozet}</div></div>`;
+        }
+        economySec.style.display = "block";
+        economyBox.innerHTML = html;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 3. Modernized Three.js 3D Engine (Physical Sky, IBL, Shadows, Water, Post-Processing)
+    // ------------------------------------------------------------------
+    const viewport = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xc4d6e8, 0.00026);
+
+    const camera = new THREE.PerspectiveCamera(44, viewport.clientWidth / viewport.clientHeight, 0.8, 4200);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.90;
+    viewport.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 16;
+    controls.maxDistance = 1600;
+
+    // Physical Preetham Atmospheric Sky + PMREM Skylight Reflections (IBL)
+    const sky = new Sky();
+    sky.scale.setScalar(8000);
+    scene.add(sky);
+    const sunDir = new THREE.Vector3();
+    const phi = THREE.MathUtils.degToRad(90 - 26); // warm afternoon sun elevation
+    const theta = THREE.MathUtils.degToRad(-128);  // Bosphorus west-southwest sun
+    sunDir.setFromSphericalCoords(1, phi, theta);
+    const skyU = sky.material.uniforms;
+    skyU["turbidity"].value = 2.5;
+    skyU["rayleigh"].value = 2.15;
+    skyU["mieCoefficient"].value = 0.0035;
+    skyU["mieDirectionalG"].value = 0.80;
+    skyU["sunPosition"].value.copy(sunDir);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    const envSky = new Sky();
+    envSky.scale.setScalar(100);
+    Object.assign(envSky.material.uniforms, {
+      turbidity: { value: 3.8 },
+      rayleigh: { value: 1.75 },
+      mieCoefficient: { value: 0.0042 },
+      mieDirectionalG: { value: 0.82 },
+      sunPosition: { value: sunDir.clone() },
+      up: { value: new THREE.Vector3(0, 1, 0) },
+    });
+    envScene.add(envSky);
+    scene.environment = pmrem.fromScene(envScene).texture;
+    scene.environmentIntensity = 0.28;
+    pmrem.dispose();
+
+    const hemi = new THREE.HemisphereLight(0xdce8f8, 0x5d4c3b, 0.65);
+    scene.add(hemi);
+    const sunOffset = sunDir.clone().multiplyScalar(420);
+    const sun = new THREE.DirectionalLight(0xffdfb0, 2.20);
+    sun.position.copy(sunOffset);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -380;
+    sun.shadow.camera.right = 380;
+    sun.shadow.camera.top = 380;
+    sun.shadow.camera.bottom = -380;
+    sun.shadow.camera.near = 20;
+    sun.shadow.camera.far = 1100;
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.035;
+    scene.add(sun);
+    scene.add(sun.target);
+
+    // Post-Processing Composer (MSAA 4x + OutlinePass + Subtle Golden Bloom + OutputPass)
+    const rt = new THREE.WebGLRenderTarget(viewport.clientWidth || 1280, viewport.clientHeight || 800, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+    });
+    const composer = new EffectComposer(renderer, rt);
+    composer.setSize(viewport.clientWidth || 1280, viewport.clientHeight || 800);
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const targetOutlinePass = new OutlinePass(
+      new THREE.Vector2(viewport.clientWidth || 1280, viewport.clientHeight || 800),
+      scene,
+      camera
+    );
+    targetOutlinePass.edgeStrength = 2.6;
+    targetOutlinePass.edgeGlow = 0.0;
+    targetOutlinePass.edgeThickness = 1.2;
+    targetOutlinePass.pulsePeriod = 0;
+    targetOutlinePass.visibleEdgeColor.set("#d97706");
+    targetOutlinePass.hiddenEdgeColor.set("#78350f");
+    composer.addPass(targetOutlinePass);
+
+    const hoverOutlinePass = new OutlinePass(
+      new THREE.Vector2(viewport.clientWidth || 1280, viewport.clientHeight || 800),
+      scene,
+      camera
+    );
+    hoverOutlinePass.edgeStrength = 2.2;
+    hoverOutlinePass.edgeGlow = 0.0;
+    hoverOutlinePass.edgeThickness = 1.0;
+    hoverOutlinePass.visibleEdgeColor.set("#fef3c7");
+    hoverOutlinePass.hiddenEdgeColor.set("#475569");
+    composer.addPass(hoverOutlinePass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    const sceneLook = initSceneLook({
+      THREE,
+      scene,
+      renderer,
+      camera,
+      composer,
+      renderPass,
+      outputPass,
+      GTAOPass,
+      ShaderPass,
+      sky,
+      sun,
+      hemi,
+      viewport,
+      sunDir,
+      sunOffset,
+      modelTuru: () => aktifModel,
+      yeniGorunum: () => yeniGorunum,
+    });
+    const lookButtons = document.querySelectorAll("#gorunumModu [data-look]");
+    // "Öğleden Sonra" ışığı gravür modelinin varsayılanıdır; eski modelde düğme gizli kalır.
+    document.querySelector('#gorunumModu [data-look="ogleden_sonra"]').hidden = aktifModel !== "gravur";
+    function syncLookButtons() {
+      lookButtons.forEach((button) => {
+        const aktif = button.dataset.look === sceneLook.getMode();
+        button.classList.toggle("active", aktif);
+        button.setAttribute("aria-pressed", String(aktif));
+      });
+    }
+    lookButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        sceneLook.setMode(button.dataset.look);
+        syncLookButtons();
+      });
+    });
+    syncLookButtons();
+    window.__sahneGorunumu = sceneLook; // konsoldan denetim için (ör. __sahneGorunumu.sivaSayimi())
+
+    // Ayarlar paneli açma/kapama
+    const ayarlarPaneli = document.getElementById("ayarlarPaneli");
+    const ayarlarDugmesi = document.getElementById("ayarlarDugmesi");
+    const ayarlarKapat = document.getElementById("ayarlarKapat");
+    function ayarlariAcKapa(acik) {
+      const yeni = typeof acik === "boolean" ? acik : ayarlarPaneli.hidden;
+      ayarlarPaneli.hidden = !yeni;
+      ayarlarDugmesi.setAttribute("aria-expanded", String(yeni));
+    }
+    ayarlarDugmesi.addEventListener("click", () => ayarlariAcKapa());
+    ayarlarKapat.addEventListener("click", () => ayarlariAcKapa(false));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !ayarlarPaneli.hidden) ayarlariAcKapa(false);
+    });
+
+    // Alt durak çubuğu: tıklanan durağın aktifliği
+    let durakDugmeleri = [];
+    function clearDurakActive() {
+      durakDugmeleri.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+    }
+    function initDurakBar() {
+      durakDugmeleri = [...document.querySelectorAll("#free-bar .durak-btn")];
+      durakDugmeleri.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const durak = btn.dataset.durak;
+          {
+            spatialExp?.exitStreetView();
+            if (durak === "iskele") {
+              goCam(aktifModel === "gravur" ? "gravur_deniz" : "iskele");
+            } else {
+              goCam(durak);
+            }
+            // Çıkmaz sokağın çizgisi durakta parlar, başka durakta söner.
+            miniatureWorld?.highlightRoads(durak === "cikmaz" ? new Map([[solvedData.roads.indexOf(cikmazYol), { color: 0xf97316, opacity: 0.7 }]]) : null);
+          }
+          clearDurakActive();
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+        });
+      });
+      document.getElementById("fb-cam")?.addEventListener("change", () => clearDurakActive());
+    }
+
+    // Procedural Normal Map for Animated Bosphorus Sea
+    function buildWaterNormalTexture() {
+      const sz = 256;
+      const c = document.createElement("canvas");
+      c.width = sz; c.height = sz;
+      const ctx2 = c.getContext("2d");
+      const img = ctx2.createImageData(sz, sz);
+      const tau = Math.PI * 2;
+      for (let y = 0; y < sz; y++) {
+        for (let x = 0; x < sz; x++) {
+          const u = (x / sz) * tau, v = (y / sz) * tau;
+          const dx = Math.cos(u * 3 + v * 2) * 0.45 + Math.cos(u * 7 - v * 5) * 0.28 + Math.sin(u * 11 + v * 9) * 0.16;
+          const dy = Math.sin(v * 4 - u * 2) * 0.45 + Math.cos(v * 8 + u * 6) * 0.28 + Math.cos(v * 12 - u * 7) * 0.16;
+          const idx = (y * sz + x) * 4;
+          img.data[idx] = Math.round((dx * 0.5 + 0.5) * 255);
+          img.data[idx + 1] = Math.round((dy * 0.5 + 0.5) * 255);
+          img.data[idx + 2] = 235;
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx2.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(26, 26);
+      return tex;
+    }
+    const waterNormalTex = buildWaterNormalTexture();
+    const kayikMeshes = [];
+
+    const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);
+    // Kameralar çapaların güncel yerine bağlıdır: [çapa, kamera farkı, hedef farkı] (metre; x doğu, y kuzey, z yukarı).
+    const capaKamera = (id, k, h) => {
+      const a = anchorById.get(id);
+      return { pos: b2t(a.x + k[0], a.y + k[1], a.z + k[2]), tgt: b2t(a.x + h[0], a.y + h[1], a.z + h[2]) };
+    };
+    const CAM_SPOTS = {
+      iskele: capaKamera("ANCHOR_ISKELE", [-70, 75, 55], [62, -30, 8]),
+      mihrimah: capaKamera("ANCHOR_MIHRIMAH", [-60, 45, 22], [0, 0, 8]),
+      carsi: capaKamera("ANCHOR_GULFEM", [-16, 95, 46], [52, 35, 0]), // Gülfem Çarşısı: dere, köprü, dükkânlar, çifte hamam
+      avlu: capaKamera("ANCHOR_GEREDE", [-124, -19, 17], [-111, 2, 2]),
+      rum: capaKamera("ANCHOR_RUM_MEHMED", [-95, 75, 48], [0, 0, 8]),
+      gulfem: capaKamera("ANCHOR_GULFEM", [-80, 65, 50], [10, 0, 6]),
+      selman: capaKamera("ANCHOR_SELMAN_AGA", [-100, 70, 70], [15, 0, 6]),
+      kusbakisi: capaKamera("ANCHOR_MIHRIMAH", [-330, 290, 430], [30, -230, 10]),
+      // Gravür modeli açılışı: iskele önünde sudan Mihrimah'a bakar; iskele ve cami birlikte görünür.
+      // Gravür modelinde maxPolarAngle biraz açılır ve kamera su/zemin altına inmesin diye y ≥ 2 m tutulur.
+      gravur_deniz: capaKamera("ANCHOR_ISKELE", [-45, 60, 14], [50, -10, 9]),
+    };
+    // Çıkmaz sokak durağı: yol verisinden; ağzın gerisinden, yukarıdan kapalı uca bakar.
+    const cikmazYol = solvedData.roads.find(r => r.name === "Selman Ağa çıkmaz sokağı 3") || solvedData.roads.find(r => r.street_type === "culdesac");
+    {
+      const bas = cikmazYol.points[0], son = cikmazYol.points[cikmazYol.points.length - 1];
+      const boy = Math.hypot(son[0] - bas[0], son[1] - bas[1]) || 1, ux = (son[0] - bas[0]) / boy, uy = (son[1] - bas[1]) / boy;
+      const z = anchorById.get("ANCHOR_SELMAN_AGA").z;
+      CAM_SPOTS.cikmaz = {
+        pos: b2t(bas[0] - ux * 22, bas[1] - uy * 22, z + 30),
+        tgt: b2t((bas[0] + son[0]) / 2, (bas[1] + son[1]) / 2, z),
+      };
+    }
+    let flyCam = null, flyTgt = null;
+    let donusUcusu = null; // bu uçuş bitince kamera hedefin çevresinde döner
+    controls.autoRotateSpeed = 2.6; // bir tur yaklaşık 23 sn
+    controls.addEventListener("start", () => { controls.autoRotate = false; donusUcusu = null; });
+    function goCam(key) {
+      const s = CAM_SPOTS[key];
+      flyCam = s.pos.clone();
+      flyTgt = s.tgt.clone();
+    }
+    const acilisKamerasi = aktifModel === "gravur" ? CAM_SPOTS.gravur_deniz : CAM_SPOTS.iskele;
+    camera.position.copy(acilisKamerasi.pos);
+    controls.target.copy(acilisKamerasi.tgt);
+    const GRAVUR_KAMERA_TABANI = 2.0; // deniz üstü; sokak yürüyüşü göz hizası (zemin ≥1 m + 1,6 m) bunun üstünde kalır
+    if (aktifModel === "gravur") controls.maxPolarAngle = Math.PI * 0.535;
+    // Konsoldan denetim/ölçüm için (ör. __sahne3B.renderer.info.render.calls); uygulama bunu okumaz.
+    window.__sahne3B = { camera, controls, renderer, scene, b2t, CAM_SPOTS };
+
+    const selectableMeshes = [];
+    const originalMats = new Map();
+    const overlayMatCache = new Map();
+    function getFlatMat(hex, opacity = 1.0) {
+      const k = `${hex}_${opacity}`;
+      if (!overlayMatCache.has(k)) {
+        overlayMatCache.set(k, new THREE.MeshStandardMaterial({
+          color: hex, roughness: 0.65, metalness: 0.08,
+          transparent: opacity < 1.0, opacity
+        }));
+      }
+      return overlayMatCache.get(k);
+    }
+
+    function getGlowMat(hex) {
+      return getFlatMat(hex, 1.0);
+    }
+    const ringGroup = new THREE.Group();
+    ringGroup.visible = false;
+    scene.add(ringGroup);
+
+    const priceBarGroup = new THREE.Group();
+    priceBarGroup.visible = false;
+    scene.add(priceBarGroup);
+
+    const wellBarGroup = new THREE.Group();
+    wellBarGroup.visible = false;
+    scene.add(wellBarGroup);
+
+    const culdesacBarGroup = new THREE.Group();
+    culdesacBarGroup.visible = false;
+    scene.add(culdesacBarGroup);
+
+    const socialArcGroup = new THREE.Group();
+    socialArcGroup.visible = false;
+    scene.add(socialArcGroup);
+
+    // Social network (Borç/Kefalet & Şahitlik) — role lookup + curved arc geometry
+    const socialRoleByParcel = new Map();
+    for (const e of socialData?.edges || []) {
+      if (e.type === "borc_kefalet") {
+        socialRoleByParcel.set(e.from, "borc_kefalet");
+        socialRoleByParcel.set(e.to, "borc_kefalet");
+      }
+    }
+    for (const e of socialData?.edges || []) {
+      if (e.type !== "sahitlik") continue;
+      if (!socialRoleByParcel.has(e.from)) socialRoleByParcel.set(e.from, "sahitlik");
+      if (!socialRoleByParcel.has(e.to)) socialRoleByParcel.set(e.to, "sahitlik");
+    }
+    for (const e of (socialData?.edges || []).slice(0, 220)) {
+      const p1 = parcelById.get(e.from);
+      const p2 = parcelById.get(e.to);
+      if (!p1 || !p2) continue;
+      const v1 = b2t(p1.x, p1.y, p1.z + (p1.h || 6) + 1.5);
+      const v2 = b2t(p2.x, p2.y, p2.z + (p2.h || 6) + 1.5);
+      const mid = v1.clone().add(v2).multiplyScalar(0.5);
+      mid.y += Math.min(75, 14 + e.dist_m * 0.10);
+      const curve = new THREE.QuadraticBezierCurve3(v1, mid, v2);
+      const pts = curve.getPoints(16);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({
+        color: e.type === "borc_kefalet" ? 0xf59e0b : 0x38bdf8,
+        transparent: true,
+        opacity: e.type === "borc_kefalet" ? 0.72 : 0.45,
+      });
+      socialArcGroup.add(new THREE.Line(geo, mat));
+    }
+
+    // 3D Floating Street & Landmark Labels (Tarîk-i Âm, Tarîk-i Hâs, Camiler)
+    const labelGroup = new THREE.Group();
+    labelGroup.visible = true;
+    scene.add(labelGroup);
+
+    function makeLabelSprite(text, bgHex, borderHex, textColor = "#ffffff", scaleW = 44) {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 96;
+      const ctx = c.getContext("2d");
+      ctx.font = "700 32px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+      const tw = Math.min(470, ctx.measureText(text).width + 44);
+      const x0 = (512 - tw) * 0.5;
+      ctx.fillStyle = bgHex;
+      ctx.strokeStyle = borderHex;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(x0, 14, tw, 68, 18);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = textColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 256, 49, 456);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(scaleW, scaleW * (96 / 512), 1);
+      sp.renderOrder = 20;
+      return sp;
+    }
+
+    // Add 7 Anchor Landmark Labels
+    for (const a of solvedData.anchors) {
+      const shortName = a.evidence_tier === "tahmini_capa" ? `${a.name} (tahmin)` : a.name;
+      const sp = makeLabelSprite(shortName, "rgba(6, 78, 59, 0.90)", "#34d399", "#ecfdf5", 52);
+      sp.position.copy(b2t(a.x, a.y, a.z + (a.h || 14) + 12));
+      labelGroup.add(sp);
+    }
+
+    // Add Tarîk-i Âm (Main Avenues) & Key Tarîk-i Hâs (Dead-End Streets) Labels
+    const placedLabels = [];
+    for (const rd of solvedData.roads || []) {
+      const stype = rd.street_type || "secondary";
+      if (stype !== "main" && stype !== "culdesac") continue;
+      const rpts = rd.points;
+      if (!rpts || rpts.length < 2) continue;
+      const mid = rpts[Math.floor(rpts.length / 2)];
+      // Keep labels spaced out so they never overlap visually
+      if (stype === "culdesac" && placedLabels.some(([lx, ly]) => Math.hypot(mid[0] - lx, mid[1] - ly) < 88)) {
+        continue;
+      }
+      placedLabels.push([mid[0], mid[1]]);
+      // Estimate local elevation from nearest parcel
+      let estZ = 18;
+      let bestD = 1e9;
+      for (const p of solvedData.parcels) {
+        const d2 = (p.x - mid[0]) ** 2 + (p.y - mid[1]) ** 2;
+        if (d2 < bestD) { bestD = d2; estZ = p.z; }
+      }
+      if (stype === "main") {
+        const short = rd.name.split("–")[0].trim();
+        const sp = makeLabelSprite(`TARÎK-İ ÂM · ${short}`, "rgba(30, 58, 138, 0.92)", "#60a5fa", "#eff6ff", 54);
+        sp.position.copy(b2t(mid[0], mid[1], estZ + 14));
+        labelGroup.add(sp);
+      } else {
+        const sp = makeLabelSprite("TARÎK-İ HÂS (Çıkmaz)", "rgba(154, 52, 18, 0.92)", "#fb923c", "#fff7ed", 40);
+        sp.position.copy(b2t(mid[0], mid[1], estZ + 11));
+        labelGroup.add(sp);
+      }
+    }
+
+    document.getElementById("toggle-labels").addEventListener("click", (e) => {
+      labelGroup.visible = !labelGroup.visible;
+      e.target.classList.toggle("active", labelGroup.visible);
+      e.target.textContent = labelGroup.visible ? "Sokak Tabelaları: Açık" : "Sokak Tabelaları: Kapalı";
+    });
+
+    let culdesacStreetMesh = null, culdesacStreetOrigMat = null;
+    let mainStreetMesh = null, mainStreetOrigMat = null;
+    let alleyStreetMesh = null, alleyStreetOrigMat = null;
+
+    // Pre-build 3D valuation columns (height proportional to gold price), well beacons, and cul-de-sac beacons
+    const colGeo = new THREE.CylinderGeometry(1.3, 1.8, 1.0, 10);
+    const wellGeo = new THREE.CylinderGeometry(0.9, 1.4, 1.0, 10);
+    let cntTarikHas = 0, cntTarikAm = 0;
+    for (const p of solvedData.parcels) {
+      if (p.street_access === "tarik_has") {
+        cntTarikHas++;
+        const hC = 32;
+        const m = new THREE.Mesh(wellGeo, new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.55, roughness: 0.25 }));
+        m.scale.set(1.2, hC, 1.2);
+        m.position.copy(b2t(p.x, p.y, p.z + p.h + hC * 0.5));
+        m.userData = { entityId: p.id, isAnchor: false };
+        culdesacBarGroup.add(m);
+      } else if (p.street_access === "tarik_am") {
+        cntTarikAm++;
+      }
+      if (p.fiyat_altin && p.fiyat_altin > 0) {
+        const hCol = Math.max(8, Math.min(85, Math.sqrt(p.fiyat_altin) * 4.8));
+        const hex = p.fiyat_altin >= 80 ? 0xef4444 : (p.fiyat_altin >= 35 ? 0xf59e0b : 0x22c55e);
+        const m = new THREE.Mesh(colGeo, new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.35, roughness: 0.35 }));
+        m.scale.set(1, hCol, 1);
+        m.position.copy(b2t(p.x, p.y, p.z + p.h + hCol * 0.5));
+        m.userData = { entityId: p.id, isAnchor: false };
+        priceBarGroup.add(m);
+      }
+      if (p.has_well) {
+        const hW = 24;
+        const m = new THREE.Mesh(wellGeo, new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.45, roughness: 0.25 }));
+        m.scale.set(1, hW, 1);
+        m.position.copy(b2t(p.x, p.y, p.z + p.h + hW * 0.5));
+        m.userData = { entityId: p.id, isAnchor: false };
+        wellBarGroup.add(m);
+      }
+    }
+
+    // Refah / Alım Gücü: %33 / %66 yüzdelik sınırları veriden hesaplanır (sabit sayı yok).
+    const wealthValues = Object.values(economyData?.parcels || {})
+      .map(e => e && e.ekmek_kg)
+      .filter(v => v != null && Number.isFinite(v))
+      .sort((a, b) => a - b);
+    function pctVal(arr, q) {
+      if (!arr.length) return null;
+      if (arr.length === 1) return arr[0];
+      const pos = (arr.length - 1) * q;
+      const lo = Math.floor(pos), hi = Math.ceil(pos);
+      if (lo === hi) return arr[lo];
+      return arr[lo] + (arr[hi] - arr[lo]) * (pos - lo);
+    }
+    const wealthP33 = pctVal(wealthValues, 0.33);
+    const wealthP66 = pctVal(wealthValues, 0.66);
+    const wealthCalced = economyData?.summary?.alim_gucu_hesaplanan_ev ?? 0;
+
+    const LEGENDS = {
+      realistic: [
+        ["#8b7d6b", `${sb.main} Ana + ${sb.secondary} Bağlantı Caddesi`],
+        ["#b3a48e", `${sb.alley} Dar Ara Sokak`],
+        ["#c29568", `${sb.culdesac} Tarîk-i Hâs (Çıkmaz Sk.)`],
+      ],
+      evidence: [
+        ["#10b981", "1. Derece: Kesin Tarihî Çapa (Ayakta)"],
+        ["#f59e0b", `2. Derece: Doğrudan Sicil Belgesi (${solvedData.meta.primary_parcels || 615})`],
+        ["#38bdf8", `3. Derece: Komşu Zinciri Çıkarımı (${solvedData.meta.neighbor_parcels || 328})`],
+      ],
+      price: [
+        ["#ef4444", "Yüksek Sütun (≥80 Altın)"],
+        ["#f59e0b", "Orta Sütun (35–79 Altın)"],
+        ["#22c55e", "Ekonomik Sütun (<35 Altın)"],
+        ["#475569", "Fiyatsız / Komşu Kaydı"],
+      ],
+      well: [
+        ["#06b6d4", "Su Kuyulu Ev + Sütunu (Kuyu / Bîr)"],
+        ["#334155", "Kuyu Kaydı Yok"],
+      ],
+      green: [
+        ["#a855f7", "Üzüm Bağı (Bâğ)"],
+        ["#22c55e", "Sulu Bahçe / Bostan"],
+        ["#475569", "Sadece Bina / Arsa"],
+      ],
+      street: [
+        ["#f97316", `Turuncu + Sütun: Tarîk-i Hâs / Çıkmaz Sokak (${cntTarikHas} Ev + ${sb.culdesac} Çıkmaz)`],
+        ["#3b82f6", `Soluk Mavi: Tarîk-i Âm / Ana Cadde (${cntTarikAm} Ev)`],
+        ["#475569", "Gri: Sokak Türü Belirtilmemiş"],
+      ],
+      social: [
+        ["#f59e0b", "Altın Yay: Borç / Kefalet Bağı (" + (socialData?.summary?.debt_kefalet_edges || 0) + ")"],
+        ["#38bdf8", "Mavi Yay: Mahkeme Şahitliği / Şuhûdü’l-hâl (" + (socialData?.summary?.witness_edges || 0) + ")"],
+        ["#10b981", "Aynı mahalleden bağlı çift: %" + String(socialData?.summary?.same_mahalle_pct ?? "-").replace(".", ",") + " (" + (socialData?.summary?.connected_parcels || 0) + " ev)"],
+      ],
+      community: [
+        ["#10b981", "Müslüman (" + (communityData?.summary?.muslim || 0) + ")"],
+        ["#a855f7", "Gayrimüslim (" + (communityData?.summary?.gayrimuslim || 0) + ")"],
+        ["#f59e0b", "Mühtedi / olası yeni Müslüman (" + (communityData?.summary?.muhtedi || 0) + ")"],
+        ["#475569", "Belirsiz (" + (communityData?.summary?.belirsiz || 0) + ")"],
+        ["#64748b", "Karışık komşuluk p=" + (communityData?.summary?.permutasyon_p ?? "-")],
+      ],
+      wealth: [
+        ["#38bdf8", "Düşük alım gücü (≤ " + (wealthP33 != null ? Math.round(wealthP33) + " kg ekmek" : "-") + ")"],
+        ["#f59e0b", "Orta alım gücü (" + (wealthP33 != null && wealthP66 != null ? Math.round(wealthP33) + "–" + Math.round(wealthP66) + " kg ekmek" : "-") + ")"],
+        ["#ef4444", "Yüksek alım gücü (> " + (wealthP66 != null ? Math.round(wealthP66) + " kg ekmek" : "-") + ")"],
+        ["#475569", "Değeri olmayan ev (" + wealthCalced + " ev hesaplandı)"],
+      ],
+    };
+
+    function renderLegend(mode) {
+      const el = document.getElementById("legend-3d");
+      el.innerHTML = (LEGENDS[mode] || []).map(([c, t]) =>
+        `<span class="leg-item"><span class="swatch" style="background:${c}"></span>${t}</span>`
+      ).join("");
+    }
+    renderLegend("realistic");
+
+    function apply3DMode(mode) {
+      ringGroup.visible = (mode === "evidence");
+      priceBarGroup.visible = (mode === "price");
+      wellBarGroup.visible = (mode === "well");
+      culdesacBarGroup.visible = (mode === "street");
+      socialArcGroup.visible = (mode === "social");
+      renderLegend(mode);
+
+      if (miniatureWorld) {
+        if (mode === "street") {
+          const rMap = new Map();
+          (solvedData.roads || []).forEach((rd, idx) => {
+            if (rd.street_type === "culdesac") rMap.set(idx, { color: 0xf97316, opacity: 0.72 });
+            else if (rd.street_type === "main") rMap.set(idx, { color: 0x2563eb, opacity: 0.58 });
+          });
+          miniatureWorld.highlightRoads(rMap);
+        } else {
+          miniatureWorld.highlightRoads(null);
+        }
+      }
+
+      // CRITICAL: Never overwrite red tile roofs, walnut timber frames, windows, stone foundations, or mosques!
+      // Only tint upper wall plaster so every house ALWAYS looks like an authentic Ottoman miniature house.
+      const targets = miniatureWorld ? miniatureWorld.plasterMeshes : [];
+      for (const mesh of targets) {
+        const id = mesh.userData.entityId;
+        if (mode === "realistic") {
+          mesh.material = miniatureWorld.basePlasterMat.get(mesh) || originalMats.get(mesh);
+          continue;
+        }
+        const p = parcelById.get(id);
+        if (!p) continue;
+        if (mode === "women") {
+          mesh.material = womenParcelSet.has(p.id)
+            ? getGlowMat(0xfbbf24, 0xd97706, 0.52)
+            : (miniatureWorld.basePlasterMat.get(mesh) || originalMats.get(mesh));
+        } else if (mode === "evidence") {
+          mesh.material = getFlatMat(p.evidence_tier === "direct" ? 0xf6c453 : 0x7dd3fc);
+        } else if (mode === "price") {
+          if (!p.fiyat_altin) mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+          else if (p.fiyat_altin >= 80) mesh.material = getFlatMat(0xf87171);
+          else if (p.fiyat_altin >= 35) mesh.material = getFlatMat(0xfbbf24);
+          else mesh.material = getFlatMat(0x6ee7b7);
+        } else if (mode === "well") {
+          mesh.material = p.has_well ? getGlowMat(0x38bdf8, 0x0284c7, 0.42) : miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "green") {
+          if (p.has_vineyard) mesh.material = getFlatMat(0xc084fc);
+          else if (p.has_garden_only) mesh.material = getFlatMat(0x4ade80);
+          else mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "street") {
+          if (p.street_access === "tarik_has") mesh.material = getGlowMat(0xfb923c, 0xea580c, 0.4);
+          else if (p.street_access === "tarik_am") mesh.material = getFlatMat(0x93c5fd);
+          else mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "social") {
+          const role = socialRoleByParcel.get(p.id);
+          if (role === "borc_kefalet") mesh.material = getGlowMat(0xfbbf24, 0xd97706, 0.4);
+          else if (role === "sahitlik") mesh.material = getFlatMat(0x7dd3fc);
+          else mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "community") {
+          const cls = communityData?.parcels?.[p.id]?.topluluk;
+          const col = { muslim: 0x6ee7b7, gayrimuslim: 0xc084fc, muhtedi: 0xfcd34d }[cls];
+          mesh.material = col != null ? getFlatMat(col) : miniatureWorld.basePlasterMat.get(mesh);
+        } else if (mode === "wealth") {
+          const einfo = economyData?.parcels?.[p.id];
+          const v = einfo?.ekmek_kg;
+          if (v == null) mesh.material = miniatureWorld.basePlasterMat.get(mesh);
+          else if (wealthP66 != null && v > wealthP66) mesh.material = getFlatMat(0xf87171);
+          else if (wealthP33 != null && v > wealthP33) mesh.material = getFlatMat(0xfbbf24);
+          else mesh.material = getFlatMat(0x7dd3fc);
+        }
+      }
+    }
+
+    function resolveEntity(obj) {
+      let cur = obj;
+      while (cur) {
+        const raw = cur.name || "";
+        const cands = [raw, raw.replace(/\.\d+$/, ""), raw.replace(/_\d+$/, "")];
+        for (const c of cands) {
+          if (anchorById.has(c)) return { entityId: c, isAnchor: true };
+          if (parcelById.has(c)) return { entityId: c, isAnchor: false };
+        }
+        cur = cur.parent;
+      }
+      return null;
+    }
+
+    const meshesByEntityId = new Map();
+    const dolguBloklari = [];
+    // Load Draco + WebP optimized GLB (6.0 MB, all 943 parcel nodes preserved)
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+    loader.load("/exports/uskudar_1550_opt.glb", (gltf) => {
+      const root = gltf.scene;
+      sceneLook.prepareModel(root);
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        const objName = obj.name || obj.parent?.name || "";
+        if (objName.startsWith("ENV_BOSPHORUS_SEA")) {
+          obj.castShadow = false;
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0x145374,
+            roughness: 0.15,
+            metalness: 0.1,
+            clearcoat: 0.9,
+            clearcoatRoughness: 0.12,
+            normalMap: waterNormalTex,
+            normalScale: new THREE.Vector2(0.5, 0.5),
+          });
+        } else if (objName.startsWith("ENV_KAYIK_")) {
+          kayikMeshes.push({ mesh: obj, baseY: obj.position.y, phase: kayikMeshes.length * 1.3 });
+        } else if (objName.startsWith("ENV_TARIK_I_HAS_CIKMAZLAR")) {
+          culdesacStreetMesh = obj;
+          culdesacStreetOrigMat = obj.material;
+        } else if (objName.startsWith("ENV_TARIK_I_AM_ROADS")) {
+          mainStreetMesh = obj;
+          mainStreetOrigMat = obj.material;
+        } else if (objName.startsWith("ENV_ARA_SOKAKLAR")) {
+          alleyStreetMesh = obj;
+          alleyStreetOrigMat = obj.material;
+        }
+        const found = resolveEntity(obj);
+        if (found) {
+          obj.userData = found;
+          selectableMeshes.push(obj);
+          originalMats.set(obj, obj.material);
+          if (!meshesByEntityId.has(found.entityId)) meshesByEntityId.set(found.entityId, []);
+          meshesByEntityId.get(found.entityId).push(obj);
+        }
+      });
+      scene.add(root);
+
+      // Gravür modeli: FILL_BLOK_<yıl>_C<öbek>_N<ev sayısı> dolgu blokları (sicil verisi DEĞİL, doku dolgusu).
+      // Kural: her dolgu evi en yakın sicil evinin belge yılına bağlıdır (Atik Valide/Ma'mure en erken 1570),
+      // yıl 1530/1540/…/1591 dilimine yukarı yuvarlanır; blok, 4B Zaman yılı ≥ blok yılı olduğunda görünür.
+      root.traverse((obj) => {
+        const eslesme = /^FILL_BLOK_(\d{4})_[PC]\d+(?:_N(\d+))?/.exec(obj.name || "") || /^(?:MAMURE|CARSI|MESCIT)_(\d{4})_()/.exec(obj.name || "");
+        if (eslesme && !(obj.parent && /^FILL_BLOK_/.test(obj.parent.name || ""))) {
+          dolguBloklari.push({ obj, yil: Number(eslesme[1]), adet: eslesme[2] ? Number(eslesme[2]) : 0 });
+        }
+      });
+
+      // Zemin ızgarası: yol vurguları ve sokak yürüyüşü yüksekliği modelin kendi arazisinden okur.
+      let araziVerisi = demData;
+      let yuruyusArazisi = demData;
+      try {
+        const zeminDugumleri = ["ENV_USKUDAR_TERRAIN", "ENV_YAMAC_CIMEN"].map(ad => root.getObjectByName(ad)).filter(Boolean);
+        if (zeminDugumleri.length) {
+          const yukseklik = araziTablosu(THREE, zeminDugumleri);
+          const xs = Array.from({ length: 175 }, (_, i) => -700 + i * 10), ys = Array.from({ length: 167 }, (_, j) => -1200 + j * 10);
+          const h = ys.map(y => xs.map(x => yukseklik(x, y)));
+          araziVerisi = {
+            lats: ys.map(y => 41.0269 + y / 111055.0),
+            lons: xs.map(x => 29.0147 + x / (111320.0 * Math.cos((41.0269 * Math.PI) / 180))),
+            elevations_m: h,
+          };
+          // spatial_experiences.js metre -> derece çevirmede başka başlangıç noktası kullanır.
+          yuruyusArazisi = {
+            lats: ys.map(y => 41.02685 + y / 111320.0),
+            lons: xs.map(x => 29.01455 + x / (111320.0 * Math.cos((41.02685 * Math.PI) / 180))),
+            z: h,
+          };
+        }
+      } catch (hata) {
+        console.warn("[Zemin] Model arazisi okunamadı; kayıtlı yükseklik verisi kullanılıyor.", hata);
+      }
+
+      // Transform into Matrakçı Nasuh 16th-Century Ottoman Miniature World + 54 Clickable Streets
+      miniatureWorld = applyOttomanMiniatureWorld({
+        THREE,
+        scene,
+        root,
+        b2t,
+        solvedData,
+        demData: araziVerisi,
+      });
+
+      // Build ±m error rings for anchors
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+      for (const a of solvedData.anchors) {
+        if (a.error_m > 0) {
+          const g = new THREE.RingGeometry(a.error_m - 0.8, a.error_m, 36);
+          const m = new THREE.Mesh(g, ringMat);
+          m.rotation.x = -Math.PI / 2;
+          m.position.copy(b2t(a.x, a.y, a.z + 0.6));
+          ringGroup.add(m);
+        }
+      }
+      document.getElementById("loading").style.display = "none";
+      discoveryExp = initDiscoveryExperience({
+        yeniGorunum,
+        THREE,
+        scene,
+        camera,
+        controls,
+        renderer,
+        b2t,
+        solvedData,
+        waqfData,
+        socialData,
+        communityData,
+        economyData,
+        parcelById,
+        anchorById,
+        apply3DMode,
+        showInspector,
+        goCam,
+        exitStreetView: () => spatialExp?.exitStreetView(),
+        labelGroup,
+        wellBarGroup,
+        socialArcGroup,
+        ringGroup,
+        womenData,
+        womenParcelSet,
+        meshesByEntityId,
+        miniatureWorld,
+        setOutlinedEntities(ids) {
+          const out = [];
+          for (const id of ids || []) {
+            const arr = meshesByEntityId.get(id);
+            if (arr) out.push(...arr);
+          }
+          targetOutlinePass.selectedObjects = out;
+        },
+        setCameraFlight(camPos, tgtPos, cevresindeDon = false) {
+          flyCam = camPos.clone();
+          flyTgt = tgtPos.clone();
+          donusUcusu = cevresindeDon ? flyCam : null;
+        },
+      });
+      spatialExp = initSpatialExperiences({
+        THREE,
+        scene,
+        camera,
+        controls,
+        b2t,
+        solvedData,
+        demData: yuruyusArazisi,
+        parcelById,
+        anchorById,
+        meshesByEntityId,
+        originalMats,
+        kayikMeshes,
+        sun,
+        sunDir,
+        sunOffset,
+        sky,
+        setCameraFlight(camPos, tgtPos) {
+          flyCam = camPos.clone();
+          flyTgt = tgtPos.clone();
+        },
+        onYearFilter(yil) {
+          let gorunen = 0;
+          for (const blok of dolguBloklari) {
+            blok.obj.visible = blok.yil <= yil;
+            if (blok.obj.visible) gorunen += blok.adet || (blok.obj.isInstancedMesh ? blok.obj.count : (blok.obj.children[0]?.count || 1));
+          }
+          const etiket = document.getElementById("sp-year-lbl");
+          if (etiket && dolguBloklari.length) {
+            etiket.title = `Dolgu evleri (${gorunen} görünür) sicil verisi değildir: her biri en yakın sicil evinin belge yılına bağlanır (10 yıllık dilime yukarı yuvarlanır; Atik Valide/Ma'mure en erken 1570).`;
+          }
+        },
+        onStreetViewChange() {
+          clearDurakActive();
+        },
+      });
+      // JS ile oluşturulan kontrolleri ayarlar paneline taşı (düğümler yeniden yaratılmaz).
+      const fbAyarlarEl = document.getElementById("fb-ayarlar");
+      if (fbAyarlarEl) document.getElementById("ay-slot-bolge")?.appendChild(fbAyarlarEl);
+      const spBarEl = document.querySelector("#pane-3d .sp-bar");
+      if (spBarEl) document.getElementById("ay-slot-zaman")?.appendChild(spBarEl);
+      const exploreTipEl = document.getElementById("explore-tip");
+      if (exploreTipEl) document.getElementById("ay-slot-ipucu")?.appendChild(exploreTipEl);
+      initDurakBar();
+      timeCurtain = initTimeCurtain({
+        THREE,
+        scene,
+        camera,
+        controls,
+        renderer,
+        b2t,
+        solvedData,
+        waqfData,
+        socialData,
+        communityData,
+        economyData,
+        womenParcelSet,
+        parcelById,
+        anchorById,
+        apply3DMode,
+        labelGroup,
+        ringGroup,
+        wellBarGroup,
+        priceBarGroup,
+        culdesacBarGroup,
+        socialArcGroup,
+        onInspectEntity(entityId, isAnchor) {
+          spatialExp?.onSelectEntity(entityId);
+          if (discoveryExp) {
+            discoveryExp.handleEntitySelection(entityId, isAnchor);
+          } else {
+            const item = isAnchor ? anchorById.get(entityId) : parcelById.get(entityId);
+            if (item) showInspector(item, isAnchor);
+          }
+        },
+      });
+      if (currentTab === "curtain") {
+        spatialExp?.setYearForTour(true);
+        spatialExp?.exitStreetView();
+        discoveryExp?.set3DSubMode("curtain");
+        timeCurtain.open();
+      }
+    });
+
+    // Raycast click on 3D buildings & guided tour beacons
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downX = 0, downY = 0;
+    renderer.domElement.addEventListener("pointerdown", e => {
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+    renderer.domElement.addEventListener("wheel", () => { flyCam = null; flyTgt = null; }, { passive: true });
+    let hoveredRoadIdx = null;
+    renderer.domElement.addEventListener("pointermove", e => {
+      if (e.buttons && Math.hypot(e.clientX - downX, e.clientY - downY) > 8) {
+        flyCam = null;
+        flyTgt = null;
+        return;
+      }
+      if (!e.buttons) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const qHits = (discoveryExp && discoveryExp.questClickables.length)
+          ? raycaster.intersectObjects(discoveryExp.questClickables, false)
+          : [];
+        const hTargets = [
+          ...selectableMeshes,
+          ...(miniatureWorld ? miniatureWorld.roadClickables : []),
+        ];
+        const hits = qHits.length ? qHits : raycaster.intersectObjects(hTargets, false);
+        if (hoveredRoadIdx != null && miniatureWorld && !discoveryExp?.isRoadLocked(hoveredRoadIdx)) {
+          const rm = miniatureWorld.roadMeshByIndex.get(hoveredRoadIdx);
+          if (rm) rm.material.opacity = 0.0;
+          hoveredRoadIdx = null;
+        }
+        if (hits.length) {
+          const ud = hits[0].object.userData || {};
+          if (ud.isRoad) {
+            hoverOutlinePass.selectedObjects = [];
+            hoveredRoadIdx = ud.roadIndex;
+            if (!discoveryExp?.isRoadLocked(hoveredRoadIdx)) {
+              const rm = miniatureWorld.roadMeshByIndex.get(hoveredRoadIdx);
+              if (rm) {
+                rm.material.color.setHex(0xfbbf24);
+                rm.material.opacity = 0.55;
+              }
+            }
+            renderer.domElement.style.cursor = "pointer";
+          } else {
+            hoverOutlinePass.selectedObjects = meshesByEntityId.get(ud.entityId) || [];
+            renderer.domElement.style.cursor = "pointer";
+          }
+        } else {
+          hoverOutlinePass.selectedObjects = [];
+          renderer.domElement.style.cursor = "grab";
+        }
+      }
+    });
+    renderer.domElement.addEventListener("pointerup", e => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const qHits = (discoveryExp && discoveryExp.questClickables.length)
+        ? raycaster.intersectObjects(discoveryExp.questClickables, false)
+        : [];
+      const targets = [
+        ...selectableMeshes,
+        ...(miniatureWorld ? miniatureWorld.roadClickables : []),
+      ];
+      if (priceBarGroup.visible) targets.push(...priceBarGroup.children);
+      if (wellBarGroup.visible) targets.push(...wellBarGroup.children);
+      if (culdesacBarGroup.visible) targets.push(...culdesacBarGroup.children);
+      const hits = qHits.length ? qHits : raycaster.intersectObjects(targets, false);
+      if (hits.length) {
+        const ud = hits[0].object.userData || {};
+        if (ud.isRoad) {
+          discoveryExp?.handleRoadSelection(ud.roadIndex);
+        } else if (ud.numara && discoveryExp) {
+          discoveryExp.orbitEntity(ud.entityId); // numara yalnız yaklaştırır, cevap sayılmaz
+        } else {
+          const { entityId, isAnchor } = ud;
+          spatialExp?.onSelectEntity(entityId);
+          if (discoveryExp) {
+            discoveryExp.handleEntitySelection(entityId, isAnchor);
+          } else {
+            const item = isAnchor ? anchorById.get(entityId) : parcelById.get(entityId);
+            if (item) showInspector(item, isAnchor);
+          }
+        }
+      }
+    });
+
+    // 3D Buttons
+    document.querySelectorAll(".cam-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cam-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        goCam(btn.dataset.cam);
+      });
+    });
+    document.querySelectorAll(".layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".layer-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        apply3DMode(btn.dataset.mode);
+      });
+    });
+
+    // Waqf Radar sidebar list
+    const waqfListEl = document.getElementById("waqf-list");
+    const isLostWaqf = w => String(w.status || "").includes("Kayıp");
+    [...waqfData].sort((p, q) => isLostWaqf(q) - isLostWaqf(p)).slice(0, 12).forEach(w => {
+      const lost = isLostWaqf(w);
+      const b = document.createElement("button");
+      b.className = "waqf-btn";
+      b.innerHTML = `<span>${w.name}</span><small style="color:${lost ? "#f87171" : "#34d399"};">${lost ? "kayıp · tahmin" : "ayakta"}</small>`;
+      b.addEventListener("click", () => {
+        if (currentTab === "3d") {
+          const x = (w.estimated_lon - 29.0147) * 111320 * Math.cos(41.0269 * Math.PI / 180);
+          const y = (w.estimated_lat - 41.0269) * 111055;
+          flyTgt = b2t(x, y, w.elevation_m || 20);
+          flyCam = b2t(x - 65, y + 55, (w.elevation_m || 20) + 65);
+        } else if (leafletMap) {
+          leafletMap.flyTo([w.estimated_lat, w.estimated_lon], 17);
+        }
+        const capa = w.anchor_id && anchorById.get(w.anchor_id);
+        if (capa) { showInspector(capa, true); return; }
+        showInspector({
+          name: w.name, mahalle: w.mahalle, type: w.status,
+          confidence: 0.85, error_m: w.search_radius_m, lat: w.estimated_lat, lon: w.estimated_lon, z: w.elevation_m,
+          evidence_tier: lost ? "lost_waqf_anchor" : "ayakta_yaklasik",
+          desc: `${w.mention_count} sicil kaydında geçmektedir. Örnek belgeler: ${(w.sample_docs || []).join(", ")}`,
+        }, true);
+      });
+      waqfListEl.appendChild(b);
+    });
+
+    // ------------------------------------------------------------------
+    // 4. Leaflet Satellite Map (Lazy initialized on first click)
+    // ------------------------------------------------------------------
+    let leafletMap = null, mapParcelLayer = null, mapWaqfLayer = null, isSat = true;
+    let satTiles = null, osmTiles = null;
+
+    function initMap() {
+      if (leafletMap) { leafletMap.invalidateSize(); return; }
+      leafletMap = L.map("map-canvas", { zoomControl: true }).setView([41.0252, 29.0172], 16);
+      satTiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Esri Satellite" });
+      osmTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "OpenStreetMap" });
+      satTiles.addTo(leafletMap);
+
+      // Tüm sokaklar
+      const streetStyle = {
+        main: { color: "#fbbf24", weight: 4.5, opacity: 0.9 },
+        secondary: { color: "#f59e0b", weight: 3.0, opacity: 0.8 },
+        alley: { color: "#cbd5e1", weight: 1.8, opacity: 0.72, dashArray: "4 3" },
+        culdesac: { color: "#f97316", weight: 2.2, opacity: 0.88, dashArray: "2 4" },
+      };
+      for (const rd of solvedData.roads || []) {
+        if (!rd.gps) continue;
+        const st = streetStyle[rd.street_type] || streetStyle.secondary;
+        L.polyline(rd.gps, st).bindTooltip(`${rd.name} (${rd.street_type === "culdesac" ? "Tarîk-i Hâs Çıkmazı" : rd.street_type})`).addTo(leafletMap);
+      }
+
+      // Draw Anchors
+      for (const a of solvedData.anchors) {
+        const tahmini = a.evidence_tier === "tahmini_capa";
+        L.circleMarker([a.lat, a.lon], {
+          radius: 8, color: "#fff", weight: 2, fillColor: tahmini ? "#f59e0b" : "#10b981", fillOpacity: 0.95
+        }).on("click", () => showInspector(a, true)).bindTooltip(tahmini ? `${a.name} (yeri tahminî)` : a.name).addTo(leafletMap);
+      }
+
+      mapParcelLayer = L.layerGroup().addTo(leafletMap);
+      mapWaqfLayer = L.layerGroup();
+      for (const w of waqfData.filter(e => String(e.status || "").includes("Kayıp"))) {
+        L.circle([w.estimated_lat, w.estimated_lon], {
+          radius: w.search_radius_m || 22, color: "#ef4444", weight: 1.5, fillColor: "#ef4444", fillOpacity: 0.14
+        }).bindTooltip(`${w.name} (kayıp aday · mahalle düzeyinde tahmin)`).addTo(mapWaqfLayer);
+      }
+      renderMapParcels("evidence");
+    }
+
+    function renderMapParcels(filter) {
+      if (!mapParcelLayer) return;
+      mapParcelLayer.clearLayers();
+      for (const p of solvedData.parcels) {
+        let col = "#64748b", op = 0.65, rad = 4;
+        if (filter === "evidence") {
+          col = p.evidence_tier === "direct" ? "#f59e0b" : "#38bdf8";
+          op = 0.85; rad = p.evidence_tier === "direct" ? 4.5 : 3.5;
+        } else if (filter === "price") {
+          if (!p.fiyat_altin) { col = "#334155"; op = 0.22; rad = 2.8; }
+          else if (p.fiyat_altin >= 80) { col = "#ef4444"; op = 0.95; rad = 7.0; }
+          else if (p.fiyat_altin >= 35) { col = "#f59e0b"; op = 0.9; rad = 5.2; }
+          else { col = "#22c55e"; op = 0.85; rad = 4.0; }
+        } else if (filter === "well") {
+          col = p.has_well ? "#06b6d4" : "#334155";
+          op = p.has_well ? 0.95 : 0.25; rad = p.has_well ? 5.5 : 3;
+        } else if (filter === "green") {
+          if (p.has_vineyard) { col = "#a855f7"; op = 0.95; rad = 5; }
+          else if (p.has_garden_only) { col = "#22c55e"; op = 0.9; rad = 5; }
+          else { col = "#334155"; op = 0.2; rad = 2.8; }
+        } else if (filter === "street") {
+          if (p.street_access === "tarik_has") { col = "#f97316"; op = 0.95; rad = 5.5; }
+          else if (p.street_access === "tarik_am") { col = "#3b82f6"; op = 0.8; rad = 4; }
+          else { col = "#334155"; op = 0.2; rad = 2.8; }
+        }
+        L.circleMarker([p.lat, p.lon], { radius: rad, stroke: false, fillColor: col, fillOpacity: op })
+          .on("click", () => showInspector(p, false))
+          .addTo(mapParcelLayer);
+      }
+    }
+
+    document.querySelectorAll(".map-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMapParcels(btn.dataset.mfilter);
+      });
+    });
+    document.getElementById("toggle-waqfs").addEventListener("click", (e) => {
+      if (!leafletMap) return;
+      if (leafletMap.hasLayer(mapWaqfLayer)) { leafletMap.removeLayer(mapWaqfLayer); e.target.classList.remove("active"); }
+      else { mapWaqfLayer.addTo(leafletMap); e.target.classList.add("active"); }
+    });
+    document.getElementById("toggle-basemap").addEventListener("click", () => {
+      if (!leafletMap) return;
+      if (isSat) { leafletMap.removeLayer(satTiles); osmTiles.addTo(leafletMap); }
+      else { leafletMap.removeLayer(osmTiles); satTiles.addTo(leafletMap); }
+      isSat = !isSat;
+    });
+
+    // ------------------------------------------------------------------
+    // 5. Tab 3: Live 1513–1591 Analytics Dashboard
+    // ------------------------------------------------------------------
+    function renderCharts() {
+      const a = solvedData.analytics_16c;
+      if (!a) return;
+      const root = document.getElementById("charts-root");
+      const maxPct = Math.max(...a.feature_multipliers.map(f => Math.max(0, f.pct)), 100);
+      const maxWell = Math.max(...a.neighborhood_wells.map(w => w.pct), 40);
+
+      root.innerHTML = `
+        <div class="kpi-row">
+          <div class="kpi"><small>Sokak Ağı (Organik)</small><strong>${solvedData.roads.length} Sokak</strong><p>Ana Cadde · Bağlantı · Ara Sk. · Tarîk-i Hâs Çıkmazı (%100 Bağlantılı)</p></div>
+          <div class="kpi"><small>Saf 16. yy Kanıtlı Yapı</small><strong>${solvedData.meta.total_parcels} Yapı</strong><p>${solvedData.meta.primary_parcels} Doğrudan Sicil + ${solvedData.meta.neighbor_parcels} Komşu · 0 Çakışma (1519–1591)</p></div>
+          <div class="kpi"><small>Çıkmaz Sokak Paradoksu</small><strong>+${a.street_paradox.tarik_has.pct}%</strong><p>Tarîk-i Hâs: ${a.street_paradox.tarik_has.median_with} altın vs. Ana Cadde: ${a.street_paradox.tarik_am.median_with} altın</p></div>
+          <div class="kpi"><small>Temizlenmiş 16. yy Kadın Rolü</small><strong>%${a.women_cleaned.women_pct}</strong><p>${a.women_cleaned.women_involved} / ${a.women_cleaned.total_16c} belge · Medyan ${a.women_cleaned.median_gold_women} altın (Kadın geçmeyen: ${a.women_cleaned.median_gold_men}); fark sınanmadı</p></div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>1. Mimari Özellik & Sokak Tipi Fiyat Çarpanı (1513–1591 Altın Bazlı)</h3>
+            <div class="sub">1585 akçe tağşişinden arındırılmış altın (flori) eşdeğeri üzerinden ${a.priced_houses} konut satışının medyan değer artışı:</div>
+            <div class="bar-list">
+              ${a.feature_multipliers.map(f => `
+                <div class="bar-row">
+                  <span>${f.label} <small style="color:var(--muted)">(n=${f.n})</small></span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(6, (f.pct / maxPct) * 100))}%;background:${f.label.includes('Çıkmaz') ? '#f97316' : (f.label.includes('Kuyu') ? '#06b6d4' : '#f59e0b')}"></div></div>
+                  <strong style="text-align:right;color:#fbbf24;">+${f.pct}% (${f.median_with}a)</strong>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>2. Mahalle Bazlı Su Kuyusu (Kuyu / Bîr) Yoğunluğu</h3>
+            <div class="sub">16. yüzyıl kayıtlarında ev kuyusu geçme oranı en yüksek mahalle ${a.neighborhood_wells[0].mahalle} (%${a.neighborhood_wells[0].pct}), listedeki en düşük ${a.neighborhood_wells.at(-1).mahalle} (%${a.neighborhood_wells.at(-1).pct}):</div>
+            <div class="bar-list">
+              ${a.neighborhood_wells.map(w => `
+                <div class="bar-row">
+                  <span>${w.mahalle.slice(0, 22)} <small style="color:var(--muted)">(n=${w.n})</small></span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${(w.pct / maxWell) * 100}%;background:#06b6d4"></div></div>
+                  <strong style="text-align:right;color:#38bdf8;">%${w.pct} (${w.kuyu})</strong>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>3. Üzüm Bağı (Bâğ) vs. Sulu Bahçe/Bostan Ayrımı</h3>
+            <div class="sub">Kuyu geçme oranı: bahçe/bostan %${a.green_belts.garden.kuyu_pct}, üzüm bağı %${a.green_belts.vineyard.kuyu_pct}, sadece bina %${a.green_belts.building_only.kuyu_pct}. Gayrimüslim izi: üzüm bağı %${a.green_belts.vineyard.nm_pct}, sadece bina %${a.green_belts.building_only.nm_pct}.</div>
+            <div class="bar-list">
+              ${[
+                ["Üzüm Bağı (Bâğ)", a.green_belts.vineyard, "#a855f7"],
+                ["Sulu Bahçe / Bostan", a.green_belts.garden, "#22c55e"],
+                ["Sadece Bina / Arsa", a.green_belts.building_only, "#64748b"],
+              ].map(([lbl, g, col]) => `
+                <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12.5px;">
+                    <strong style="color:${col}">${lbl}</strong><span style="color:var(--muted)">${g.n} parsel</span>
+                  </div>
+                  <div class="bar-row" style="grid-template-columns:110px 1fr 50px;margin-bottom:4px;">
+                    <span>Su Kuyusu</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:${g.kuyu_pct}%;background:#06b6d4"></div></div>
+                    <strong style="text-align:right">%${g.kuyu_pct}</strong>
+                  </div>
+                  <div class="bar-row" style="grid-template-columns:110px 1fr 50px;">
+                    <span>Gayrimüslim İzi</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:${g.nm_pct}%;background:${col}"></div></div>
+                    <strong style="text-align:right">%${g.nm_pct}</strong>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>4. 3 Kademeli Kanıt Güven Mimarisi (Jüri Savunması)</h3>
+            <div class="sub">Modeldeki ${solvedData.meta.total_parcels} yapı arşiv kaydına bağlıdır. Aradaki boşlukları dolduran evler (soluk kiremit) kayıt değildir:</div>
+            <div class="bar-list">
+              <div class="box"><strong style="color:#34d399;">● 1. Derece: Kesin Tarihî Çapa (${solvedData.anchors.filter(x => x.evidence_tier === "anchor").length} Yapı)</strong><br/>Mihrimah, Rum Mehmed Paşa, Selman Ağa, Gülfem Hatun gibi gerçek GPS'li anıt yapılar. Ayrıca yeri tahminî ${solvedData.anchors.filter(x => x.evidence_tier === "tahmini_capa").length} çapa vardır (Mehmed Paşa Hamamı).</div>
+              <div class="box"><strong style="color:#fbbf24;">● 2. Derece: Doğrudan Sicil Belgesi (${solvedData.meta.primary_parcels} Yapı)</strong><br/>Satış, miras veya sınır davası doğrudan kadı siciline geçmiş parseller.</div>
+              <div class="box"><strong style="color:#38bdf8;">● 3. Derece: Komşu Zinciri Çıkarımı (${solvedData.meta.neighbor_parcels} Yapı)</strong><br/>Hiç satılmamış olsa da komşusunun sınır tarifinde ("şarken ... mülkü") adı geçen yapılar.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="method-box">
+          <div><h4>Neden ${solvedData.roads.length} Sokak?</h4><p>16. yüzyıl kadı sicillerinde özel sokak adı yoktur (modeldeki 412 doğrudan kaydın 222’sinde isimsiz <em>tarîk-i âm</em>, 19’unda <em>tarîk-i hâs</em> geçer). ${sb.main} ana yol + ${sb.secondary} bağlantı yolu + ${sb.alley} ara sokak + ${sb.culdesac} çıkmaz sokak modelde ayrı ayrı gösterilir.</p></div>
+          <div><h4>Enflasyon Kontrolü</h4><p>1585 akçe tağşişinin fiyatları şişirmesini önlemek için 10 kesintisiz 16. yüzyıl cildindeki (1513–1591) tüm bedeller Şevket Pamuk kur serisiyle altın (flori) eşdeğerine çevrilmiştir.</p></div>
+          <div><h4>Temiz Kadın Verisi</h4><p>Önceki sürümde "Atik Valide / Mihrimah" mahalle adlarından kaynaklanan yanlış pozitifler temizlenmiş, yalnızca gerçek şahıs/taraf adları sayılmıştır (%${a.women_cleaned.women_pct}).</p></div>
+        </div>
+      `;
+    }
+    renderCharts();
+
+    // ------------------------------------------------------------------
+    // 6. Tab Switching & Render Loop
+    // ------------------------------------------------------------------
+    // Start in Free Exploration Mode ("3d") — ZERO questions on startup!
+    let currentTab = "3d";
+    document.querySelectorAll(".mode-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentTab = tab.dataset.tab;
+        ayarlarPaneli.dataset.mod = currentTab;
+        ayarlariAcKapa(false);
+        document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const is3DPane = (currentTab === "tour" || currentTab === "3d" || currentTab === "curtain");
+        const paneId = is3DPane ? "pane-3d" : `pane-${currentTab}`;
+        document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+        document.getElementById(paneId)?.classList.add("active");
+        document.getElementById("inspector").classList.toggle("hidden", currentTab !== "map");
+        if (currentTab === "curtain") {
+          flyCam = null;
+          flyTgt = null;
+          spatialExp?.setYearForTour(true);
+          spatialExp?.exitStreetView();
+          discoveryExp?.set3DSubMode("curtain");
+          timeCurtain?.open();
+        } else {
+          timeCurtain?.close();
+        }
+        if (currentTab === "tour") {
+          spatialExp?.setYearForTour(true);
+          spatialExp?.exitStreetView();
+          discoveryExp?.set3DSubMode("tour");
+        }
+        if (currentTab === "3d") {
+          spatialExp?.setYearForTour(false);
+          discoveryExp?.set3DSubMode("free");
+        }
+        if (currentTab === "map") setTimeout(initMap, 50);
+        if (is3DPane) handleResize();
+      });
+    });
+
+    function handleResize() {
+      if (!viewport.clientWidth || !viewport.clientHeight) return;
+      camera.aspect = viewport.clientWidth / viewport.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+      composer.setSize(viewport.clientWidth, viewport.clientHeight);
+      sceneLook.onResize(viewport.clientWidth, viewport.clientHeight);
+      timeCurtain?.handleResize();
+    }
+    window.addEventListener("resize", handleResize);
+
+    let lastFrameMs = 0;
+    function animate(nowMs = 0) {
+      requestAnimationFrame(animate);
+      if (currentTab === "tour" || currentTab === "3d" || currentTab === "curtain") {
+        const t = nowMs * 0.001;
+        const dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) * 0.001) : 0.016;
+        const ucusOrani = 1 - Math.exp(-4.7 * (lastFrameMs ? Math.min(0.3, (nowMs - lastFrameMs) * 0.001) : 0.016)); // uçuş süresi kare hızına bağlı olmasın
+        lastFrameMs = nowMs;
+        if (discoveryExp) discoveryExp.updatePulse(t);
+        if (spatialExp) spatialExp.update(t, dt);
+        if (timeCurtain) timeCurtain.updatePulse(t);
+
+        // Animate miniature Bosphorus wave curls & rocking Ottoman kayıks
+        if (miniatureWorld?.seaMiniatureTex) {
+          miniatureWorld.seaMiniatureTex.offset.x = (t * 0.012) % 1;
+          miniatureWorld.seaMiniatureTex.offset.y = (t * 0.007) % 1;
+        }
+        waterNormalTex.offset.x = (t * 0.018) % 1;
+        waterNormalTex.offset.y = (t * 0.012) % 1;
+        for (const k of kayikMeshes) {
+          k.mesh.rotation.z = Math.sin(t * 1.6 + k.phase) * 0.035;
+          k.mesh.position.y = k.baseY + Math.sin(t * 2.1 + k.phase) * 0.08;
+        }
+
+        if (flyCam && flyTgt) {
+          controls.autoRotate = false;
+          camera.position.lerp(flyCam, ucusOrani);
+          controls.target.lerp(flyTgt, ucusOrani);
+          if (camera.position.distanceTo(flyCam) < 1.0 && controls.target.distanceTo(flyTgt) < 1.0) {
+            controls.autoRotate = flyCam === donusUcusu;
+            flyCam = null;
+            flyTgt = null;
+          }
+        }
+        controls.update(dt);
+        if (aktifModel === "gravur" && camera.position.y < GRAVUR_KAMERA_TABANI) {
+          camera.position.y = GRAVUR_KAMERA_TABANI; // açılan yukarı bakış açısı kamerayı suya sokmasın
+        }
+
+        // Keep city-wide shadow frustum centered around active camera target
+        sun.target.position.set(controls.target.x, 0, controls.target.z);
+        sun.position.copy(sun.target.position).add(sunOffset);
+
+        composer.render();
+      }
+    }
+    animate();
+  </script>
+</body>
+</html>
